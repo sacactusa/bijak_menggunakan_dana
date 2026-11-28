@@ -926,649 +926,106 @@ function initBerandaView() {
    ============================================================ */
 function renderTahapDView() {
   return `
-    <div class="space-y-6 sm:space-y-10 animate-fade-in">
+    <div class="space-y-6 sm:space-y-10 animate-fade-in pb-12">
       <!-- Banner Area sesuai Storyboard -->
-      <div class="rounded-3xl bg-gradient-to-r from-sky-400 via-sky-500 to-blue-500 p-4 sm:p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+      <div class="rounded-3xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-600 p-4 sm:p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
         <div class="space-y-2 text-center md:text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
             <span>Tahap 1 dari 6</span> • <span>D - DEKATKAN</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">AYO MULAI: Mengenal Uang Rupiah</h1>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">Ayo Mengenal Uang Rupiah</h1>
           <p class="text-sky-100 text-sm md:text-base font-medium max-w-xl">
             Mengingat pengalaman sehari-hari kita dalam melihat, memegang, dan menggunakan uang rupiah.
           </p>
         </div>
         <div class="flex-shrink-0">
-          ${RBC_MASCOT.render('happy', 'w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28')}
+          ${RBC_MASCOT.render('waving', 'w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28')}
         </div>
       </div>
 
       <!-- Mascot Greeting -->
       ${RBC_MASCOT.bubble("Halo teman-teman! Setiap hari kita sering melihat atau menggunakan uang untuk berbagai hal. Ada uang logam yang gemerincing dan uang kertas yang warna-warni. Yuk, kita mulai petualangan seru ini!")}
 
-      <!-- 1. TUJUAN PEMBELAJARAN (Urutan #1) -->
-      <div class="card-pastel p-6 border-2 border-sky-200">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl">🎯</span>
-          <div>
-            <span class="text-xs font-bold uppercase text-sky-600 tracking-wider">Langkah 1</span>
-            <h2 class="text-xl font-bold text-slate-800">Tujuan Pembelajaran Tahap Dekatkan</h2>
-          </div>
-        </div>
-        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-100 text-slate-700 font-medium text-sm md:text-base leading-relaxed">
-          <strong>Capaian Pembelajaran (CP):</strong> Peserta didik mampu menjelaskan nilai mata uang dan fungsinya, serta cara mengelola keuangan secara bijak.
-          <ul class="list-disc pl-5 mt-2 space-y-1 text-slate-600 text-sm">
-            <li>Peserta didik dapat mengingat pengalaman nyata saat menggunakan uang.</li>
-            <li>Peserta didik dapat membedakan bentuk fisik uang kertas dan uang logam.</li>
-            <li>Peserta didik dapat memahami bahwa setiap pecahan uang memiliki angka nominal yang berbeda.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- 2. PERTANYAAN PEMANTIK (Urutan #2) & 3. KOLOM JAWABAN (Urutan #3) -->
+      <!-- PERTANYAAN PEMANTIK (Gabungan Langkah 2 & 3) -->
       <div class="card-pastel p-6 md:p-8 border-2 border-amber-200">
         <div class="flex items-center gap-3 mb-4">
           <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">💡</span>
           <div>
-            <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Langkah 2 & 3</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Pertanyaan Pemantik & Pojok Ceritamu</h2>
+            <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Pertanyaan Pemantik</span>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Ayo Renungkan Pengalamanmu!</h2>
           </div>
         </div>
 
-        <p class="text-slate-600 text-sm mb-6">
-          Ayo renungkan tiga pertanyaan seru berikut ini dan bagikan jawabanmu di kotak bawah!
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
-            <span class="w-7 h-7 rounded-full bg-amber-200 text-amber-900 font-bold text-xs flex items-center justify-center">1</span>
-            <h4 class="font-bold text-slate-800 text-sm">Pernahkah kamu menggunakan uang?</h4>
-            <p class="text-xs text-slate-600">Pernahkah kamu memegang atau menggunakan uang kertas atau logam saat berbelanja di kantin atau warung?</p>
+        <div class="p-5 md:p-6 rounded-2xl bg-amber-50/80 border-2 border-amber-200 shadow-sm space-y-3">
+          <p class="text-slate-800 font-bold text-base md:text-lg leading-relaxed">
+            “Pernahkah kamu berbelanja di warung menggunakan uang kertas atau uang logam? Menurutmu, apa perbedaan kedua jenis uang tersebut?”
+          </p>
+          <div class="text-xs text-slate-600 font-medium pt-2 border-t border-amber-200/60 flex items-center gap-2">
+            <span>💭 Pikirkan bentuk fisik, suara saat jatuh, bahan pembuat, dan angka yang tertera pada kedua jenis uang tersebut!</span>
           </div>
-          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
-            <span class="w-7 h-7 rounded-full bg-amber-200 text-amber-900 font-bold text-xs flex items-center justify-center">2</span>
-            <h4 class="font-bold text-slate-800 text-sm">Apa perbedaannya?</h4>
-            <p class="text-xs text-slate-600">Apa saja perbedaan yang kamu lihat dan rasakan antara uang kertas dengan uang logam?</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
-            <span class="w-7 h-7 rounded-full bg-amber-200 text-amber-900 font-bold text-xs flex items-center justify-center">3</span>
-            <h4 class="font-bold text-slate-800 text-sm">Mengapa nilainya berbeda?</h4>
-            <p class="text-xs text-slate-600">Mengapa angka yang tertulis pada setiap pecahan uang tidak sama? Apa artinya?</p>
-          </div>
-        </div>
-
-        <!-- Kolom Jawaban Pertanyaan Pemantik -->
-        <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-5 rounded-2xl border-2 border-dashed border-amber-300">
-          <label class="block text-sm font-bold text-amber-900 mb-2">
-            ✍️ Tuliskan Jawaban dan Cerita Pengalamanmu:
-          </label>
-          <textarea id="pemantik-answer-input" rows="3" class="w-full p-4 rounded-2xl border-2 border-amber-200 focus:border-sky-400 focus:ring-0 text-slate-800 font-medium text-sm placeholder-slate-400" placeholder="Contoh: Aku pernah membeli roti di kantin memakai uang kertas Rp5.000. Uang logam bentuknya bulat dan bersuara klinting saat jatuh..."></textarea>
-          
-          <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
-            <span class="text-xs text-slate-500 font-medium">✨ Jawabanmu akan disimpan dan kamu mendapatkan 15 Bintang!</span>
-            <button onclick="submitPemantikAnswer()" class="btn-playful px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl flex items-center gap-2 shadow-md">
-              <span>Kirim Ceritaku 🌟</span>
-            </button>
-          </div>
-
-          <div id="pemantik-response-box" class="mt-4 hidden p-4 rounded-xl bg-white border border-amber-300 text-slate-700 text-sm"></div>
         </div>
       </div>
 
       <!-- 4. VIDEO PEMBELAJARAN (Urutan #4) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-emerald-200">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl">🎬</span>
-          <div>
-            <span class="text-xs font-bold uppercase text-emerald-600 tracking-wider">Langkah 4</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Video Pembelajaran Uang Rupiah</h2>
-          </div>
-        </div>
-
-        <p class="text-slate-600 text-sm mb-6 font-medium">
-          Simak kedua video edukatif berikut untuk mengenali keunikan uang koin logam dan uang kertas rupiah kita:
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Video 1: Uang Koin -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <div class="video-responsive bg-slate-900 shadow-inner">
-              <iframe src="https://www.youtube.com/embed/AmBTrtYAyTE" title="Video Uang Koin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <div>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Video 1</span>
-              <h3 class="font-bold text-slate-800 text-base mt-1">Mengenal Uang Koin / Logam</h3>
-              <p class="text-xs text-slate-600">Pelajari jenis koin Rp100, Rp200, Rp500, dan Rp1.000 serta bahan pembuatnya.</p>
-            </div>
-          </div>
-
-          <!-- Video 2: Uang Kertas -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <div class="video-responsive bg-slate-900 shadow-inner">
-              <iframe src="https://www.youtube.com/embed/KhmQWn390gw" title="Video Uang Kertas" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <div>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Video 2</span>
-              <h3 class="font-bold text-slate-800 text-base mt-1">Mengenal Uang Kertas Rupiah</h3>
-              <p class="text-xs text-slate-600">Pelajari warna-warni uang kertas Rp1.000 hingga Rp100.000 beserta pahlawan nasional.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. SOAL IDENTIFIKASI (Urutan #5) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-purple-200">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center text-xl">🔍</span>
-          <div>
-            <span class="text-xs font-bold uppercase text-purple-600 tracking-wider">Langkah 5</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Ayo Mengidentifikasi Hasil Tontonan!</h2>
-          </div>
-        </div>
-
-        <p class="text-slate-600 text-sm mb-6 font-medium">
-          Berdasarkan video yang telah kamu tonton di atas, mari jawab 3 pertanyaan identifikasi berikut untuk mengetes kejelianmu:
-        </p>
-
-        <div class="space-y-4" id="d-identifikasi-list">
-          <!-- Question 1 -->
-          <div class="p-5 bg-white rounded-2xl border-2 border-slate-100 hover:border-purple-200 shadow-sm space-y-3">
-            <p class="font-bold text-slate-800 text-sm md:text-base">1. Manakah bahan yang digunakan untuk membuat uang logam koin rupiah?</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-              <button onclick="checkIdentifikasiD(1, true, this)" class="p-3 text-left rounded-xl border border-slate-200 hover:bg-purple-50 hover:border-purple-300 font-medium transition-all">
-                A. Logam aluminium dan nikel/baja
-              </button>
-              <button onclick="checkIdentifikasiD(1, false, this)" class="p-3 text-left rounded-xl border border-slate-200 hover:bg-purple-50 hover:border-purple-300 font-medium transition-all">
-                B. Kertas kardus dan plastik tipis
-              </button>
-            </div>
-            <div class="feedback-box hidden text-xs font-bold p-3 rounded-xl"></div>
-          </div>
-
-          <!-- Question 2 -->
-          <div class="p-5 bg-white rounded-2xl border-2 border-slate-100 hover:border-purple-200 shadow-sm space-y-3">
-            <p class="font-bold text-slate-800 text-sm md:text-base">2. Mengapa uang kertas rupiah diberi gambar pahlawan nasional?</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-              <button onclick="checkIdentifikasiD(2, false, this)" class="p-3 text-left rounded-xl border border-slate-200 hover:bg-purple-50 hover:border-purple-300 font-medium transition-all">
-                A. Hanya sebagai coretan hiasan biasa
-              </button>
-              <button onclick="checkIdentifikasiD(2, true, this)" class="p-3 text-left rounded-xl border border-slate-200 hover:bg-purple-50 hover:border-purple-300 font-medium transition-all">
-                B. Untuk menghormati jasa pahlawan dan identitas bangsa
-              </button>
-            </div>
-            <div class="feedback-box hidden text-xs font-bold p-3 rounded-xl"></div>
-          </div>
-        </div>
-
-        <!-- Navigation Buttons -->
-        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
-          <button onclick="switchTab('beranda')" class="btn-playful w-full sm:w-auto px-5 py-3 rounded-2xl border-2 border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center gap-2 hover:bg-slate-50">
-            <span>⬅️ Kembali ke Beranda</span>
-          </button>
-          <button onclick="completeStageDAndNext()" class="btn-playful w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-200">
-            <span>Selesai Tahap D & Lanjut ke Tahap H ➔</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function initTahapDView() {
-  // Load saved pemantik if exists
-  const saved = localStorage.getItem('rbc_pemantik_answer');
-  if (saved) {
-    const input = document.getElementById('pemantik-answer-input');
-    if (input) input.value = saved;
-  }
-}
-
-async function submitPemantikAnswer() {
-  const val = document.getElementById('pemantik-answer-input')?.value.trim();
-  if (!val) {
-    alert('Tuliskan jawaban atau ceritamu terlebih dahulu ya teman!');
-    return;
-  }
-  localStorage.setItem('rbc_pemantik_answer', val);
-  AppState.addReward(15, 3, 'Jawaban pemantikmu tersimpan!');
-
-  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
-    await window.RBC_SUPABASE.savePemantikAnswer({
-      nama: AppState.studentName || 'Teman Belajar',
-      jawaban: val
-    });
-  }
-
-  const box = document.getElementById('pemantik-response-box');
-  if (box) {
-    box.classList.remove('hidden');
-    box.innerHTML = `
-      <div class="p-4 bg-emerald-50 border-2 border-emerald-400 rounded-2xl space-y-2 animate-fade-in shadow-sm">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 text-emerald-900 font-black text-sm">
-            <span class="text-xl">🎉</span>
-            <span>NOTIFIKASI: Ceritaku Berhasil Tersubmit!</span>
-          </div>
-          <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-950 font-bold">Tersimpan di Supabase ✅</span>
-        </div>
-        <p class="text-xs text-slate-700 italic bg-white/80 p-3 rounded-xl border border-emerald-200">" ${val} "</p>
-        <div class="text-xs text-amber-900 font-semibold flex items-center gap-2 pt-1">
-          <span>⭐</span>
-          <span>Ciko: "Keren sekali, ${AppState.studentName}! Cerita pengalamanmu sangat menarik dan telah sukses tersimpan ke database!"</span>
-        </div>
-      </div>
-    `;
-  }
-  AppState.showToast('✅ Ceritaku berhasil tersubmit ke database!');
-}
-
-function checkIdentifikasiD(qNum, isCorrect, btnEl) {
-  const parent = btnEl.closest('.p-5');
-  const box = parent.querySelector('.feedback-box');
-  parent.querySelectorAll('button').forEach(b => b.classList.remove('bg-emerald-100', 'border-emerald-500', 'bg-rose-100', 'border-rose-500'));
-
-  box.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
-  if (isCorrect) {
-    window.soundManager.playCorrect();
-    btnEl.classList.add('bg-emerald-100', 'border-emerald-500');
-    box.classList.add('bg-emerald-100', 'text-emerald-800');
-    box.innerHTML = "🎉 Hebat! Jawabanmu Benar! Kamu menyimak video dengan sangat cermat!";
-  } else {
-    window.soundManager.playWrong();
-    btnEl.classList.add('bg-rose-100', 'border-rose-500');
-    box.classList.add('bg-rose-100', 'text-rose-800');
-    box.innerHTML = "💪 Jangan Menyerah! Yuk, periksa lagi penjelasan di video ya!";
-  }
-}
-
-function completeStageDAndNext() {
-  AppState.markStageComplete('d');
-  AppState.unlockBadge('bintang-pintar');
-  switchTab('h');
-}
-
-/* ============================================================
-   VIEW 3: TAHAP H - HUBUNGKAN (HUBUNGKAN DENGAN HIDUPKU)
-   Urutan Penting:
-   1. Infografis (Penggunaan uang dalam kehidupan sehari-hari)
-   2. Narasi Penghubung
-   3. Video Pembelajaran Kebutuhan & Keinginan
-   4. Mengidentifikasi perbedaan (Aktivitas interaktif memilah)
-   5. Penjelasan pentingnya menggunakan uang secara bijak
-   ============================================================ */
-function renderTahapHView() {
-  return `
-    <div class="space-y-6 sm:space-y-10 animate-fade-in">
-      <!-- Banner Area sesuai Storyboard -->
-      <div class="rounded-3xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 p-4 sm:p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
-        <div class="space-y-2 text-center md:text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
-            <span>Tahap 2 dari 6</span> • <span>H - HUBUNGKAN</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">HUBUNGKAN DENGAN HIDUPKU</h1>
-          <p class="text-emerald-100 text-sm md:text-base font-medium max-w-xl">
-            Menghubungkan fungsi uang dengan kehidupan nyata serta membedakan antara kebutuhan dan keinginan.
-          </p>
-        </div>
-        <div class="flex-shrink-0">
-          ${RBC_MASCOT.render('happy', 'w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28')}
-        </div>
-      </div>
-
-      <!-- Mascot Bubble -->
-      ${RBC_MASCOT.bubble("Di sekolah, di rumah, dan di pasar, kita sering melihat orang tua atau teman kita menggunakan uang. Tapi tahukah kamu, tidak semua barang yang kita sukai wajib dibeli? Mari kita cari tahu bedanya!")}
-
-      <!-- 1. INFOGRAFIS UANG DALAM KEHIDUPAN SEHARI-HARI (Urutan #1) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-emerald-200">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl">📊</span>
-          <div>
-            <span class="text-xs font-bold uppercase text-emerald-600 tracking-wider">Langkah 1</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Infografis: Uang dalam Kehidupan Sehari-hari</h2>
-          </div>
-        </div>
-
-        <p class="text-slate-600 text-sm mb-6 font-medium">
-          Amati infografis dan cerita bergambar mengenai empat kegiatan nyata menggunakan uang di bawah ini:
-        </p>
-
-        <!-- TAMPILAN POSTER INFOGRAFIS RESMI (FOTO 1) -->
-        <div class="mb-8 rounded-3xl overflow-hidden bg-gradient-to-b from-emerald-50 via-teal-50 to-white border-2 border-emerald-300 p-3.5 sm:p-6 shadow-xl group">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5 px-1">
-            <div class="flex items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-xs uppercase tracking-wider shadow-xs">
-                📊 Poster Infografis Pembelajaran
-              </span>
-              <span class="text-xs text-emerald-800 font-bold hidden sm:inline">
-                IPAS Kelas 3 SD • Kebutuhan & Keinginan
-              </span>
-            </div>
-            <button type="button" onclick="openImageLightbox('assets/images/foto1.jpeg', 'Infografis: Uang dalam Kehidupan Sehari-hari', 'IPAS Kelas 3 SD')" class="btn-playful inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black transition-all shadow-md">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
-              <span>Perbesar Poster HD 🔍</span>
-            </button>
-          </div>
-
-          <!-- Container Foto 1 -->
-          <div class="cursor-pointer overflow-hidden rounded-2xl bg-white border border-emerald-200 shadow-inner flex items-center justify-center relative hover:ring-4 hover:ring-emerald-200 transition-all" onclick="openImageLightbox('assets/images/foto1.jpeg', 'Infografis: Uang dalam Kehidupan Sehari-hari', 'IPAS Kelas 3 SD')">
-            <img src="assets/images/foto1.jpeg" alt="Infografis Uang dalam Kehidupan Sehari-hari" class="w-full max-h-[680px] object-contain rounded-2xl transition-transform duration-300 group-hover:scale-[1.01]" onerror="this.src='foto1.jpeg'"/>
-            <div class="absolute bottom-3 right-3 bg-slate-900/75 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1 rounded-full pointer-events-none opacity-85 group-hover:opacity-100 transition-opacity">
-              🔍 Klik untuk Memperbesar
-            </div>
-          </div>
-
-          <div class="mt-3.5 flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 gap-2">
-            <span class="font-medium text-slate-600">💡 <strong>Tip Belajar:</strong> Klik pada poster di atas untuk membaca teks infografis secara penuh!</span>
-            <span class="font-bold text-emerald-700 bg-emerald-100/90 px-2.5 py-0.5 rounded-md">Resolusi Tinggi 1131×1600</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-200 flex flex-col items-center text-center space-y-2">
-            <span class="text-4xl">🥪</span>
-            <h4 class="font-bold text-slate-800 text-base">Beli Makanan di Kantin</h4>
-            <p class="text-xs text-slate-600">Membayar nasi atau roti untuk mengisi energi tubuh saat lapar di sekolah.</p>
-            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">Fungsi: Alat Pembayaran</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-sky-50 border-2 border-sky-200 flex flex-col items-center text-center space-y-2">
-            <span class="text-4xl">✏️</span>
-            <h4 class="font-bold text-slate-800 text-base">Beli Alat Tulis di Toko</h4>
-            <p class="text-xs text-slate-600">Menukarkan uang dengan buku tulis dan pensil untuk keperluan belajar.</p>
-            <span class="text-xs font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-md">Fungsi: Alat Tukar</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-purple-50 border-2 border-purple-200 flex flex-col items-center text-center space-y-2">
-            <span class="text-4xl">🚌</span>
-            <h4 class="font-bold text-slate-800 text-base">Ongkos Angkutan</h4>
-            <p class="text-xs text-slate-600">Membayar jasa supir bus atau angkot saat perjalanan menuju sekolah.</p>
-            <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-md">Fungsi: Pembayaran Jasa</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-rose-50 border-2 border-rose-200 flex flex-col items-center text-center space-y-2">
-            <div class="w-14 h-14 flex items-center justify-center">
-              ${RBC_ICONS.celenganAyam('w-12 h-12 text-rose-600')}
-            </div>
-            <h4 class="font-bold text-slate-800 text-base">Menabung di Celengan</h4>
-            <p class="text-xs text-slate-600">Menyimpan sebagian uang saku agar terkumpul untuk masa depan.</p>
-            <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">Fungsi: Penyimpan Nilai</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. NARASI PENGHUBUNG (Urutan #2) -->
-      <div class="p-6 md:p-8 rounded-3xl bg-gradient-to-r from-amber-100 via-orange-100 to-yellow-100 border-3 border-amber-300 shadow-md">
-        <div class="flex items-start gap-4">
-          <div class="hidden sm:block flex-shrink-0">
-            ${RBC_MASCOT.render('thinking', 'w-20 h-20')}
-          </div>
-          <div class="space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-200 text-amber-900 text-xs font-bold uppercase tracking-wider">
-              📖 Narasi Penghubung
-            </div>
-            <blockquote class="text-slate-800 text-base md:text-lg font-bold leading-relaxed italic">
-              "Wah, Sekarang kalian sudah mengenal berbagai pecahan mata uang rupiah dan mengetahui nilai setiap uang. Uang dapat digunakan untuk membeli berbagai barang yang kita perlukan. Namun, dalam menggunakan uang, kita harus bisa menentukan barang yang benar-benar dibutuhkan dan barang yang hanya kita inginkan. Nah, mari kita pelajari lebih lanjut tentang perbedaan kebutuhan dan keinginan agar kita dapat menggunakan uang dengan bijak!"
-            </blockquote>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. VIDEO PEMBELAJARAN KEBUTUHAN & KEINGINAN (Urutan #3) -->
       <div class="card-pastel p-6 md:p-8 border-2 border-sky-200">
         <div class="flex items-center gap-3 mb-4">
           <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl">🎬</span>
           <div>
-            <span class="text-xs font-bold uppercase text-sky-600 tracking-wider">Langkah 3</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Video Edukasi: Kebutuhan vs Keinginan</h2>
+            <span class="text-xs font-bold uppercase text-sky-600 tracking-wider">Langkah 4</span>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Video Pembelajaran: Mengenal Uang Rupiah</h2>
           </div>
         </div>
 
-        <p class="text-slate-600 text-sm mb-6 font-medium">
-          Tonton video penjelasan seru di bawah ini untuk melihat contoh-contoh nyata dalam berbelanja:
+        <p class="text-slate-600 text-sm mb-4">
+          Simak video animasi berikut untuk melihat bagaimana uang rupiah dibuat dan digunakan sehari-hari:
         </p>
 
-        <div class="max-w-2xl mx-auto bg-slate-900 rounded-2xl overflow-hidden shadow-xl">
-          <div class="video-responsive">
-            <iframe src="https://www.youtube.com/embed/BCrFOo2-pOA" title="Video Kebutuhan vs Keinginan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <!-- Video 1: Uang Koin dan Kertas -->
+        <div class="space-y-3 mb-8">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800 text-sm">Bagian 1: Mengenal Jenis Uang Rupiah (Kertas & Logam)</span>
+            <span class="text-xs text-sky-600 font-semibold bg-sky-50 px-2 py-1 rounded-md">YouTube IPAS Kelas 3</span>
+          </div>
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border-2 border-slate-100 bg-slate-900">
+            <iframe 
+              src="https://www.youtube.com/embed/5F2o3eZgQ2I?enablejsapi=1" 
+              title="Mengenal Uang Rupiah Kelas 3 SD" 
+              class="absolute inset-0 w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Video 2: Cara Menggunakan Uang -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800 text-sm">Bagian 2: Nilai dan Kesetaraan Pecahan Uang</span>
+            <span class="text-xs text-sky-600 font-semibold bg-sky-50 px-2 py-1 rounded-md">YouTube IPAS Kelas 3</span>
+          </div>
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border-2 border-slate-100 bg-slate-900">
+            <iframe 
+              src="https://www.youtube.com/embed/P6Q4fXh5Z_k?enablejsapi=1" 
+              title="Nilai dan Kesetaraan Pecahan Uang" 
+              class="absolute inset-0 w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
           </div>
         </div>
       </div>
 
-      <!-- 4. MENGIDENTIFIKASI PERBEDAAN (Urutan #4) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-teal-200">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-xl">🧩</span>
+      <!-- MATERI INTERAKTIF: PECAHAN UANG RUPIAH (Dipindahkan dari Tahap E - HANYA MATERI SAJA) -->
+      <div class="card-pastel p-6 md:p-8 border-2 border-amber-300 bg-gradient-to-br from-amber-50/40 via-white to-sky-50/40 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">💰</span>
           <div>
-            <span class="text-xs font-bold uppercase text-teal-600 tracking-wider">Langkah 4</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Ayo Memilah: Detektif Kebutuhan & Keinginan!</h2>
-          </div>
-        </div>
-
-        <p class="text-slate-600 text-sm mb-6 font-medium">
-          Klik tombol <strong>"Kebutuhan"</strong> atau <strong>"Keinginan"</strong> pada setiap kartu barang di bawah ini:
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="sorting-items-container">
-          <!-- Item 1 -->
-          <div class="p-4 bg-white rounded-2xl border-2 border-slate-100 shadow-sm flex flex-col justify-between" data-answer="kebutuhan">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl">🍚</span>
-              <div>
-                <h4 class="font-bold text-slate-800 text-sm">Nasi dan Lauk Pauk</h4>
-                <p class="text-xs text-slate-500">Makanan pokok sehari-hari</p>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="handleSortItem(this, 'kebutuhan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 hover:bg-emerald-50 text-emerald-800">Kebutuhan</button>
-              <button onclick="handleSortItem(this, 'keinginan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-amber-300 hover:bg-amber-50 text-amber-800">Keinginan</button>
-            </div>
-          </div>
-
-          <!-- Item 2 -->
-          <div class="p-4 bg-white rounded-2xl border-2 border-slate-100 shadow-sm flex flex-col justify-between" data-answer="keinginan">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl">🏎️</span>
-              <div>
-                <h4 class="font-bold text-slate-800 text-sm">Mobil Remote Control</h4>
-                <p class="text-xs text-slate-500">Mainan baru di toko</p>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="handleSortItem(this, 'kebutuhan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 hover:bg-emerald-50 text-emerald-800">Kebutuhan</button>
-              <button onclick="handleSortItem(this, 'keinginan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-amber-300 hover:bg-amber-50 text-amber-800">Keinginan</button>
-            </div>
-          </div>
-
-          <!-- Item 3 -->
-          <div class="p-4 bg-white rounded-2xl border-2 border-slate-100 shadow-sm flex flex-col justify-between" data-answer="kebutuhan">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl">👕</span>
-              <div>
-                <h4 class="font-bold text-slate-800 text-sm">Seragam Sekolah</h4>
-                <p class="text-xs text-slate-500">Pakaian wajib untuk belajar di kelas</p>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="handleSortItem(this, 'kebutuhan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 hover:bg-emerald-50 text-emerald-800">Kebutuhan</button>
-              <button onclick="handleSortItem(this, 'keinginan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-amber-300 hover:bg-amber-50 text-amber-800">Keinginan</button>
-            </div>
-          </div>
-
-          <!-- Item 4 -->
-          <div class="p-4 bg-white rounded-2xl border-2 border-slate-100 shadow-sm flex flex-col justify-between" data-answer="keinginan">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl">🍦</span>
-              <div>
-                <h4 class="font-bold text-slate-800 text-sm">Es Krim 3 Rasa</h4>
-                <p class="text-xs text-slate-500">Jajanan manis pencuci mulut</p>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="handleSortItem(this, 'kebutuhan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 hover:bg-emerald-50 text-emerald-800">Kebutuhan</button>
-              <button onclick="handleSortItem(this, 'keinginan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-amber-300 hover:bg-amber-50 text-amber-800">Keinginan</button>
-            </div>
-          </div>
-
-          <!-- Item 5 -->
-          <div class="p-4 bg-white rounded-2xl border-2 border-slate-100 shadow-sm flex flex-col justify-between" data-answer="kebutuhan">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl">📚</span>
-              <div>
-                <h4 class="font-bold text-slate-800 text-sm">Buku Tulis & Pensil</h4>
-                <p class="text-xs text-slate-500">Perlengkapan wajib siswa</p>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="handleSortItem(this, 'kebutuhan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 hover:bg-emerald-50 text-emerald-800">Kebutuhan</button>
-              <button onclick="handleSortItem(this, 'keinginan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-amber-300 hover:bg-amber-50 text-amber-800">Keinginan</button>
-            </div>
-          </div>
-
-          <!-- Item 6 -->
-          <div class="p-4 bg-white rounded-2xl border-2 border-slate-100 shadow-sm flex flex-col justify-between" data-answer="keinginan">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl">✨</span>
-              <div>
-                <h4 class="font-bold text-slate-800 text-sm">Stiker Karakter Lucu</h4>
-                <p class="text-xs text-slate-500">Hiasan tempelan tambahan</p>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="handleSortItem(this, 'kebutuhan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 hover:bg-emerald-50 text-emerald-800">Kebutuhan</button>
-              <button onclick="handleSortItem(this, 'keinginan')" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-amber-300 hover:bg-amber-50 text-amber-800">Keinginan</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. PENJELASAN PENTINGNYA BIJAK MENGGUNAKAN UANG (Urutan #5) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-amber-200">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">💡</span>
-          <div>
-            <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Langkah 5</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Mengapa Kita Harus Bijak Menggunakan Uang?</h2>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
-            <h4 class="font-bold text-amber-900 flex items-center gap-2 text-sm md:text-base">
-              <span>1️⃣</span> Dahulukan Kebutuhan Pokok
-            </h4>
-            <p class="text-xs md:text-sm text-slate-600">
-              Jika uang saku kita terbatas, belilah barang yang wajib seperti makanan sehat atau alat tulis terlebih dahulu sebelum membeli mainan.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
-            <h4 class="font-bold text-emerald-900 flex items-center gap-2 text-sm md:text-base">
-              <span>2️⃣</span> Membiasakan Diri Menabung
-            </h4>
-            <p class="text-xs md:text-sm text-slate-600">
-              Menyisihkan uang saku setiap hari di celengan membuat kita punya cadangan uang saat ada keperluan mendesak di kemudian hari.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
-            <h4 class="font-bold text-sky-900 flex items-center gap-2 text-sm md:text-base">
-              <span>3️⃣</span> Menghindari Perilaku Boros
-            </h4>
-            <p class="text-xs md:text-sm text-slate-600">
-              Membeli barang keinginan yang tidak terpakai hanya akan menghabiskan uang secara sia-sia.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-2">
-            <h4 class="font-bold text-purple-900 flex items-center gap-2 text-sm md:text-base">
-              <span>4️⃣</span> Menghargai Jerih Payah Orang Tua
-            </h4>
-            <p class="text-xs md:text-sm text-slate-600">
-              Orang tua kita bekerja keras mencari nafkah, sehingga kita harus menggunakan setiap rupiah uang saku dengan penuh tanggung jawab.
-            </p>
-          </div>
-        </div>
-
-        <!-- Navigation Buttons -->
-        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
-          <button onclick="switchTab('d')" class="btn-playful w-full sm:w-auto px-5 py-3 rounded-2xl border-2 border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center gap-2 hover:bg-slate-50">
-            <span>⬅️ Kembali ke Tahap D</span>
-          </button>
-          <button onclick="completeStageHAndNext()" class="btn-playful w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-200">
-            <span>Selesai Tahap H & Lanjut ke Tahap E ➔</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function initTahapHView() {}
-
-function handleSortItem(btn, chosen) {
-  const card = btn.closest('.p-4');
-  const correct = card.getAttribute('data-answer');
-  if (chosen === correct) {
-    window.soundManager.playCorrect();
-    card.classList.remove('border-slate-100', 'border-rose-400');
-    card.classList.add('border-emerald-400', 'bg-emerald-50/50');
-    btn.classList.add('bg-emerald-600', 'text-white');
-    AppState.addReward(5, 1);
-  } else {
-    window.soundManager.playWrong();
-    card.classList.remove('border-slate-100', 'border-emerald-400');
-    card.classList.add('border-rose-300', 'bg-rose-50/50');
-  }
-}
-
-function completeStageHAndNext() {
-  AppState.markStageComplete('h');
-  switchTab('e');
-}
-
-/* ============================================================
-   VIEW 4: TAHAP E - EKSPLORASI (AYO MENJELAJAH & MARKET NIZA)
-   Point Penting Urutannya:
-   1. Materi interaktif pengenalan jenis dan nilai pecahan uang rupiah.
-   2. Simulasi jual beli melalui permainan Market Niza.
-   3. Mengamati pilihan barang & harga serta batas anggaran maksimal Rp20.000.
-   4. Membaca petunjuk dan memahami aturan penyelesaian 7 misi.
-   5. Mengerjakan misi 1–4: mengelompokkan uang, memasangkan nilai, mengurutkan, mencocokkan jumlah.
-   6. Mengerjakan misi 5–7: membayar roti, susu, dan buku dengan pecahan uang yang sesuai.
-   ============================================================ */
-function renderTahapEView() {
-  return `
-    <div class="space-y-6 sm:space-y-10 animate-fade-in">
-      <!-- Banner Area sesuai Storyboard -->
-      <div class="rounded-3xl bg-gradient-to-r from-amber-400 via-orange-500 to-yellow-500 p-4 sm:p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
-        <div class="space-y-2 text-center md:text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
-            <span>Tahap 3 dari 6</span> • <span>E - EKSPLORASI</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">AYO MENJELAJAH: Market Niza</h1>
-          <p class="text-amber-100 text-sm md:text-base font-medium max-w-xl">
-            Eksplorasi nilai uang Rupiah dan bermain simulasi jual beli dengan pilihan anggaran Rp10.000 hingga Rp50.000!
-          </p>
-        </div>
-        <div class="flex-shrink-0">
-          ${RBC_MASCOT.render('cheering', 'w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28')}
-        </div>
-      </div>
-
-      <!-- Mascot Greeting -->
-      ${RBC_MASCOT.bubble("Sekarang mari kita mencoba menggunakan uang dalam kegiatan berbelanja melalui permainan Belanja Pintar di Market Niza! Kamu bisa memilih uang belanjamu mulai dari Rp10.000 sampai Rp50.000. Perhatikan baik-baik ya, jangan sampai melebihi anggaran pilihanmu!")}
-
-      <!-- 1. MATERI INTERAKTIF PENGENALAN PECAHAN UANG (Urutan #1) -->
-      <div class="card-pastel p-6 md:p-8 border-3 border-amber-300 bg-gradient-to-br from-amber-50/40 via-white to-sky-50/40 shadow-md">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl shadow-inner">🪙</span>
-          <div>
-            <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Langkah 1</span>
+            <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Materi Pelajaran</span>
             <h2 class="text-xl md:text-2xl font-black text-slate-800">Materi Interaktif: Pecahan Uang Rupiah</h2>
           </div>
         </div>
 
-        <p class="text-slate-600 text-sm mb-6 font-medium">
+        <p class="text-slate-600 text-sm font-medium">
           Klik kartu uang di bawah ini untuk melihat detail nominal dan cerita pahlawannya:
         </p>
 
@@ -1620,6 +1077,309 @@ function renderTahapEView() {
           </div>
         </div>
       </div>
+
+      <!-- Navigation Buttons -->
+      <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+        <button onclick="switchTab('beranda')" class="btn-playful w-full sm:w-auto px-5 py-3 rounded-2xl border-2 border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center gap-2 hover:bg-slate-50">
+          <span>⬅️ Kembali ke Beranda</span>
+        </button>
+        <button onclick="completeStageDAndNext()" class="btn-playful w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-200">
+          <span>Selesai Tahap D & Lanjut ke Tahap H ➔</span>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function initTahapDView() {
+  // Initialization for Tahap D
+}
+
+function completeStageDAndNext() {
+  AppState.markStageComplete('d');
+  switchTab('h');
+}
+
+
+function renderTahapHView() {
+  return `
+    <div class="space-y-6 sm:space-y-10 animate-fade-in pb-12">
+      <!-- Banner Area sesuai Storyboard -->
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-500 via-teal-500 to-green-600 p-4 sm:p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
+            <span>Tahap 2 dari 6</span> • <span>H - HUBUNGKAN</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">HUBUNGKAN: Uang dengan Kebutuhanku</h1>
+          <p class="text-emerald-100 text-sm md:text-base font-medium max-w-xl">
+            Mengaitkan uang dengan fungsinya dalam kehidupan sehari-hari serta belajar membedakan kebutuhan dan keinginan.
+          </p>
+        </div>
+        <div class="flex-shrink-0">
+          ${RBC_MASCOT.render('thinking', 'w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28')}
+        </div>
+      </div>
+
+      <!-- Mascot Greeting -->
+      ${RBC_MASCOT.bubble("Kira-kira apa saja ya fungsi uang dalam hidup kita? Apakah semua barang yang kita inginkan harus langsung kita beli? Yuk, kita pelajari bersama bedanya kebutuhan dan keinginan!")}
+
+      <!-- 2. INFOGRAFIS FUNGSI UANG (Urutan #2) -->
+      <div class="card-pastel p-6 md:p-8 border-2 border-emerald-200">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl">📊</span>
+          <div>
+            <span class="text-xs font-bold uppercase text-emerald-600 tracking-wider">Infografis</span>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Infografis: 4 Fungsi Utama Uang</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex gap-4">
+            <span class="text-3xl">🔄</span>
+            <div>
+              <h4 class="font-bold text-slate-800 text-base">Alat Tukar</h4>
+              <p class="text-xs text-slate-600 mt-1">Uang menggantikan sistem barter (tukar barang). Kita memberikan uang untuk mendapatkan barang yang kita perlukan.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200 flex gap-4">
+            <span class="text-3xl">🏷️</span>
+            <div>
+              <h4 class="font-bold text-slate-800 text-base">Satuan Hitung (Penentu Nilai)</h4>
+              <p class="text-xs text-slate-600 mt-1">Uang menunjukkan harga atau nilai suatu barang. Contoh: Pensil seharga Rp2.000, Buku seharga Rp5.000.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200 flex gap-4">
+            <span class="text-3xl">💳</span>
+            <div>
+              <h4 class="font-bold text-slate-800 text-base">Alat Pembayaran Sah</h4>
+              <p class="text-xs text-slate-600 mt-1">Uang digunakan untuk membayar barang belanjaan, ongkos angkutan, atau jasa lainnya secara sah.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 flex gap-4">
+            <span class="text-3xl">🐷</span>
+            <div>
+              <h4 class="font-bold text-slate-800 text-base">Alat Penyimpan Nilai (Menabung)</h4>
+              <p class="text-xs text-slate-600 mt-1">Uang bisa disimpan di celengan atau bank untuk digunakan di masa depan atau untuk hal darurat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PERBEDAAN KEBUTUHAN VS KEINGINAN (Urutan #3) -->
+      <div class="card-pastel p-6 md:p-8 border-2 border-teal-200">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-xl">⚖️</span>
+          <div>
+            <span class="text-xs font-bold uppercase text-teal-600 tracking-wider">Langkah 3</span>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Kebutuhan vs Keinginan: Apa Bedanya?</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Kebutuhan Box -->
+          <div class="p-6 rounded-3xl bg-emerald-50/60 border-2 border-emerald-300 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">🍎</span>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Wajib Dipenuhi</span>
+                <h3 class="text-lg font-black text-slate-800">KEBUTUHAN</h3>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Segala sesuatu yang <strong>harus dipenuhi</strong> agar kita dapat hidup sehat, aman, dan belajar dengan baik. Jika tidak ada, kesehatan atau kelangsungan hidup kita bisa terganggu.
+            </p>
+            <div class="p-3 bg-white rounded-xl border border-emerald-200 text-xs text-slate-700 space-y-1">
+              <div class="font-bold text-emerald-800">Contoh Utama:</div>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Makanan pokok (nasi, sayur, air minum bersih)</li>
+                <li>Pakaian seragam dan pakaian sehari-hari</li>
+                <li>Tempat tinggal yang aman dan bersih</li>
+                <li>Buku tulis dan pensil untuk sekolah</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Keinginan Box -->
+          <div class="p-6 rounded-3xl bg-amber-50/60 border-2 border-amber-300 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">🎮</span>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Bisa Ditunda</span>
+                <h3 class="text-lg font-black text-slate-800">KEINGINAN</h3>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Segala sesuatu yang <strong>menyenangkan dan kita sukai</strong>, tetapi tidak wajib dipenuhi saat itu juga. Jika tidak ada, kita masih bisa hidup dengan baik dan sehat.
+            </p>
+            <div class="p-3 bg-white rounded-xl border border-amber-200 text-xs text-slate-700 space-y-1">
+              <div class="font-bold text-amber-800">Contoh Utama:</div>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Mainan mobil remot baru atau robot-robotan</li>
+                <li>Jajanan es krim mahal dan minuman manis kekinian</li>
+                <li>Sepatu roda atau baju bermerek untuk bergaya</li>
+                <li>Bermain game berbayar di tempat hiburan</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. AYOO TULISKAN KEBUTUHAN DAN KEINGINANMU (Revisi Langkah 4) -->
+      <div class="card-pastel p-6 md:p-8 border-2 border-indigo-200 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-xl">✍️</span>
+          <div>
+            <span class="text-xs font-bold uppercase text-indigo-600 tracking-wider">Aktivitas Mandiri</span>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Ayoo Tuliskan Kebutuhan dan Keinginanmu</h2>
+          </div>
+        </div>
+
+        <p class="text-slate-600 text-sm font-medium">
+          Tuliskan 5 contoh kebutuhanmu dan 5 contoh keinginanmu pada kolom di bawah ini:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Kolom 1: 5 Kebutuhanmu -->
+          <div class="p-5 rounded-3xl bg-emerald-50/70 border-2 border-emerald-300 space-y-3">
+            <div class="flex items-center gap-2 pb-2 border-b border-emerald-200">
+              <span class="text-2xl">🍎</span>
+              <h3 class="font-black text-emerald-950 text-base">Kolom 1: Tuliskan 5 Kebutuhanmu</h3>
+            </div>
+            <p class="text-[11px] text-slate-600">Hal penting yang wajib kamu miliki untuk hidup dan belajar:</p>
+            <div class="space-y-2">
+              ${[1, 2, 3, 4, 5].map(i => `
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-emerald-200 text-emerald-900 font-bold text-xs flex items-center justify-center flex-shrink-0">${i}</span>
+                  <input type="text" id="kebutuhan-input-${i}" class="w-full p-2.5 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-400 focus:outline-none text-xs font-medium bg-white" placeholder="Kebutuhan ${i} (Contoh: ${['Nasi dan lauk', 'Buku tulis', 'Air minum bersih', 'Pakaian seragam', 'Pensil dan penghapus'][i-1]})..."/>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Kolom 2: 5 Keinginanmu -->
+          <div class="p-5 rounded-3xl bg-amber-50/70 border-2 border-amber-300 space-y-3">
+            <div class="flex items-center gap-2 pb-2 border-b border-amber-200">
+              <span class="text-2xl">🎮</span>
+              <h3 class="font-black text-amber-950 text-base">Kolom 2: Tuliskan 5 Keinginanmu</h3>
+            </div>
+            <p class="text-[11px] text-slate-600">Hal yang kamu sukai tetapi pemenuhannya bisa ditunda:</p>
+            <div class="space-y-2">
+              ${[1, 2, 3, 4, 5].map(i => `
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-amber-200 text-amber-900 font-bold text-xs flex items-center justify-center flex-shrink-0">${i}</span>
+                  <input type="text" id="keinginan-input-${i}" class="w-full p-2.5 rounded-xl border border-amber-200 focus:ring-2 focus:ring-amber-400 focus:outline-none text-xs font-medium bg-white" placeholder="Keinginan ${i} (Contoh: ${['Mobil mainan remot', 'Minuman boba', 'Kartu stiker', 'Boneka baru', 'Topi karakter'][i-1]})..."/>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+          <button type="button" onclick="submitKebutuhanKeinginanList()" class="btn-playful px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+            <span>💾 Simpan 5 Kebutuhan &amp; 5 Keinginan 🌟</span>
+          </button>
+          <span id="kebutuhan-keinginan-status" class="text-xs font-bold text-emerald-800"></span>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+        <button onclick="switchTab('d')" class="btn-playful w-full sm:w-auto px-5 py-3 rounded-2xl border-2 border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center gap-2 hover:bg-slate-50">
+          <span>⬅️ Kembali ke Tahap D</span>
+        </button>
+        <button onclick="completeStageHAndNext()" class="btn-playful w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-200">
+          <span>Selesai Tahap H & Lanjut ke Tahap E ➔</span>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function initTahapHView() {
+  // Restore 5 kebutuhan & 5 keinginan from localStorage
+  try {
+    for (let i = 1; i <= 5; i++) {
+      const savedKeb = localStorage.getItem('rbc_kebutuhan_' + i);
+      const savedKei = localStorage.getItem('rbc_keinginan_' + i);
+      const elKeb = document.getElementById('kebutuhan-input-' + i);
+      const elKei = document.getElementById('keinginan-input-' + i);
+      if (elKeb && savedKeb) elKeb.value = savedKeb;
+      if (elKei && savedKei) elKei.value = savedKei;
+    }
+  } catch (e) {}
+}
+
+async function submitKebutuhanKeinginanList() {
+  const kebList = [];
+  const keiList = [];
+  for (let i = 1; i <= 5; i++) {
+    const vKeb = document.getElementById('kebutuhan-input-' + i)?.value.trim() || '';
+    const vKei = document.getElementById('keinginan-input-' + i)?.value.trim() || '';
+    if (vKeb) kebList.push(vKeb);
+    if (vKei) keiList.push(vKei);
+    try {
+      localStorage.setItem('rbc_kebutuhan_' + i, vKeb);
+      localStorage.setItem('rbc_keinginan_' + i, vKei);
+    } catch (e) {}
+  }
+
+  if (kebList.length === 0 && keiList.length === 0) {
+    alert('Mohon isi minimal satu kebutuhan dan satu keinginanmu ya!');
+    return;
+  }
+
+  window.soundManager.playFanfare();
+  const statusEl = document.getElementById('kebutuhan-keinginan-status');
+  if (statusEl) {
+    statusEl.innerHTML = '🎉 <span class="text-emerald-700 font-bold">Daftar berhasil disimpan! (+15 Poin)</span>';
+  }
+
+  AppState.addReward(15, 3, 'Menuliskan kebutuhan dan keinginan berhasil diselesaikan!');
+  AppState.showToast('✅ Berhasil menyimpan 5 kebutuhan dan 5 keinginan!');
+
+  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
+    try {
+      await window.RBC_SUPABASE.saveKebutuhanKeinginanSubmission({
+        nama: AppState.studentName || 'Teman Belajar',
+        kebutuhan: kebList,
+        keinginan: keiList
+      });
+    } catch (err) {
+      console.warn('Supabase save error:', err);
+    }
+  }
+}
+
+function completeStageHAndNext() {
+  AppState.markStageComplete('h');
+  switchTab('e');
+}
+
+
+function renderTahapEView() {
+  return `
+    <div class="space-y-6 sm:space-y-10 animate-fade-in">
+      <!-- Banner Area sesuai Storyboard -->
+      <div class="rounded-3xl bg-gradient-to-r from-amber-400 via-orange-500 to-yellow-500 p-4 sm:p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
+            <span>Tahap 3 dari 6</span> • <span>E - EKSPLORASI</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">Ayo Menjelajah</h1>
+          <p class="text-amber-100 text-sm md:text-base font-medium max-w-xl">
+            Eksplorasi nilai uang Rupiah dan bermain simulasi jual beli dengan pilihan anggaran Rp10.000 hingga Rp50.000!
+          </p>
+        </div>
+        <div class="flex-shrink-0">
+          ${RBC_MASCOT.render('cheering', 'w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28')}
+        </div>
+      </div>
+
+      <!-- Mascot Greeting -->
+      ${RBC_MASCOT.bubble("Sekarang mari kita mencoba menggunakan uang dalam kegiatan berbelanja melalui permainan Belanja Pintar di Market Niza! Kamu bisa memilih uang belanjamu mulai dari Rp10.000 sampai Rp50.000. Perhatikan baik-baik ya, jangan sampai melebihi anggaran pilihanmu!")}
 
       <!-- 2 & 3. SIMULASI JUAL BELI "MARKET NIZA" & ANGGARAN RP20.000 (Urutan #2 & #3) -->
       <div class="card-pastel p-6 md:p-8 border-3 border-emerald-300 bg-gradient-to-br from-emerald-50/50 via-white to-sky-50/50">
@@ -2408,7 +2168,7 @@ function completeStageEAndNext() {
 
 function renderTahapTView() {
   return `
-    <div class="space-y-10 animate-fade-in pb-12">
+    <div class="space-y-8 animate-fade-in pb-12">
       <!-- 1. BANNER HERO RUANG DISKUSI -->
       <div class="rounded-3xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 p-6 md:p-8 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 border-4 border-violet-300/40">
         <div class="space-y-3 z-10 max-w-2xl">
@@ -2416,854 +2176,412 @@ function renderTahapTView() {
             <span>Tahap 4 dari 6</span> • <span>T - TUKAR GAGASAN</span>
           </div>
           <h1 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
-            RUANG DISKUSI: Saling Berbagi Temuan & Menanggapi Pendapat 💬
+            RUANG DISKUSI
           </h1>
-          <p class="text-violet-100 text-sm md:text-base font-medium leading-relaxed bg-black/10 p-3 rounded-2xl border border-white/10">
-            <strong>Tujuan Pembelajaran:</strong> Memberikan ruang bagi peserta didik untuk berbagi temuan, berdiskusi, dan menanggapi pendapat teman mengenai kebutuhan dan keinginan secara santun dan saling menghargai.
+          <p class="text-violet-100 text-sm md:text-base font-medium leading-relaxed">
+            Berbagi pendapat dan saling menanggapi dengan bahasa santun.
           </p>
-          <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
-            <span class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 shadow-sm flex items-center gap-1">
-              ⭐ 5 Kegiatan LKPD
-            </span>
-            <span class="px-3 py-1 rounded-full bg-emerald-400 text-emerald-950 shadow-sm flex items-center gap-1">
-              📌 Papan Padlet Tersemat
-            </span>
-            <span class="px-3 py-1 rounded-full bg-rose-400 text-rose-950 shadow-sm flex items-center gap-1">
-              💬 Tanggapan Santun
-            </span>
-          </div>
         </div>
         <div class="flex-shrink-0 z-10 text-center">
-          ${RBC_MASCOT.render('happy', 'w-28 h-28 md:w-36 md:h-36')}
-          <span class="inline-block mt-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-black text-white">
-            Ciko Teman Belajar
-          </span>
+          ${RBC_MASCOT.render('happy', 'w-24 h-24 md:w-32 md:h-32')}
         </div>
       </div>
 
       <!-- Mascot Interactive Bubble -->
       ${RBC_MASCOT.bubble(
-        "Halo Teman Belajar! Di Ruang Diskusi ini, kita akan membaca aturan diskusi santun, mengamati gambar dan cerita 4 barang sehari-hari, mengerjakan 5 kegiatan LKPD seru, lalu berbagi hasil di papan Padlet dan saling memberi tanggapan santun. Semangat belajar ya! 🌟"
+        "Halo Teman Belajar! Di Ruang Diskusi ini, mari selesaikan kegiatan LKPD, membaca aturan diskusi santun, dan saling bertukar pendapat pada ruang diskusi bersama!"
       )}
 
-      <!-- 2. ATURAN DISKUSI SANTUN -->
-      <section class="card-pastel p-6 md:p-8 border-3 border-violet-300 bg-gradient-to-br from-violet-50/80 via-white to-purple-50/80 shadow-md">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-violet-100">
+      <!-- SUSUNAN 1: LKPD DIGITAL -->
+      <section class="card-pastel p-6 md:p-8 border-3 border-violet-300 bg-white shadow-lg space-y-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-violet-100">
           <div>
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold uppercase tracking-wider mb-2">
-              <span>Etika & Karakter Pancasila</span>
+              <span>Lembar Kerja Peserta Didik</span>
             </div>
-            <h2 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-              <span>📜 Aturan Diskusi Santun</span>
+            <h2 class="text-2xl md:text-3xl font-black text-slate-800 flex items-center gap-2">
+              <span>📝 LKPD: Kebutuhan dan Keinginan</span>
             </h2>
-            <p class="text-sm text-slate-600 mt-1 max-w-2xl">
-              Web belajar menyajikan aturan diskusi santun, seperti mendengarkan pendapat teman, menggunakan bahasa yang baik, dan menghargai perbedaan pendapat. Peserta didik membaca dan memahami aturan tersebut sebelum memulai diskusi.
+            <p class="text-xs md:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+              Kerjakan kegiatan LKPD berikut secara mandiri dengan mengelompokkan barang, memberikan alasan, dan menganalisis cerita prioritas belanja!
             </p>
           </div>
-          <button onclick="commitToPoliteRules(this)" class="btn-playful px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold text-xs flex items-center gap-2 shadow-sm flex-shrink-0">
+          <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-violet-50 text-violet-800 border border-violet-200">
+            Aktivitas Interaktif Siswa
+          </span>
+        </div>
+
+        <!-- KEGIATAN 1: GABUNGAN KELOMPOKKAN & ALASAN -->
+        <div class="p-5 md:p-6 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center">1</span>
+              <div>
+                <h3 class="text-base md:text-lg font-black text-slate-800">Kegiatan 1: Kelompokkan Barang dan Tuliskan Alasannya</h3>
+                <span class="text-[11px] text-slate-500 font-semibold">Tentukan kategori (Kebutuhan / Keinginan) dan jelaskan alasan pilihanmu:</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200">
+              Contoh: Nasi hangat termasuk kebutuhan atau keinginan? Apa alasannya?
+            </span>
+          </div>
+
+          <!-- 4 BARANG DENGAN PILIHAN & ALASAN -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 1. Nasi Hangat -->
+            <div class="p-4 bg-white rounded-2xl border-2 border-indigo-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-3xl">🍚</span>
+                  <div>
+                    <h4 class="font-black text-slate-800 text-sm">Nasi Hangat</h4>
+                    <span class="text-[11px] text-slate-500">Makanan pokok harian</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Barang 1</span>
+              </div>
+              <p class="text-xs text-slate-700 font-semibold">Nasi hangat termasuk kebutuhan atau keinginan? Apa alasannya?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setLkpdCombinedCategory('nasi', 'kebutuhan')" id="btn-lkpd-nasi-keb" class="px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-center">
+                  ✅ Kebutuhan
+                </button>
+                <button type="button" onclick="setLkpdCombinedCategory('nasi', 'keinginan')" id="btn-lkpd-nasi-kei" class="px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors text-center">
+                  ✨ Keinginan
+                </button>
+              </div>
+              <div>
+                <label for="lkpd-alasan-nasi" class="block text-[11px] font-bold text-slate-700 mb-1">Tulis Alasanmu:</label>
+                <textarea id="lkpd-alasan-nasi" rows="2" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-400 focus:outline-none" placeholder="Tulis alasanmu di sini... (Contoh: Karena nasi adalah makanan pokok yang memberi energi bagi tubuh agar tidak lemas)"></textarea>
+              </div>
+            </div>
+
+            <!-- 2. Buku Tulis -->
+            <div class="p-4 bg-white rounded-2xl border-2 border-indigo-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-3xl">📖</span>
+                  <div>
+                    <h4 class="font-black text-slate-800 text-sm">Buku Tulis</h4>
+                    <span class="text-[11px] text-slate-500">Peralatan belajar di sekolah</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Barang 2</span>
+              </div>
+              <p class="text-xs text-slate-700 font-semibold">Buku tulis termasuk kebutuhan atau keinginan? Apa alasannya?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setLkpdCombinedCategory('buku', 'kebutuhan')" id="btn-lkpd-buku-keb" class="px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-center">
+                  ✅ Kebutuhan
+                </button>
+                <button type="button" onclick="setLkpdCombinedCategory('buku', 'keinginan')" id="btn-lkpd-buku-kei" class="px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors text-center">
+                  ✨ Keinginan
+                </button>
+              </div>
+              <div>
+                <label for="lkpd-alasan-buku" class="block text-[11px] font-bold text-slate-700 mb-1">Tulis Alasanmu:</label>
+                <textarea id="lkpd-alasan-buku" rows="2" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-400 focus:outline-none" placeholder="Tulis alasanmu di sini... (Contoh: Karena buku tulis penting untuk mencatat penjelasan guru dan belajar)"></textarea>
+              </div>
+            </div>
+
+            <!-- 3. Mainan Mobil Remot -->
+            <div class="p-4 bg-white rounded-2xl border-2 border-indigo-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-3xl">🚗</span>
+                  <div>
+                    <h4 class="font-black text-slate-800 text-sm">Mainan Mobil Remot</h4>
+                    <span class="text-[11px] text-slate-500">Hiburan dan kesenangan</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Barang 3</span>
+              </div>
+              <p class="text-xs text-slate-700 font-semibold">Mainan mobil remot termasuk kebutuhan atau keinginan? Apa alasannya?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setLkpdCombinedCategory('mainan', 'kebutuhan')" id="btn-lkpd-mainan-keb" class="px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-center">
+                  ✅ Kebutuhan
+                </button>
+                <button type="button" onclick="setLkpdCombinedCategory('mainan', 'keinginan')" id="btn-lkpd-mainan-kei" class="px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors text-center">
+                  ✨ Keinginan
+                </button>
+              </div>
+              <div>
+                <label for="lkpd-alasan-mainan" class="block text-[11px] font-bold text-slate-700 mb-1">Tulis Alasanmu:</label>
+                <textarea id="lkpd-alasan-mainan" rows="2" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-400 focus:outline-none" placeholder="Tulis alasanmu di sini... (Contoh: Karena hanya hiburan dan kesenangan tambahan, jika tidak dibeli tidak mengganggu kelangsungan hidup)"></textarea>
+              </div>
+            </div>
+
+            <!-- 4. Jajanan Manis/Ciki -->
+            <div class="p-4 bg-white rounded-2xl border-2 border-indigo-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-3xl">🍫</span>
+                  <div>
+                    <h4 class="font-black text-slate-800 text-sm">Jajanan Manis / Ciki</h4>
+                    <span class="text-[11px] text-slate-500">Camilan tambahan</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Barang 4</span>
+              </div>
+              <p class="text-xs text-slate-700 font-semibold">Jajanan manis/ciki termasuk kebutuhan atau keinginan? Apa alasannya?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setLkpdCombinedCategory('jajanan', 'kebutuhan')" id="btn-lkpd-jajanan-keb" class="px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-center">
+                  ✅ Kebutuhan
+                </button>
+                <button type="button" onclick="setLkpdCombinedCategory('jajanan', 'keinginan')" id="btn-lkpd-jajanan-kei" class="px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors text-center">
+                  ✨ Keinginan
+                </button>
+              </div>
+              <div>
+                <label for="lkpd-alasan-jajanan" class="block text-[11px] font-bold text-slate-700 mb-1">Tulis Alasanmu:</label>
+                <textarea id="lkpd-alasan-jajanan" rows="2" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-400 focus:outline-none" placeholder="Tulis alasanmu di sini... (Contoh: Karena merupakan camilan pelengkap, tubuh tetap sehat dan bisa belajar tanpa jajan)"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KEGIATAN 2 (DARI KEGIATAN 4): KISAH UANG SAKU DONI -->
+        <div class="p-5 md:p-6 rounded-2xl bg-sky-50/70 border-2 border-sky-200 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-black text-sm flex items-center justify-center">2</span>
+              <div>
+                <h3 class="text-base md:text-lg font-black text-slate-800">Kegiatan 2: Ayo Berpikir! Kasus Prioritas Belanja</h3>
+                <span class="text-[11px] text-slate-500 font-semibold">Menganalisis cerita bergambar & menentukan keputusan belanja terbaik</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-sky-700 bg-white px-3 py-1 rounded-full border border-sky-200">
+              Kisah Uang Saku Doni
+            </span>
+          </div>
+
+          <div class="p-4 bg-white rounded-2xl border border-sky-100 shadow-sm space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="text-3xl">🎒</span>
+              <div class="space-y-1">
+                <h4 class="font-black text-slate-800 text-sm md:text-base">Kisah Uang Saku Doni: Mana yang Harus Diprioritaskan?</h4>
+                <p class="text-xs text-slate-600 leading-relaxed text-justify">
+                  Doni membawa uang saku sebesar <strong>Rp 10.000</strong> ke sekolah. Saat tiba di kelas, pensil Doni patah dan tidak ada rautan, padahal jam pertama ada latihan menulis. Perut Doni juga lapar karena belum sarapan. Di kantin sekolah tersedia:
+                </p>
+                <ul class="text-xs text-slate-700 list-disc pl-5 space-y-0.5 font-medium">
+                  <li>✏️ Pensil baru: <strong>Rp 2.000</strong></li>
+                  <li>🥪 Roti gandum sehat penahan lapar: <strong>Rp 5.000</strong></li>
+                  <li>🤖 Gantungan kunci robot edisi terbatas: <strong>Rp 10.000</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-2 space-y-2">
+              <div class="text-xs font-bold text-slate-700">Tentukan keputusan terbaik yang perlu diprioritaskan Doni:</div>
+              <div class="space-y-2">
+                <label onclick="choosePriority('A')" id="priority-opt-A" class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-sky-50 transition-all flex items-center gap-3 cursor-pointer text-xs font-medium text-slate-700">
+                  <input type="radio" name="priority_choice" value="A" class="text-sky-600"/>
+                  <span><strong>Pilihan A:</strong> Membeli gantungan kunci robot seharga Rp 10.000 sampai uang habis, menahan lapar, dan tidak bisa menulis.</span>
+                </label>
+
+                <label onclick="choosePriority('B')" id="priority-opt-B" class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-sky-50 transition-all flex items-center gap-3 cursor-pointer text-xs font-medium text-slate-700">
+                  <input type="radio" name="priority_choice" value="B" class="text-sky-600"/>
+                  <span><strong>Pilihan B:</strong> Membeli pensil (Rp 2.000) dan roti sehat (Rp 5.000) = total Rp 7.000, lalu menyimpan sisa uang Rp 3.000 di saku/celengan.</span>
+                </label>
+
+                <label onclick="choosePriority('C')" id="priority-opt-C" class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-sky-50 transition-all flex items-center gap-3 cursor-pointer text-xs font-medium text-slate-700">
+                  <input type="radio" name="priority_choice" value="C" class="text-sky-600"/>
+                  <span><strong>Pilihan C:</strong> Tidak membeli apa pun dan meminjam pensil teman seharian tanpa sarapan.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-1">
+            <span id="priority-feedback" class="text-xs font-bold text-sky-800">
+              Pilih salah satu opsi prioritas di atas.
+            </span>
+            <button type="button" onclick="checkPriorityDecision()" class="btn-playful w-full sm:w-auto px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+              <span>🎯 Kunci Jawaban Prioritas</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TOMBOL SIMPAN KESELURUHAN LKPD -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-violet-50/60 p-4 rounded-2xl border border-violet-200">
+          <div class="space-y-0.5">
+            <span class="text-xs font-black text-violet-900 block">💾 Simpan Hasil LKPD Siswa</span>
+            <p class="text-[11px] text-slate-600">Simpan seluruh jawaban pengelompokan, alasan, dan pilihan prioritas ke database belajar.</p>
+          </div>
+          <button type="button" onclick="saveCombinedLkpd()" class="btn-playful px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+            <span>💾 Simpan &amp; Kunci Jawaban LKPD 🌟</span>
+          </button>
+        </div>
+        <div id="lkpd-feedback-area" class="hidden"></div>
+      </section>
+
+      <!-- SUSUNAN 2: ATURAN DISKUSI SANTUN (Disederhanakan jadi 2 aturan saja) -->
+      <section class="card-pastel p-6 md:p-8 border-3 border-violet-200 bg-gradient-to-br from-violet-50/70 via-white to-purple-50/70 shadow-md space-y-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-violet-100">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold uppercase tracking-wider mb-1">
+              <span>Etika Berdiskusi</span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-black text-slate-800">
+              📜 Aturan Diskusi Santun
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Pahami 2 aturan berikut saat menulis pendapat dan memberikan tanggapan kepada teman di website:
+            </p>
+          </div>
+          <button type="button" onclick="commitToPoliteRules(this)" class="btn-playful px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm flex-shrink-0">
             <span>✅ Saya Siap Diskusi Santun!</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Aturan 1 -->
-          <div class="p-5 rounded-2xl bg-white border-2 border-sky-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-violet-200 shadow-2xs space-y-2">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-black text-lg flex-shrink-0">
-                👂
-              </div>
+              <span class="w-10 h-10 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-xl flex-shrink-0">✍️</span>
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 block">Aturan 1</span>
-                <h3 class="font-black text-slate-800 text-base">Mendengarkan Pendapat</h3>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-violet-600 block">Aturan 1</span>
+                <h3 class="font-black text-slate-800 text-sm sm:text-base">Menggunakan Bahasa yang Baik &amp; Santun</h3>
               </div>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Mendengarkan dan membaca pendapat teman dengan saksama tanpa memotong pembicaraan atau meremehkan pendapat orang lain.
+            <p class="text-xs text-slate-600 leading-relaxed pl-13">
+              Gunakan kata-kata yang sopan, ramah, dan bersahabat ketika menulis pendapat maupun membalas komentar teman di kolom diskusi website.
             </p>
-            <div class="text-[11px] font-bold text-sky-700 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-100 flex items-center gap-1.5">
-              <span>💡 Kunci:</span> Fokus menyimak dengan penuh perhatian
-            </div>
           </div>
 
           <!-- Aturan 2 -->
-          <div class="p-5 rounded-2xl bg-white border-2 border-emerald-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-violet-200 shadow-2xs space-y-2">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-lg flex-shrink-0">
-                💬
-              </div>
+              <span class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl flex-shrink-0">🤝</span>
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 block">Aturan 2</span>
-                <h3 class="font-black text-slate-800 text-base">Bahasa yang Baik</h3>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 block">Aturan 2</span>
+                <h3 class="font-black text-slate-800 text-sm sm:text-base">Menghargai Perbedaan Pendapat</h3>
               </div>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Menggunakan bahasa yang santun, ramah, dan bersahabat saat menyampaikan alasan maupun saat menuliskan komentar tanggapan.
+            <p class="text-xs text-slate-600 leading-relaxed pl-13">
+              Setiap teman memiliki pengalaman dan cara berpikir yang berbeda. Hormati setiap pendapat yang masuk dan berikan saran positif tanpa mengejek.
             </p>
-            <div class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100 flex items-center gap-1.5">
-              <span>💡 Kunci:</span> Sopan dan saling menyemangati
-            </div>
-          </div>
-
-          <!-- Aturan 3 -->
-          <div class="p-5 rounded-2xl bg-white border-2 border-amber-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-lg flex-shrink-0">
-                🤝
-              </div>
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 block">Aturan 3</span>
-                <h3 class="font-black text-slate-800 text-base">Hargai Perbedaan</h3>
-              </div>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Menghargai perbedaan pendapat. Jika ada kekeliruan pemahaman, bahas bersama secara damai untuk memperbaiki konsep belajar.
-            </p>
-            <div class="text-[11px] font-bold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-100 flex items-center gap-1.5">
-              <span>💡 Kunci:</span> Berbeda itu wajar, belajar bersama!
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. GAMBAR DAN CERITA SEDERHANA -->
-      <section class="card-pastel p-6 md:p-8 border-3 border-amber-200 bg-gradient-to-br from-amber-50/50 via-white to-orange-50/50 shadow-md space-y-6">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
-            <span>Studi Kasus Kontekstual Kelas 3</span>
-          </div>
-          <h2 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-            <span>📖 Gambar dan Cerita Sederhana: 4 Barang Sehari-hari</span>
-          </h2>
-          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
-            Web belajar menampilkan gambar dan cerita sederhana mengenai beberapa barang, seperti nasi, buku tulis, mainan, dan jajanan. Peserta didik mengamati gambar dan membaca cerita yang disajikan sebelum mengerjakan LKPD.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Barang 1: Nasi -->
-          <div class="p-5 rounded-2xl bg-white border-2 border-emerald-200 shadow-sm hover:border-emerald-400 transition-all space-y-3 flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-3xl shadow-inner mx-auto md:mx-0">
-                🍚
-              </div>
-              <div class="flex items-center justify-between">
-                <h3 class="font-black text-slate-800 text-base">1. Nasi Hangat</h3>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">Makanan Pokok</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed text-justify">
-                Setiap pagi sebelum berangkat ke sekolah, Dimas selalu sarapan sepiring nasi hangat bersama lauk. Nasi adalah makanan pokok yang memberi energi bagi tubuh Dimas agar bisa berpikir jernih, bermain, dan konsentrasi saat belajar di kelas.
-              </p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-[11px] text-emerald-900 font-medium">
-              ❓ <strong>Pertanyaan Penuntun:</strong> Apa yang terjadi jika Dimas tidak makan nasi berhari-hari? Tubuh menjadi lemas dan sakit.
-            </div>
-          </div>
-
-          <!-- Barang 2: Buku Tulis -->
-          <div class="p-5 rounded-2xl bg-white border-2 border-sky-200 shadow-sm hover:border-sky-400 transition-all space-y-3 flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center text-3xl shadow-inner mx-auto md:mx-0">
-                📖
-              </div>
-              <div class="flex items-center justify-between">
-                <h3 class="font-black text-slate-800 text-base">2. Buku Tulis</h3>
-                <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-extrabold text-[10px]">Alat Belajar</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed text-justify">
-                Buku tulis Siti sudah terisi penuh catatan matematika. Besok pagi, Bu Guru akan mengajarkan materi pecahan baru dan memberikan tugas latihan yang harus dikerjakan serta dipelajari kembali di rumah.
-              </p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-[11px] text-sky-900 font-medium">
-              ❓ <strong>Pertanyaan Penuntun:</strong> Mengapa buku tulis sangat diperlukan saat belajar di sekolah?
-            </div>
-          </div>
-
-          <!-- Barang 3: Mainan -->
-          <div class="p-5 rounded-2xl bg-white border-2 border-rose-200 shadow-sm hover:border-rose-400 transition-all space-y-3 flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center text-3xl shadow-inner mx-auto md:mx-0">
-                🚗
-              </div>
-              <div class="flex items-center justify-between">
-                <h3 class="font-black text-slate-800 text-base">3. Mainan Robot/Mobil</h3>
-                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-extrabold text-[10px]">Hiburan</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed text-justify">
-                Saat jalan-jalan sore, Budi melihat mainan mobil remot balap yang menyala lampunya. Di kamarnya, Budi sudah memiliki 5 mobil mainan yang kondisinya masih sangat bagus dan seru untuk dimainkan bersama adik.
-              </p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-100 text-[11px] text-rose-900 font-medium">
-              ❓ <strong>Pertanyaan Penuntun:</strong> Jika mobil remot baru tidak dibeli sekarang, apakah mengganggu kesehatan Budi?
-            </div>
-          </div>
-
-          <!-- Barang 4: Jajanan -->
-          <div class="p-5 rounded-2xl bg-white border-2 border-amber-200 shadow-sm hover:border-amber-400 transition-all space-y-3 flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-3xl shadow-inner mx-auto md:mx-0">
-                🍫
-              </div>
-              <div class="flex items-center justify-between">
-                <h3 class="font-black text-slate-800 text-base">4. Jajanan Manis/Ciki</h3>
-                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[10px]">Camilan Tambahan</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed text-justify">
-                Saat jam istirahat tiba, Doni sudah makan bekal roti isi telur sehat dari ibu hingga kenyang. Namun, Doni melihat temannya membeli permen gulali manis dan keripik ciki berhadiah stiker kartun lucu.
-              </p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100 text-[11px] text-amber-900 font-medium">
-              ❓ <strong>Pertanyaan Penuntun:</strong> Apakah jajanan manis berhadiah stiker wajib dibeli saat perut sudah kenyang?
-            </div>
-          </div>
-        </div>
-
-        <!-- Slot Diskusi Bersama (Terhubung ke Ruang Kolaborasi Narasi Kelas) -->
-        <div class="p-5 sm:p-7 rounded-3xl bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100 border-4 border-amber-400 ring-4 ring-amber-200/60 shadow-xl space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500 text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-sm">
-              <span>💬</span> <span>SLOT DISKUSI BERSAMA • KOLABORASI NARASI</span>
-            </span>
-            <span class="text-xs font-black text-amber-900 bg-white px-3 py-1 rounded-full border border-amber-300 animate-pulse">
-              🔥 Ayo Berbagi Opini!
-            </span>
-          </div>
-
-          <div class="space-y-1.5">
-            <h3 class="font-black text-slate-900 text-lg sm:text-2xl">
-              Mari Berdiskusi Tentang 4 Barang di Atas!
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-              Setelah mengamati gambar dan membaca cerita sederhana di atas, tuliskan pendapatmu langsung pada <strong>Ruang Kolaborasi Narasi</strong> di bagian bawah halaman ini bersama teman sekelas:
-            </p>
-          </div>
-
-          <button onclick="document.getElementById('kolaborasi-section')?.scrollIntoView({ behavior: 'smooth' })" class="btn-playful w-full px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:to-red-600 text-white font-black text-sm sm:text-lg flex items-center justify-center gap-2.5 shadow-xl">
-            <span>💬 BUKA RUANG KOLABORASI NARASI KELAS ↓</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- 4. LKPD DIGITAL: 5 KEGIATAN INTERAKTIF -->
-      <section class="card-pastel p-6 md:p-8 border-3 border-teal-300 bg-white shadow-lg space-y-8">
-        <!-- Banner LKPD Digital -->
-        <div class="rounded-2xl bg-gradient-to-r from-teal-500 via-emerald-500 to-teal-600 p-6 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
-          <div class="space-y-2 max-w-xl">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-black uppercase tracking-wider">
-              <span>Lembar Kerja Peserta Didik Digital</span>
-            </div>
-            <h2 class="text-2xl md:text-3xl font-black">LKPD Digital: Kebutuhan dan Keinginan 📝</h2>
-            <p class="text-teal-50 text-xs md:text-sm font-medium leading-relaxed">
-              Kerjakan LKPD digital interaktif di bawah ini secara mandiri dengan mengelompokkan barang ke dalam kategori kebutuhan atau keinginan berdasarkan gambar dan cerita di atas!
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0 w-full md:w-auto">
-            <div class="px-5 py-3 rounded-2xl bg-white/20 border border-white/30 text-white font-black text-xs md:text-sm flex items-center justify-center gap-2">
-              <span>✨ Langsung Interaktif di Web</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5 KEGIATAN LKPD INTERAKTIF -->
-        <div class="space-y-6">
-          <div class="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-slate-200">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Panduan Aktivitas</span>
-              <h3 class="text-xl font-black text-slate-800">5 Kegiatan LKPD Interaktif</h3>
-            </div>
-            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
-              Kerjakan Berurutan dari (1) hingga (5)
-            </span>
-          </div>
-
-          <div class="space-y-6">
-            <!-- (1) Ayo Amati Barang! -->
-            <div class="p-5 md:p-6 rounded-2xl bg-teal-50/70 border-2 border-teal-200 space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-xl bg-teal-600 text-white font-black text-sm flex items-center justify-center">1</span>
-                  <h4 class="text-lg font-black text-slate-800">Kegiatan 1: Ayo Amati Barang! 🔍</h4>
-                </div>
-                <span class="text-xs font-bold text-teal-700 bg-white px-3 py-1 rounded-full border border-teal-200">
-                  Mengamati berbagai gambar barang sehari-hari
-                </span>
-              </div>
-              <p class="text-xs md:text-sm text-slate-600">
-                Amati secara cermat keempat gambar barang di atas (Nasi, Buku Tulis, Mainan, dan Jajanan). Perhatikan fungsi, manfaat, dan apa yang terjadi jika barang tersebut ada atau tidak ada.
-              </p>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-center text-xs font-bold">
-                <div class="p-3 bg-white rounded-xl border border-teal-100 shadow-sm flex flex-col items-center gap-1">
-                  <span class="text-2xl">🍚</span>
-                  <span>Nasi Hangat</span>
-                  <span class="text-[10px] text-slate-500 font-normal">Makanan Pokok</span>
-                </div>
-                <div class="p-3 bg-white rounded-xl border border-teal-100 shadow-sm flex flex-col items-center gap-1">
-                  <span class="text-2xl">📖</span>
-                  <span>Buku Tulis</span>
-                  <span class="text-[10px] text-slate-500 font-normal">Alat Belajar</span>
-                </div>
-                <div class="p-3 bg-white rounded-xl border border-teal-100 shadow-sm flex flex-col items-center gap-1">
-                  <span class="text-2xl">🚗</span>
-                  <span>Mainan</span>
-                  <span class="text-[10px] text-slate-500 font-normal">Hiburan Anak</span>
-                </div>
-                <div class="p-3 bg-white rounded-xl border border-teal-100 shadow-sm flex flex-col items-center gap-1">
-                  <span class="text-2xl">🍫</span>
-                  <span>Jajanan</span>
-                  <span class="text-[10px] text-slate-500 font-normal">Camilan Manis</span>
-                </div>
-              </div>
-              <div class="flex items-center justify-between pt-2">
-                <span id="observed-badge" class="text-xs font-bold text-teal-800 flex items-center gap-1">
-                  ⚪ Belum dikonfirmasi
-                </span>
-                <button onclick="confirmObserveStep()" class="btn-playful px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
-                  <span>✅ Tandai: Sudah Amati Barang!</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- (2) Ayo Kelompokkan! -->
-            <div class="p-5 md:p-6 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center">2</span>
-                  <h4 class="text-lg font-black text-slate-800">Kegiatan 2: Ayo Kelompokkan! 📦</h4>
-                </div>
-                <span class="text-xs font-bold text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200">
-                  Mengelompokkan barang ke dalam Kebutuhan dan Keinginan
-                </span>
-              </div>
-              <p class="text-xs md:text-sm text-slate-600">
-                Pilihlah kelompok yang tepat untuk masing-masing barang berdasarkan pengamatanmu:
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-1">
-                <!-- Item Nasi -->
-                <div class="p-3.5 sm:p-4 bg-white rounded-2xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-                  <div class="flex items-center gap-2.5 sm:gap-3">
-                    <span class="text-2xl sm:text-3xl">🍚</span>
-                    <div>
-                      <div class="font-bold text-slate-800 text-xs sm:text-sm">Nasi Hangat</div>
-                      <div class="text-[11px] text-slate-500">Makanan pokok harian</div>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2 w-full sm:w-auto">
-                    <button onclick="setLkpdGroup('nasi', 'kebutuhan')" id="btn-nasi-keb" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-center">
-                      Kebutuhan
-                    </button>
-                    <button onclick="setLkpdGroup('nasi', 'keinginan')" id="btn-nasi-kei" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors text-center">
-                      Keinginan
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Item Buku -->
-                <div class="p-3.5 sm:p-4 bg-white rounded-2xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-                  <div class="flex items-center gap-2.5 sm:gap-3">
-                    <span class="text-2xl sm:text-3xl">📖</span>
-                    <div>
-                      <div class="font-bold text-slate-800 text-xs sm:text-sm">Buku Tulis</div>
-                      <div class="text-[11px] text-slate-500">Peralatan belajar sekolah</div>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2 w-full sm:w-auto">
-                    <button onclick="setLkpdGroup('buku', 'kebutuhan')" id="btn-buku-keb" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-center">
-                      Kebutuhan
-                    </button>
-                    <button onclick="setLkpdGroup('buku', 'keinginan')" id="btn-buku-kei" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors text-center">
-                      Keinginan
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Item Mainan -->
-                <div class="p-3.5 sm:p-4 bg-white rounded-2xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-                  <div class="flex items-center gap-2.5 sm:gap-3">
-                    <span class="text-2xl sm:text-3xl">🚗</span>
-                    <div>
-                      <div class="font-bold text-slate-800 text-xs sm:text-sm">Mainan Mobil Remot</div>
-                      <div class="text-[11px] text-slate-500">Hiburan & kesenangan</div>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2 w-full sm:w-auto">
-                    <button onclick="setLkpdGroup('mainan', 'kebutuhan')" id="btn-mainan-keb" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-center">
-                      Kebutuhan
-                    </button>
-                    <button onclick="setLkpdGroup('mainan', 'keinginan')" id="btn-mainan-kei" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors text-center">
-                      Keinginan
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Item Jajanan -->
-                <div class="p-3.5 sm:p-4 bg-white rounded-2xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-                  <div class="flex items-center gap-2.5 sm:gap-3">
-                    <span class="text-2xl sm:text-3xl">🍫</span>
-                    <div>
-                      <div class="font-bold text-slate-800 text-xs sm:text-sm">Jajanan Manis/Ciki</div>
-                      <div class="text-[11px] text-slate-500">Camilan tambahan</div>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2 w-full sm:w-auto">
-                    <button onclick="setLkpdGroup('jajanan', 'kebutuhan')" id="btn-jajanan-keb" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-center">
-                      Kebutuhan
-                    </button>
-                    <button onclick="setLkpdGroup('jajanan', 'keinginan')" id="btn-jajanan-kei" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors text-center">
-                      Keinginan
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-2">
-                <span id="grouping-feedback" class="text-xs font-bold text-indigo-800">
-                  Pilih kelompok untuk ke-4 barang di atas.
-                </span>
-                <button onclick="checkLkpdGrouping()" class="btn-playful w-full sm:w-auto px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
-                  <span>✨ Periksa Pengelompokan</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- (3) Mengapa Kamu Memilihnya? -->
-            <div class="p-5 md:p-6 rounded-2xl bg-amber-50/70 border-2 border-amber-200 space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-xl bg-amber-600 text-white font-black text-sm flex items-center justify-center">3</span>
-                  <h4 class="text-lg font-black text-slate-800">Kegiatan 3: Mengapa Kamu Memilihnya? 💡</h4>
-                </div>
-                <span class="text-xs font-bold text-amber-800 bg-white px-3 py-1 rounded-full border border-amber-200">
-                  Menganalisis alasan dengan pertanyaan penuntun
-                </span>
-              </div>
-              <p class="text-xs md:text-sm text-slate-600">
-                Gunakan pertanyaan penuntun berikut untuk menuliskan alasan pengelompokanmu:
-              </p>
-
-              <div class="space-y-4">
-                <div class="p-4 bg-white rounded-2xl border border-amber-200 space-y-2">
-                  <label class="block font-bold text-slate-800 text-xs md:text-sm">
-                    ❓ Pertanyaan 1: Mengapa Nasi dan Buku Tulis termasuk ke dalam kelompok Kebutuhan?
-                  </label>
-                  <p class="text-[11px] text-slate-500">Petunjuk: Pikirkan apa akibatnya bagi tubuh dan belajar jika kita tidak memilikinya.</p>
-                  <textarea id="reason-keb" rows="2" class="w-full p-3 rounded-xl border border-slate-200 text-xs md:text-sm font-medium focus:ring-2 focus:ring-amber-400 focus:outline-none" placeholder="Tulis alasanmu di sini... (Contoh: Karena nasi memberi energi tubuh agar tidak lemas, dan buku tulis wajib untuk mencatat ilmu di sekolah)"></textarea>
-                  <div class="flex flex-wrap gap-2 pt-1 text-[11px]">
-                    <span class="text-slate-400 font-semibold">Saran cepat:</span>
-                    <button onclick="fillReasonDraft('keb', 'Karena nasi memberi energi untuk bertahan hidup, dan buku tulis wajib untuk belajar di kelas.')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-medium">
-                      + Nasi pokok & buku belajar
-                    </button>
-                  </div>
-                </div>
-
-                <div class="p-4 bg-white rounded-2xl border border-amber-200 space-y-2">
-                  <label class="block font-bold text-slate-800 text-xs md:text-sm">
-                    ❓ Pertanyaan 2: Mengapa Mainan dan Jajanan termasuk ke dalam kelompok Keinginan?
-                  </label>
-                  <p class="text-[11px] text-slate-500">Petunjuk: Pikirkan apakah pemenuhannya bisa ditunda dan apakah masih ada alternatif lain.</p>
-                  <textarea id="reason-kei" rows="2" class="w-full p-3 rounded-xl border border-slate-200 text-xs md:text-sm font-medium focus:ring-2 focus:ring-amber-400 focus:outline-none" placeholder="Tulis alasanmu di sini... (Contoh: Karena sifatnya hanya hiburan dan camilan pelengkap, jika tidak dibeli kita masih tetap sehat dan bisa belajar)"></textarea>
-                  <div class="flex flex-wrap gap-2 pt-1 text-[11px]">
-                    <span class="text-slate-400 font-semibold">Saran cepat:</span>
-                    <button onclick="fillReasonDraft('kei', 'Karena sifatnya hiburan pelengkap, bisa ditunda, dan masih bisa menggunakan mainan lama.')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-medium">
-                      + Hiburan pelengkap bisa ditunda
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-2">
-                <span id="reason-feedback" class="text-xs font-bold text-amber-900">
-                  Simpan alasan analisis untuk disertakan dalam Ruang Kolaborasi Narasi.
-                </span>
-                <button onclick="saveLkpdReasons()" class="btn-playful w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
-                  <span>💾 Simpan Alasan Analisis</span>
-                </button>
-              </div>
-
-              <!-- Menuju ke Kolaborasi Narasi -->
-              <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-sky-100 via-cyan-50 to-indigo-100 border-4 border-sky-400 ring-4 ring-sky-200/60 shadow-xl space-y-3.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-600 text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-sm">
-                    <span>📌</span> <span>KOLABORASI NARASI • PENTING</span>
-                  </span>
-                  <span class="text-xs font-black text-sky-900 bg-white px-3 py-1 rounded-full border border-sky-300">
-                    💡 Siap Dibagikan
-                  </span>
-                </div>
-
-                <p class="text-base sm:text-xl font-black text-sky-950 leading-snug">
-                  Simpan alasan analisismu dan bagikan langsung ke Ruang Kolaborasi Narasi bersama teman sekelas!
-                </p>
-
-                <button onclick="document.getElementById('kolaborasi-section')?.scrollIntoView({ behavior: 'smooth' })" class="btn-playful w-full px-6 py-4 rounded-2xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-black text-sm sm:text-lg flex items-center justify-center gap-2.5 shadow-xl">
-                  <span>💬 MENUJU RUANG KOLABORASI NARASI 1, 2, 3 ↓</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- (4) Ayo Berpikir! -->
-            <div class="p-5 md:p-6 rounded-2xl bg-sky-50/70 border-2 border-sky-200 space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-black text-sm flex items-center justify-center">4</span>
-                  <h4 class="text-lg font-black text-slate-800">Kegiatan 4: Ayo Berpikir! 🤔</h4>
-                </div>
-                <span class="text-xs font-bold text-sky-700 bg-white px-3 py-1 rounded-full border border-sky-200">
-                  Menganalisis cerita bergambar & menentukan barang prioritas
-                </span>
-              </div>
-              
-              <!-- Cerita Kasus Prioritas -->
-              <div class="p-4 bg-white rounded-2xl border border-sky-100 shadow-sm space-y-3">
-                <div class="flex items-start gap-3">
-                  <span class="text-3xl">🎒</span>
-                  <div class="space-y-1">
-                    <h5 class="font-black text-slate-800 text-sm md:text-base">Kisah Uang Saku Doni: Mana yang Harus Diprioritaskan?</h5>
-                    <p class="text-xs text-slate-600 leading-relaxed text-justify">
-                      Doni membawa uang saku sebesar <strong>Rp 10.000</strong> ke sekolah. Saat tiba di kelas, pensil Doni patah dan tidak ada rautan, padahal jam pertama ada latihan menulis. Perut Doni juga lapar karena belum sarapan. Di kantin sekolah tersedia:
-                    </p>
-                    <ul class="text-xs text-slate-700 list-disc pl-5 space-y-0.5 font-medium">
-                      <li>✏️ Pensil baru: <strong>Rp 2.000</strong></li>
-                      <li>🥪 Roti gandum sehat penahan lapar: <strong>Rp 5.000</strong></li>
-                      <li>🤖 Gantungan kunci robot edisi terbatas: <strong>Rp 10.000</strong></li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="pt-2 space-y-2">
-                  <div class="text-xs font-bold text-slate-700">Tentukan keputusan terbaik yang perlu diprioritaskan Doni:</div>
-                  <div class="space-y-2">
-                    <label onclick="choosePriority('A')" id="priority-opt-A" class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-sky-50 transition-all flex items-center gap-3 cursor-pointer text-xs font-medium text-slate-700">
-                      <input type="radio" name="priority_choice" value="A" class="text-sky-600"/>
-                      <span><strong>Pilihan A:</strong> Membeli gantungan kunci robot seharga Rp 10.000 sampai uang habis, menahan lapar, dan tidak bisa menulis.</span>
-                    </label>
-
-                    <label onclick="choosePriority('B')" id="priority-opt-B" class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-sky-50 transition-all flex items-center gap-3 cursor-pointer text-xs font-medium text-slate-700">
-                      <input type="radio" name="priority_choice" value="B" class="text-sky-600"/>
-                      <span><strong>Pilihan B:</strong> Membeli pensil (Rp 2.000) dan roti sehat (Rp 5.000) = total Rp 7.000, lalu menyimpan sisa uang Rp 3.000 di saku/celengan.</span>
-                    </label>
-
-                    <label onclick="choosePriority('C')" id="priority-opt-C" class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-sky-50 transition-all flex items-center gap-3 cursor-pointer text-xs font-medium text-slate-700">
-                      <input type="radio" name="priority_choice" value="C" class="text-sky-600"/>
-                      <span><strong>Pilihan C:</strong> Tidak membeli apa pun dan meminjam pensil teman seharian tanpa sarapan.</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-1">
-                <span id="priority-feedback" class="text-xs font-bold text-sky-800">
-                  Pilih salah satu opsi prioritas di atas.
-                </span>
-                <button onclick="checkPriorityDecision()" class="btn-playful w-full sm:w-auto px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
-                  <span>🎯 Kunci Jawaban Prioritas</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- (5) Ayo Simpulkan! -->
-            <div class="p-5 md:p-6 rounded-2xl bg-rose-50/70 border-2 border-rose-200 space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-black text-sm flex items-center justify-center">5</span>
-                  <h4 class="text-lg font-black text-slate-800">Kegiatan 5: Ayo Simpulkan! 🌟</h4>
-                </div>
-                <span class="text-xs font-bold text-rose-700 bg-white px-3 py-1 rounded-full border border-rose-200">
-                  Melengkapi kalimat tentang kebutuhan, keinginan, dan prioritas
-                </span>
-              </div>
-              <p class="text-xs md:text-sm text-slate-600">
-                Lengkapilah kalimat rumpang berikut dengan memilih kata yang paling tepat:
-              </p>
-
-              <div class="space-y-3 p-4 bg-white rounded-2xl border border-rose-100 text-xs md:text-sm">
-                <!-- Kalimat 1 -->
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-bold text-slate-700">1. Kebutuhan adalah segala sesuatu yang</span>
-                  <select id="concl-1" class="p-1.5 rounded-lg border border-slate-300 font-bold text-violet-700 text-xs">
-                    <option value="">-- Pilih Kata --</option>
-                    <option value="wajib dipenuhi">wajib dipenuhi</option>
-                    <option value="boleh diabaikan">boleh diabaikan</option>
-                  </select>
-                  <span class="text-slate-700">agar manusia dapat bertahan hidup dan belajar dengan baik.</span>
-                </div>
-
-                <!-- Kalimat 2 -->
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-bold text-slate-700">2. Keinginan adalah barang/hal yang menyenangkan tetapi</span>
-                  <select id="concl-2" class="p-1.5 rounded-lg border border-slate-300 font-bold text-violet-700 text-xs">
-                    <option value="">-- Pilih Kata --</option>
-                    <option value="bisa ditunda">bisa ditunda</option>
-                    <option value="harus sekarang">harus dibeli sekarang</option>
-                  </select>
-                  <span class="text-slate-700">dan tidak membahayakan hidup jika belum terpenuhi.</span>
-                </div>
-
-                <!-- Kalimat 3 -->
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-bold text-slate-700">3. Dalam menggunakan uang secara bijak, kita harus mendahulukan</span>
-                  <select id="concl-3" class="p-1.5 rounded-lg border border-slate-300 font-bold text-violet-700 text-xs">
-                    <option value="">-- Pilih Kata --</option>
-                    <option value="kebutuhan">Kebutuhan</option>
-                    <option value="keinginan">Keinginan</option>
-                  </select>
-                  <span class="text-slate-700">daripada keinginan.</span>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-2">
-                <span id="concl-feedback" class="text-xs font-bold text-rose-800">
-                  Lengkapi ketiga kalimat rumpang di atas.
-                </span>
-                <button onclick="checkLkpdConclusions()" class="btn-playful w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-black text-xs flex items-center justify-center gap-2 shadow-md">
-                  <span>🎉 Selesaikan LKPD & Buka Papan Diskusi</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. RUANG KOLABORASI: DISKUSI NARASI 1, 2, 3 & TANGGAPAN SANTUN -->
-      <section id="kolaborasi-section" class="card-pastel p-6 md:p-8 border-3 border-violet-300 bg-white shadow-xl space-y-6">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-violet-100">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold uppercase tracking-wider mb-2">
-              <span>Kolaborasi Terpadu</span>
-            </div>
-            <h2 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-              <span>🤝 Ruang Kolaborasi &amp; Diskusi Narasi Kelas 3</span>
-            </h2>
-            <p class="text-xs md:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
-              Setelah menyelesaikan LKPD, mari berbagi hasil opini dan alasanmu pada ketiga Narasi di bawah ini. Masukkan pendapatmu pada Narasi 1, Narasi 2, atau Narasi 3, lalu berikan tanggapan santun pada pendapat teman sekelas!
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2.5 flex-shrink-0 w-full md:w-auto">
-            <button onclick="openNewPostModal()" class="btn-playful px-5 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-black text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-violet-200 transition-all">
-              <span>+ Unggah Opini Narasi Lengkap 🚀</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Banner Info Siswa Aktif -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-600 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
+      <!-- SUSUNAN 3: RUANG DISKUSI (Kolaborasi belajar: Diskusi bersama) -->
+      <section class="card-pastel p-6 md:p-8 border-3 border-purple-300 bg-white shadow-xl space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-purple-100">
           <div class="flex items-center gap-3">
-            <span class="text-3xl">👤</span>
+            <span class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-800 flex items-center justify-center text-xl shadow-xs">💬</span>
             <div>
-              <div class="text-[11px] font-bold text-purple-200 uppercase tracking-wider">Nama Peserta Didik Aktif</div>
-              <div class="text-base sm:text-lg font-black text-white" id="kolaborasi-student-badge">${escapeHtmlText(AppState.studentName)}</div>
+              <span class="text-xs font-bold uppercase text-purple-600 tracking-wider">Aktivitas Kolaborasi Belajar</span>
+              <h2 class="text-xl md:text-2xl font-black text-slate-800">Kolaborasi belajar: Diskusi bersama</h2>
             </div>
           </div>
-          <span class="text-xs font-bold bg-white/20 px-3.5 py-1.5 rounded-full border border-white/30 text-white">
-            ✨ Namamu otomatis terpasang pada setiap opini &amp; komentar
+          <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-black border border-purple-200">
+            👥 Ruang Diskusi Siswa Ceria
           </span>
         </div>
 
-        <!-- NOTIFIKASI SUBMIT KOLABORASI -->
-        <div id="padlet-alert-area" class="hidden"></div>
-
-        <!-- Aturan Cepat Saat Mengomentari -->
-        <div class="p-3.5 rounded-2xl bg-violet-50 border border-violet-200 flex flex-wrap items-center justify-between gap-3 text-xs text-violet-900">
-          <div class="flex items-center gap-2 font-medium">
-            <span>💡 <strong>Tips Santun:</strong> Berikan komentar yang menyemangati, misalnya:</span>
-            <span class="hidden sm:inline italic">"Wah alasanmu sangat masuk akal!", "Aku setuju dengan pengelompokanmu!"</span>
+        <!-- 1 SOAL STUDI KASUS KOMPLEKS YANG SESUAI TINGKAT KELAS 3 SD -->
+        <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-purple-50 via-indigo-50 to-pink-50 border-2 border-purple-200 space-y-3.5 shadow-sm">
+          <div class="flex items-center gap-2 text-purple-950 font-black text-sm sm:text-base">
+            <span class="text-2xl">💼</span>
+            <h3>Studi Kasus: Bagaimana Doni Mengatur Uang Sakunya Secara Bijak?</h3>
           </div>
-          <span class="font-bold text-[11px] bg-white px-2.5 py-1 rounded-full border border-violet-200">
-            +5 Poin Tiap Komentar Santun
-          </span>
-        </div>
-
-        <!-- 3 KOLOM NARASI KOLABORASI -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="padlet-columns">
-          <!-- Kolom Narasi 1 -->
-          <div class="p-4 rounded-3xl bg-sky-50/80 border-2 border-sky-200 space-y-4 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-sky-200">
-                <div class="flex items-center gap-2">
-                  <span class="text-2xl">🍚</span>
-                  <div>
-                    <h3 class="font-black text-sky-950 text-sm">Narasi 1</h3>
-                    <span class="text-[10px] font-bold text-sky-700">Kebutuhan Pokok (Nasi)</span>
-                  </div>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-white text-sky-800 text-[10px] font-extrabold border border-sky-200">
-                  Diskusi Aktif
-                </span>
-              </div>
-
-              <!-- Input Opini Cepat Langsung di Kolom Narasi 1 -->
-              <div class="mt-3 p-3 bg-white rounded-2xl border border-sky-200 shadow-xs space-y-2">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-bold text-sky-900">💬 Kirim Opini Narasi 1:</span>
-                  <span class="text-[10px] font-semibold text-slate-500">Nama: <strong class="text-sky-700">${escapeHtmlText(AppState.studentName)}</strong></span>
-                </div>
-                <textarea id="quick-opinion-1" rows="2" class="w-full p-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-sky-400 focus:outline-none" placeholder="Tuliskan opinimu tentang Nasi sebagai kebutuhan pokok..."></textarea>
-                <button onclick="submitQuickNarasiOpinion('1')" class="btn-playful w-full py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-xs flex items-center justify-center gap-1 shadow-xs">
-                  <span>Kirim Opini Narasi 1 💬</span>
-                </button>
-              </div>
-
-              <div id="posts-group-1" class="space-y-3 mt-3">
-                <!-- Post Cards akan dirender via JS -->
-              </div>
-            </div>
-            <button onclick="quickPostForGroup('1')" class="w-full py-2 rounded-xl bg-white hover:bg-sky-100 text-sky-800 font-bold text-xs border border-sky-200 flex items-center justify-center gap-1 shadow-sm mt-3">
-              <span>+ Form Lengkap Opini Narasi 1</span>
-            </button>
-          </div>
-
-          <!-- Kolom Narasi 2 -->
-          <div class="p-4 rounded-3xl bg-amber-50/80 border-2 border-amber-200 space-y-4 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-amber-200">
-                <div class="flex items-center gap-2">
-                  <span class="text-2xl">📖</span>
-                  <div>
-                    <h3 class="font-black text-amber-950 text-sm">Narasi 2</h3>
-                    <span class="text-[10px] font-bold text-amber-700">Kebutuhan Belajar (Buku)</span>
-                  </div>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-white text-amber-800 text-[10px] font-extrabold border border-amber-200">
-                  Diskusi Aktif
-                </span>
-              </div>
-
-              <!-- Input Opini Cepat Langsung di Kolom Narasi 2 -->
-              <div class="mt-3 p-3 bg-white rounded-2xl border border-amber-200 shadow-xs space-y-2">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-bold text-amber-900">💬 Kirim Opini Narasi 2:</span>
-                  <span class="text-[10px] font-semibold text-slate-500">Nama: <strong class="text-amber-800">${escapeHtmlText(AppState.studentName)}</strong></span>
-                </div>
-                <textarea id="quick-opinion-2" rows="2" class="w-full p-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-amber-400 focus:outline-none" placeholder="Tuliskan opinimu tentang Buku Tulis untuk belajar sekolah..."></textarea>
-                <button onclick="submitQuickNarasiOpinion('2')" class="btn-playful w-full py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs flex items-center justify-center gap-1 shadow-xs">
-                  <span>Kirim Opini Narasi 2 💬</span>
-                </button>
-              </div>
-
-              <div id="posts-group-2" class="space-y-3 mt-3">
-                <!-- Post Cards akan dirender via JS -->
-              </div>
-            </div>
-            <button onclick="quickPostForGroup('2')" class="w-full py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-900 font-bold text-xs border border-amber-200 flex items-center justify-center gap-1 shadow-sm mt-3">
-              <span>+ Form Lengkap Opini Narasi 2</span>
-            </button>
-          </div>
-
-          <!-- Kolom Narasi 3 -->
-          <div class="p-4 rounded-3xl bg-rose-50/80 border-2 border-rose-200 space-y-4 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-rose-200">
-                <div class="flex items-center gap-2">
-                  <span class="text-2xl">🚗</span>
-                  <div>
-                    <h3 class="font-black text-rose-950 text-sm">Narasi 3</h3>
-                    <span class="text-[10px] font-bold text-rose-700">Keinginan &amp; Hiburan</span>
-                  </div>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-white text-rose-800 text-[10px] font-extrabold border border-rose-200">
-                  Diskusi Aktif
-                </span>
-              </div>
-
-              <!-- Input Opini Cepat Langsung di Kolom Narasi 3 -->
-              <div class="mt-3 p-3 bg-white rounded-2xl border border-rose-200 shadow-xs space-y-2">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-bold text-rose-900">💬 Kirim Opini Narasi 3:</span>
-                  <span class="text-[10px] font-semibold text-slate-500">Nama: <strong class="text-rose-700">${escapeHtmlText(AppState.studentName)}</strong></span>
-                </div>
-                <textarea id="quick-opinion-3" rows="2" class="w-full p-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-400 focus:outline-none" placeholder="Tuliskan opinimu tentang Mainan dan Jajanan sebagai keinginan..."></textarea>
-                <button onclick="submitQuickNarasiOpinion('3')" class="btn-playful w-full py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center gap-1 shadow-xs">
-                  <span>Kirim Opini Narasi 3 💬</span>
-                </button>
-              </div>
-
-              <div id="posts-group-3" class="space-y-3 mt-3">
-                <!-- Post Cards akan dirender via JS -->
-              </div>
-            </div>
-            <button onclick="quickPostForGroup('3')" class="w-full py-2 rounded-xl bg-white hover:bg-rose-100 text-rose-900 font-bold text-xs border border-rose-200 flex items-center justify-center gap-1 shadow-sm mt-3">
-              <span>+ Form Lengkap Opini Narasi 3</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. PEMBAHASAN PERBEDAAN JAWABAN & PERBAIKAN PEMAHAMAN -->
-      <section class="card-pastel p-6 md:p-8 border-3 border-indigo-200 bg-gradient-to-br from-indigo-50/60 via-white to-purple-50/60 shadow-md space-y-5">
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl flex-shrink-0">
-            💡
-          </div>
-          <div>
-            <h2 class="text-xl md:text-2xl font-black text-slate-800">
-              Membahas Perbedaan Jawaban & Memperbaiki Pemahaman
-            </h2>
-            <p class="text-xs md:text-sm text-slate-600">
-              Peserta didik bersama-sama membahas perbedaan jawaban, menyampaikan alasan dari hasil pengelompokan, serta memperbaiki pemahaman apabila terdapat kekeliruan.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div class="p-4 rounded-2xl bg-white border border-indigo-100 space-y-2">
-            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2 text-indigo-900">
-              <span>❓ "Bagaimana jika ada teman yang menganggap buku gambar sebagai keinginan?"</span>
-            </h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              <strong>Pembahasan Bersama:</strong> Lihat situasinya! Jika besok ada tugas menggambar dan dinilai oleh guru, maka buku gambar menjadi <em>kebutuhan belajar</em>. Namun jika hanya untuk koleksi atau corat-coret santai saat buku lama masih ada, maka termasuk <em>keinginan</em>.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-white border border-indigo-100 space-y-2">
-            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2 text-indigo-900">
-              <span>🤝 "Apa yang kita lakukan jika jawaban kita berbeda dengan teman kelompok lain?"</span>
-            </h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              <strong>Sikap Santun:</strong> Dengarkan alasan teman terlebih dahulu dengan ramah. Sampaikan sudut pandang kita dengan kalimat yang baik: <em>"Menurut pengamatanku, barang ini penting karena..."</em>. Jangan saling mengejek, tetapi carilah pemahaman bersama berdasarkan fungsi barang.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. KOTAK RANGKUMAN: HASIL YANG DIHARAPKAN & POIN PENTING -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Hasil yang Diharapkan -->
-        <div class="card-pastel p-6 border-3 border-emerald-300 bg-emerald-50/40 space-y-3">
-          <div class="flex items-center gap-2 text-emerald-800 font-black text-lg">
-            <span>🎯</span>
-            <h3>Hasil yang Diharapkan</h3>
-          </div>
-          <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
-            Peserta didik mampu menganalisis barang yang termasuk kebutuhan dan keinginan berdasarkan gambar atau cerita, serta menyampaikan alasan dan menanggapi pendapat teman secara santun.
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed text-justify font-medium">
+            Doni membawa uang saku sebesar <strong>Rp 10.000</strong> ke sekolah. Saat jam istirahat tiba, Doni menghadapi beberapa situasi sekaligus:
           </p>
-          <div class="pt-2 flex items-center gap-2 text-xs font-bold text-emerald-700">
-            <span>✨ Terwujudnya Sikap Gotong Royong & Bernalar Kritis</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
+            <div class="p-3 bg-white rounded-xl border border-purple-100 space-y-1">
+              <span class="font-bold text-purple-900">🥪 Kondisi 1 (Perut Lapar):</span>
+              <p>Doni belum sempat sarapan pagi di rumah dan perutnya lapar. Roti sehat di kantin seharga <strong>Rp 5.000</strong>.</p>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-purple-100 space-y-1">
+              <span class="font-bold text-purple-900">✏️ Kondisi 2 (Tugas Mencatat):</span>
+              <p>Pensil tulis Doni patah dan jam berikutnya ada latihan mencatat materi. Pensil baru seharga <strong>Rp 2.000</strong>.</p>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-purple-100 space-y-1">
+              <span class="font-bold text-purple-900">🧋 Kondisi 3 (Keinginan Teman):</span>
+              <p>Teman-temannya sedang jajan minuman boba kekinian seharga <strong>Rp 8.000</strong> dan mainan stiker <strong>Rp 3.000</strong>.</p>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-purple-100 space-y-1">
+              <span class="font-bold text-purple-900">🐷 Kondisi 4 (Target Menabung):</span>
+              <p>Doni ingin mengisi celengan ayam barunya di rumah agar uangnya terkumpul untuk membeli tas sekolah baru.</p>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-purple-200 text-xs sm:text-sm text-purple-950 font-bold leading-relaxed">
+            🤔 <strong>Pertanyaan Diskusi:</strong> Menurutmu, bagaimana keputusan terbaik yang harus diambil Doni untuk mengatur uang Rp 10.000 tersebut? Barang apa saja yang harus ia beli terlebih dahulu, barang apa yang sebaiknya ia tunda, dan berapa sisa uang yang bisa ia tabung di celengan? Tuliskan saran bijakmu di bawah dan saling berikan komentar dengan teman sekelas!
           </div>
         </div>
 
-        <!-- Poin Penting -->
-        <div class="card-pastel p-6 border-3 border-violet-300 bg-violet-50/40 space-y-3">
-          <div class="flex items-center gap-2 text-violet-800 font-black text-lg">
-            <span>📌</span>
-            <h3>Poin Penting</h3>
+        <!-- FORM INPUT PENDAPAT DISKUSI BERSAMA -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-purple-50/70 via-pink-50/50 to-amber-50/60 border-2 border-purple-200 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-purple-950 flex items-center gap-1.5">
+              <span>✍️</span> <strong>Tulis Pendapat &amp; Saranmu:</strong>
+            </span>
+            <span class="text-[10px] text-purple-800 font-bold bg-white px-2.5 py-0.5 rounded-full border border-purple-200 shadow-2xs">
+              ⭐ +10 Poin &amp; +2 Bintang
+            </span>
           </div>
-          <ul class="space-y-2 text-xs md:text-sm text-slate-700">
-            <li class="flex items-start gap-2">
-              <span class="text-violet-600 font-bold mt-0.5">✔</span>
-              <span><strong>Mengerjakan LKPD digital melalui lima kegiatan interaktif:</strong> Ayo Amati Barang, Ayo Kelompokkan, Mengapa Kamu Memilihnya, Ayo Berpikir, dan Ayo Simpulkan.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-violet-600 font-bold mt-0.5">✔</span>
-              <span><strong>Memasukkan opini pada Ruang Kolaborasi Narasi 1, Narasi 2, dan Narasi 3</strong> yang langsung tercatat dengan nama masing-masing.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-violet-600 font-bold mt-0.5">✔</span>
-              <span><strong>Membaca dan memberikan tanggapan santun</strong> terhadap opini dan alasan teman sekelas.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
 
-      <!-- Navigation Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="diskusi-author-name" class="block text-[11px] font-bold text-slate-700 mb-1">
+                👤 Nama Siswa / Teman Belajar:
+              </label>
+              <input
+                type="text"
+                id="diskusi-author-name"
+                value="${escapeHtmlText(AppState.studentName && AppState.studentName !== 'Teman Belajar' ? AppState.studentName : '')}"
+                placeholder="Ketik namamu di sini..."
+                class="w-full p-2.5 rounded-xl border border-purple-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 text-xs font-bold text-slate-800 bg-white placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="diskusi-author-role" class="block text-[11px] font-bold text-slate-700 mb-1">
+                🏷️ Kelas / Peran:
+              </label>
+              <select
+                id="diskusi-author-role"
+                class="w-full p-2.5 rounded-xl border border-purple-200 focus:border-purple-500 text-xs font-bold text-slate-800 bg-white focus:outline-none"
+              >
+                <option value="Siswa Kelas 3 SD">Siswa Kelas 3 SD</option>
+                <option value="Teman Ceria">Teman Ceria</option>
+                <option value="Ketua Kelompok">Ketua Kelompok</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <textarea
+              id="diskusi-input-text"
+              rows="3"
+              placeholder="Tuliskan pendapat dan solusi bijakmu untuk Doni di sini... (Contoh: Menurut saya, Doni harus mendahulukan membeli pensil Rp 2.000 untuk belajar dan roti Rp 5.000 agar tidak lapar, lalu sisa Rp 3.000 dimasukkan ke celengan ayam...)"
+              class="w-full p-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800 bg-white placeholder:text-slate-400 placeholder:font-normal leading-relaxed"
+            ></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="diskusi-alert-msg" class="text-xs font-bold text-rose-600 hidden"></span>
+              <button type="button" onclick="submitDiskusiBersama()" class="btn-playful ml-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-700 hover:to-indigo-800 text-white font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-purple-200">
+                <span>🚀 Kirim Pendapat ke Forum Diskusi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAFTAR PENDAPAT TEMAN BELAJAR -->
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
+            <span class="flex items-center gap-1.5">
+              <span>💬</span> <strong>Daftar Pendapat &amp; Pengalaman Teman Belajar:</strong>
+            </span>
+            <span class="text-purple-700 font-bold bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+              Saling Menghargai &amp; Santun
+            </span>
+          </div>
+          <div id="diskusi-posts-container" class="space-y-3.5">
+            ${getDiskusiPostsHtml()}
+          </div>
+        </div>
+      </section>
+
+      <!-- NAVIGATION BUTTONS -->
       <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
         <button onclick="switchTab('e')" class="btn-playful w-full sm:w-auto px-5 py-3 rounded-2xl border-2 border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
           <span>⬅️ Kembali ke Tahap E</span>
@@ -3271,64 +2589,6 @@ function renderTahapTView() {
         <button onclick="completeStageTAndNext()" class="btn-playful w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-violet-200 transition-all">
           <span>Selesai Tahap T & Lanjut ke Tahap I ➔</span>
         </button>
-      </div>
-    </div>
-
-    <!-- MODAL UNGGAH HASIL LKPD KE KOLABORASI NARASI -->
-    <div id="padlet-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-      <div class="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 md:p-8 shadow-2xl border-4 border-violet-200 space-y-5 animate-bounce-gentle max-h-[90vh] overflow-y-auto">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">📝</span>
-            <h3 class="font-black text-slate-800 text-lg">Unggah Opini ke Ruang Kolaborasi Narasi</h3>
-          </div>
-          <button onclick="closeNewPostModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center transition-colors">✕</button>
-        </div>
-
-        <div class="space-y-4 text-xs md:text-sm">
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Nama Peserta Didik / Anggota:</label>
-            <input type="text" id="post-author" value="${escapeHtmlText(AppState.studentName)}" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:ring-2 focus:ring-violet-400 focus:outline-none"/>
-          </div>
-
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Pilih Narasi Kolaborasi:</label>
-            <select id="post-group" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:ring-2 focus:ring-violet-400 focus:outline-none">
-              <option value="1">Narasi 1: Kebutuhan Pokok Sehari-hari (Nasi 🍚)</option>
-              <option value="2">Narasi 2: Kebutuhan Belajar &amp; Sekolah (Buku Tulis 📖)</option>
-              <option value="3">Narasi 3: Keinginan &amp; Hiburan (Mainan &amp; Jajanan 🚗🍫)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Judul Opini LKPD:</label>
-            <input type="text" id="post-title" value="Hasil LKPD: Kebutuhan vs Keinginan 4 Barang" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:ring-2 focus:ring-violet-400 focus:outline-none"/>
-          </div>
-
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Alasan dan Temuan Opini:</label>
-            <textarea id="post-content" rows="4" class="w-full p-2.5 rounded-xl border border-slate-300 font-medium focus:ring-2 focus:ring-violet-400 focus:outline-none" placeholder="Tuliskan temuan pengelompokanmu dan alasan mengapa barang tersebut termasuk kebutuhan atau keinginan..."></textarea>
-          </div>
-
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">📸 Lampirkan Foto / File LKPD (Opsional):</label>
-            <input type="file" id="post-file-input" accept="image/*" onchange="handlePadletFileSelect(event)" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer"/>
-            <div id="padlet-file-preview" class="hidden mt-2 p-2 bg-violet-50 rounded-xl border border-violet-200 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <img id="padlet-preview-thumb" src="" alt="Thumbnail" class="w-10 h-10 object-cover rounded-lg border border-violet-300"/>
-                <span id="padlet-file-name" class="text-xs font-semibold text-slate-700 truncate max-w-[180px]">file.jpg</span>
-              </div>
-              <span class="text-[10px] text-emerald-700 font-bold">Siap Disubmit ✅</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-end gap-3 pt-2">
-          <button onclick="closeNewPostModal()" class="px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-xs transition-colors">Batal</button>
-          <button onclick="savePadletPost()" class="px-6 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-xs shadow-md shadow-violet-200 transition-all flex items-center gap-1.5">
-            <span>Kirim Opini Kolaborasi 🚀</span>
-          </button>
-        </div>
       </div>
     </div>
   `;
@@ -3339,57 +2599,39 @@ function renderTahapTView() {
    ============================================================ */
 
 window.lkpdState = {
-  observed: false,
-  grouping: { nasi: '', buku: '', mainan: '', jajanan: '' },
-  reasonKeb: '',
-  reasonKei: '',
-  priority: '',
-  conclusions: { c1: '', c2: '', c3: '' }
+  combinedGrouping: { nasi: '', buku: '', mainan: '', jajanan: '' },
+  combinedReasons: { nasi: '', buku: '', mainan: '', jajanan: '' },
+  priority: 'B'
 };
 
 function initTahapTView() {
-  // Pastikan data seed Padlet tersedia jika kosong
-  if (!AppState.padletPosts || AppState.padletPosts.length === 0) {
-    AppState.padletPosts = [
-      {
-        id: 'post-1',
-        author: 'Ines & Ani',
-        group: '1',
-        title: 'Nasi = Kebutuhan Pokok 🍚',
-        content: 'Nasi adalah makanan pokok yang wajib kita makan setiap hari agar tubuh tidak lemas dan punya tenaga saat belajar di sekolah.',
-        likes: 5,
-        comments: [
-          { author: 'Nasrun', text: 'Betul sekali Ines! Kalau tidak sarapan nasi, waktu olahraga bisa pusing.' },
-          { author: 'Siti', text: 'Alasannya sangat jelas dan santun. Terima kasih sudah berbagi! 👍' }
-        ]
-      },
-      {
-        id: 'post-2',
-        author: 'Nasrun & Budi',
-        group: '2',
-        title: 'Buku Tulis = Kebutuhan Belajar 📖',
-        content: 'Buku tulis wajib kita miliki untuk mencatat penjelasan dari Bu Guru agar kita bisa belajar kembali di rumah.',
-        likes: 7,
-        comments: [
-          { author: 'Afifah', text: 'Aku setuju! Tanpa buku tulis, materi pelajaran mudah terlupa.' }
-        ]
-      },
-      {
-        id: 'post-3',
-        author: 'Nur Afifah & Zidna',
-        group: '3',
-        title: 'Mainan & Jajanan = Keinginan 🚗🍫',
-        content: 'Mobil mainan baru dan jajanan manis sifatnya hiburan tambahan. Jika belum dibeli, kita tetap bisa hidup sehat dan belajar dengan baik.',
-        likes: 9,
-        comments: [
-          { author: 'Doni', text: 'Sangat tepat! Kebutuhan makan sehat dan alat belajar harus nomor satu!' }
-        ]
-      }
-    ];
+  if (!AppState.diskusiBersama || !Array.isArray(AppState.diskusiBersama) || AppState.diskusiBersama.length === 0) {
+    AppState.diskusiBersama = getDefaultDiskusiPosts();
     AppState.save();
   }
+  renderDiskusiPosts();
 
-  renderPadletPosts();
+  // Restore saved LKPD values if any
+  try {
+    const saved = localStorage.getItem('rbc_lkpd_submission');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed.grouping) {
+        Object.keys(parsed.grouping).forEach(k => {
+          if (parsed.grouping[k]) setLkpdCombinedCategory(k, parsed.grouping[k]);
+        });
+      }
+      if (parsed.reasons) {
+        ['nasi', 'buku', 'mainan', 'jajanan'].forEach(k => {
+          const el = document.getElementById('lkpd-alasan-' + k);
+          if (el && parsed.reasons[k]) el.value = parsed.reasons[k];
+        });
+      }
+      if (parsed.priority) choosePriority(parsed.priority);
+    }
+  } catch (e) {
+    console.warn('Could not restore lkpd submission:', e);
+  }
 }
 
 function commitToPoliteRules(btn) {
@@ -3400,114 +2642,25 @@ function commitToPoliteRules(btn) {
   btn.classList.add('bg-emerald-600');
 }
 
-function confirmObserveStep() {
+function setLkpdCombinedCategory(item, choice) {
   window.soundManager.playPop();
-  window.lkpdState.observed = true;
-  const badge = document.getElementById('observed-badge');
-  if (badge) {
-    badge.innerHTML = '🟢 <span class="text-emerald-700 font-bold">Sudah Mengamati ke-4 Barang! (+10 Poin)</span>';
-  }
-  AppState.addReward(10, 2, 'Kegiatan 1 (Ayo Amati Barang) selesai!');
-}
+  if (!window.lkpdState.combinedGrouping) window.lkpdState.combinedGrouping = {};
+  window.lkpdState.combinedGrouping[item] = choice;
 
-function setLkpdGroup(item, choice) {
-  window.soundManager.playPop();
-  window.lkpdState.grouping[item] = choice;
-
-  const btnKeb = document.getElementById(`btn-${item}-keb`);
-  const btnKei = document.getElementById(`btn-${item}-kei`);
+  const btnKeb = document.getElementById('btn-lkpd-' + item + '-keb');
+  const btnKei = document.getElementById('btn-lkpd-' + item + '-kei');
 
   if (choice === 'kebutuhan') {
     btnKeb?.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
-    btnKeb?.classList.remove('text-slate-600');
+    btnKeb?.classList.remove('text-slate-600', 'border-slate-200');
     btnKei?.classList.remove('bg-amber-600', 'text-white', 'border-amber-600');
-    btnKei?.classList.add('text-slate-600');
+    btnKei?.classList.add('text-slate-600', 'border-slate-200');
   } else {
     btnKei?.classList.add('bg-amber-600', 'text-white', 'border-amber-600');
-    btnKei?.classList.remove('text-slate-600');
+    btnKei?.classList.remove('text-slate-600', 'border-slate-200');
     btnKeb?.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
-    btnKeb?.classList.add('text-slate-600');
+    btnKeb?.classList.add('text-slate-600', 'border-slate-200');
   }
-}
-
-function checkLkpdGrouping() {
-  const g = window.lkpdState.grouping;
-  const feedback = document.getElementById('grouping-feedback');
-
-  if (!g.nasi || !g.buku || !g.mainan || !g.jajanan) {
-    if (feedback) feedback.innerText = '⚠️ Harap pilih kelompok untuk semua barang terlebih dahulu!';
-    window.soundManager.playWrong();
-    return;
-  }
-
-  const isCorrect = (g.nasi === 'kebutuhan' && g.buku === 'kebutuhan' && g.mainan === 'keinginan' && g.jajanan === 'keinginan');
-
-  if (isCorrect) {
-    window.soundManager.playFanfare();
-    if (feedback) {
-      feedback.innerHTML = '🎉 <span class="text-emerald-700 font-bold">Luar Biasa! Semua pengelompokanmu tepat 100%! Nasi & Buku adalah Kebutuhan, Mainan & Jajanan adalah Keinginan.</span>';
-    }
-    AppState.addReward(20, 4, 'Kegiatan 2 (Ayo Kelompokkan) berhasil sempurna!');
-  } else {
-    window.soundManager.playWrong();
-    if (feedback) {
-      feedback.innerHTML = '💡 <span class="text-amber-700 font-bold">Masih ada yang kurang pas. Ingat: Nasi dan Buku wajib untuk hidup & belajar! Coba perbaiki lagi ya.</span>';
-    }
-  }
-}
-
-function fillReasonDraft(type, text) {
-  window.soundManager.playPop();
-  if (type === 'keb') {
-    const el = document.getElementById('reason-keb');
-    if (el) el.value = text;
-  } else {
-    const el = document.getElementById('reason-kei');
-    if (el) el.value = text;
-  }
-}
-
-async function saveLkpdReasons() {
-  const rKeb = document.getElementById('reason-keb')?.value.trim();
-  const rKei = document.getElementById('reason-kei')?.value.trim();
-  const fb = document.getElementById('reason-feedback');
-
-  if (!rKeb || !rKei) {
-    alert('Mohon lengkapi kedua alasan analisis ya!');
-    return;
-  }
-
-  window.lkpdState.reasonKeb = rKeb;
-  window.lkpdState.reasonKei = rKei;
-  window.soundManager.playCorrect();
-
-  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
-    await window.RBC_SUPABASE.saveLkpdSubmission({
-      nama: AppState.studentName || 'Teman Belajar',
-      observed: window.lkpdState?.observed ?? true,
-      grouping: window.lkpdState?.grouping || {},
-      reasonKeb: rKeb,
-      reasonKei: rKei,
-      priority: window.lkpdState?.priority || 'B',
-      conclusions: window.lkpdState?.conclusions || {}
-    });
-  }
-
-  if (fb) {
-    fb.innerHTML = `
-      <div class="p-3.5 bg-emerald-50 border-2 border-emerald-400 rounded-2xl text-xs space-y-1.5 mt-2 animate-fade-in">
-        <div class="flex items-center justify-between font-black text-emerald-900 text-sm">
-          <span class="flex items-center gap-1.5"><span>🎉</span> NOTIFIKASI: Alasan Analisis Berhasil Tersubmit!</span>
-          <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-950 font-bold">Tersimpan di Supabase ✅</span>
-        </div>
-        <p class="text-emerald-800 leading-relaxed font-medium">
-          Alasan analisismu telah tersimpan ke database cloud dan otomatis disiapkan untuk materi diskusi Padlet.
-        </p>
-      </div>
-    `;
-  }
-  AppState.addReward(15, 3, 'Kegiatan 3 (Mengapa Kamu Memilihnya) selesai & tersimpan!');
-  AppState.showToast('✅ Alasan LKPD berhasil tersubmit ke database!');
 }
 
 function choosePriority(choice) {
@@ -3515,11 +2668,14 @@ function choosePriority(choice) {
   window.lkpdState.priority = choice;
 
   ['A', 'B', 'C'].forEach(opt => {
-    const el = document.getElementById(`priority-opt-${opt}`);
+    const el = document.getElementById('priority-opt-' + opt);
+    const radio = el?.querySelector('input[type="radio"]');
     if (opt === choice) {
       el?.classList.add('border-sky-500', 'bg-sky-100/70', 'ring-2', 'ring-sky-400');
+      if (radio) radio.checked = true;
     } else {
       el?.classList.remove('border-sky-500', 'bg-sky-100/70', 'ring-2', 'ring-sky-400');
+      if (radio) radio.checked = false;
     }
   });
 }
@@ -3537,389 +2693,85 @@ function checkPriorityDecision() {
   if (p === 'B') {
     window.soundManager.playFanfare();
     if (fb) {
-      fb.innerHTML = '🎉 <span class="text-emerald-700 font-bold">Tepat Sekali! Doni mendahulukan kebutuhan belajar (pensil) dan kebutuhan hidup (makan siang), lalu menabung sisanya!</span>';
+      fb.innerHTML = '🎉 <span class="text-emerald-700 font-bold">Tepat Sekali! Doni mendahulukan kebutuhan belajar (pensil) dan kebutuhan makan siang (roti), lalu menyimpan sisa uang di celengan!</span>';
     }
-    AppState.addReward(20, 4, 'Kegiatan 4 (Ayo Berpikir) berhasil!');
+    AppState.addReward(20, 4, 'Kasus prioritas belanja Doni berhasil dianalisis dengan tepat!');
   } else {
     window.soundManager.playWrong();
     if (fb) {
-      fb.innerHTML = '💡 <span class="text-amber-700 font-bold">Kurang tepat. Menghabiskan uang untuk mainan padahal belum makan dan tidak punya pensil bukan sikap bijak. Pilihlah B!</span>';
+      fb.innerHTML = '💡 <span class="text-amber-700 font-bold">Kurang tepat. Menghabiskan uang untuk mainan padahal belum makan dan tidak punya pensil bukan sikap bijak. Pilihan terbaik adalah B!</span>';
     }
   }
 }
 
-function checkLkpdConclusions() {
-  const c1 = document.getElementById('concl-1')?.value;
-  const c2 = document.getElementById('concl-2')?.value;
-  const c3 = document.getElementById('concl-3')?.value;
-  const fb = document.getElementById('concl-feedback');
+async function saveCombinedLkpd() {
+  const g = window.lkpdState.combinedGrouping || {};
+  const rNasi = document.getElementById('lkpd-alasan-nasi')?.value.trim() || '';
+  const rBuku = document.getElementById('lkpd-alasan-buku')?.value.trim() || '';
+  const rMainan = document.getElementById('lkpd-alasan-mainan')?.value.trim() || '';
+  const rJajanan = document.getElementById('lkpd-alasan-jajanan')?.value.trim() || '';
 
-  if (!c1 || !c2 || !c3) {
-    if (fb) fb.innerText = '⚠️ Mohon pilih kata pelengkap untuk ketiga kalimat!';
+  if (!g.nasi || !g.buku || !g.mainan || !g.jajanan) {
+    alert('Mohon pilih kategori (Kebutuhan / Keinginan) untuk ke-4 barang terlebih dahulu!');
     window.soundManager.playWrong();
     return;
   }
 
-  if (c1 === 'wajib dipenuhi' && c2 === 'bisa ditunda' && c3 === 'kebutuhan') {
-    window.soundManager.playFanfare();
-    if (fb) {
-      fb.innerHTML = `
-        <div class="p-3.5 bg-emerald-50 border-2 border-emerald-400 rounded-2xl text-xs space-y-1.5 shadow-sm animate-fade-in">
-          <div class="flex items-center justify-between font-black text-emerald-900 text-sm">
-            <span class="flex items-center gap-1.5"><span>🎉</span> NOTIFIKASI: 5 Kegiatan LKPD Berhasil Tersubmit!</span>
-            <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-950 font-bold">Tersimpan di Supabase ✅</span>
-          </div>
-          <p class="text-emerald-800 leading-relaxed font-medium">
-            Luar Biasa! Seluruh 5 Kegiatan LKPD kamu telah tuntas, kesimpulan 100% tepat, dan tersimpan ke database cloud. Ayo buka Papan Padlet dan bagikan hasil karyamu!
-          </p>
-        </div>
-      `;
-    }
-    AppState.addReward(25, 5, 'Kamu berhasil menyelesaikan seluruh 5 Kegiatan LKPD!');
-    if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
-      window.RBC_SUPABASE.saveLkpdSubmission({
+  if (!rNasi && !rBuku && !rMainan && !rJajanan) {
+    alert('Mohon tuliskan minimal satu alasan analisismu ya!');
+    window.soundManager.playWrong();
+    return;
+  }
+
+  window.lkpdState.combinedReasons = { nasi: rNasi, buku: rBuku, mainan: rMainan, jajanan: rJajanan };
+  window.soundManager.playFanfare();
+
+  const submission = {
+    nama: AppState.studentName || 'Teman Belajar',
+    grouping: g,
+    reasons: window.lkpdState.combinedReasons,
+    priority: window.lkpdState.priority || 'B',
+    savedAt: new Date().toISOString()
+  };
+
+  try {
+    localStorage.setItem('rbc_lkpd_submission', JSON.stringify(submission));
+  } catch (e) {}
+
+  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
+    try {
+      await window.RBC_SUPABASE.saveLkpdSubmission({
         nama: AppState.studentName || 'Teman Belajar',
-        observed: window.lkpdState?.observed || true,
-        grouping: window.lkpdState?.grouping || {},
-        reasonKeb: window.lkpdState?.reasonKeb || '',
-        reasonKei: window.lkpdState?.reasonKei || '',
-        priority: window.lkpdState?.priority || 'B',
-        conclusions: { c1, c2, c3 }
+        observed: true,
+        grouping: g,
+        reasonKeb: 'Nasi: ' + rNasi + ' | Buku: ' + rBuku,
+        reasonKei: 'Mainan: ' + rMainan + ' | Jajanan: ' + rJajanan,
+        priority: window.lkpdState.priority || 'B',
+        conclusions: {}
       });
-    }
-    AppState.showToast('✅ Seluruh LKPD berhasil tersubmit ke database!');
-    // Pre-fill modal Padlet
-    openNewPostModal();
-  } else {
-    window.soundManager.playWrong();
-    if (fb) {
-      fb.innerHTML = '💡 <span class="text-amber-700 font-bold">Ada kalimat yang belum pas. Kebutuhan = wajib dipenuhi, Keinginan = bisa ditunda, Dahulukan = Kebutuhan. Coba lagi ya!</span>';
+    } catch (err) {
+      console.warn('Supabase lkpd submission err:', err);
     }
   }
-}
 
-/* ============================================================
-   PADLET FUNCTIONS
-   ============================================================ */
-
-function renderPadletPosts() {
-  const posts = AppState.padletPosts || [];
-
-  ['1', '2', '3'].forEach(grp => {
-    const col = document.getElementById(`posts-group-${grp}`);
-    if (!col) return;
-
-    const grpPosts = posts.filter(p => String(p.group) === String(grp));
-    if (grpPosts.length === 0) {
-      col.innerHTML = `
-        <div class="p-4 rounded-xl bg-white/60 border border-dashed border-slate-200 text-center text-xs text-slate-400">
-          Belum ada opini di Narasi ini. Jadilah yang pertama memberikan pendapat!
-        </div>
-      `;
-      return;
-    }
-
-    col.innerHTML = grpPosts.map((post, idx) => `
-      <div class="p-3.5 bg-white rounded-2xl border border-slate-200 shadow-sm text-xs space-y-2 hover:shadow-md transition-shadow">
-        <div class="flex items-center justify-between">
-          <span class="font-black text-slate-800 text-xs flex items-center gap-1.5">
-            👤 ${post.author}
-          </span>
-          <span class="text-[10px] text-violet-700 font-bold bg-violet-50 px-2 py-0.5 rounded-md border border-violet-200">Narasi ${post.group}</span>
-        </div>
-        <div class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 font-black text-[10px] inline-block">
-          ${post.title}
-        </div>
-        <p class="text-slate-600 leading-relaxed">${post.content}</p>
-
-        ${post.fileData ? `
-          <div class="rounded-xl overflow-hidden border border-violet-200 mt-2 bg-slate-50 cursor-pointer group" onclick="openImageLightbox('${post.fileData}', '${post.title.replace(/'/g, "\\'")}', '${post.author.replace(/'/g, "\\'")}')" title="Klik untuk membuka foto penuh">
-            <img src="${post.fileData}" alt="Lampiran LKPD" class="w-full max-h-48 object-contain hover:scale-105 transition-transform"/>
-            <div class="p-1.5 text-[10px] text-violet-700 font-bold text-center bg-violet-50 flex items-center justify-center gap-1">
-              <span>🔍 Klik untuk memperbesar foto</span>
-            </div>
-          </div>
-        ` : ''}
-        
-        <!-- Action Row -->
-        <div class="pt-2 flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-100">
-          <button onclick="likePadletItem('${post.id || idx}')" class="hover:text-rose-500 font-bold flex items-center gap-1 text-slate-600 transition-colors">
-            ❤️ <span>${post.likes || 1}</span> Suka
-          </button>
-          <span class="text-emerald-600 font-semibold text-[10px]">Diskusi Santun ✔</span>
-        </div>
-
-        <!-- Thread Komentar Santun -->
-        <div class="pt-2 space-y-1.5 border-t border-slate-50">
-          <div class="text-[10px] font-bold text-slate-500">Tanggapan Teman:</div>
-          <div class="space-y-1 max-h-32 overflow-y-auto pr-1">
-            ${(post.comments || []).map(c => `
-              <div class="p-2 rounded-xl bg-slate-50 text-[11px] space-y-0.5 border border-slate-100">
-                <span class="font-bold text-violet-700">${c.author}:</span>
-                <span class="text-slate-600">${c.text}</span>
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- Input Komentar Santun Baru -->
-          <div class="pt-1 flex gap-1.5">
-            <input type="text" id="comment-input-${post.id || idx}" placeholder="Tulis komentar santun..." class="flex-1 p-1.5 rounded-lg border border-slate-200 text-[11px] focus:ring-1 focus:ring-violet-400 focus:outline-none"/>
-            <button onclick="submitPadletComment('${post.id || idx}')" class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-[10px] flex-shrink-0">
-              Kirim
-            </button>
-          </div>
-          <!-- Quick Santun Suggestions -->
-          <div class="flex flex-wrap gap-1 pt-0.5">
-            <button onclick="quickComment('${post.id || idx}', 'Wah alasanmu sangat masuk akal! 👍')" class="text-[9px] px-2 py-0.5 rounded-full bg-slate-100 hover:bg-violet-100 text-slate-600 hover:text-violet-700 font-medium">
-              👍 Sangat masuk akal
-            </button>
-            <button onclick="quickComment('${post.id || idx}', 'Aku setuju, kebutuhan harus didahulukan! 🌟')" class="text-[9px] px-2 py-0.5 rounded-full bg-slate-100 hover:bg-violet-100 text-slate-600 hover:text-violet-700 font-medium">
-              🌟 Kebutuhan nomor 1
-            </button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  });
-}
-
-function submitQuickNarasiOpinion(grp) {
-  const input = document.getElementById(`quick-opinion-${grp}`);
-  const text = input?.value.trim();
-  if (!text) {
-    alert('Mohon tuliskan pendapat atau opinimu terlebih dahulu ya!');
-    return;
-  }
-
-  const author = AppState.studentName || 'Peserta Didik';
-  const narasiTitles = {
-    '1': 'Opini Narasi 1: Kebutuhan Pokok 🍚',
-    '2': 'Opini Narasi 2: Kebutuhan Belajar 📖',
-    '3': 'Opini Narasi 3: Keinginan & Hiburan 🚗🍫'
-  };
-
-  const newPost = {
-    id: 'post-' + Date.now(),
-    author: author,
-    group: String(grp),
-    title: narasiTitles[grp] || `Opini Narasi ${grp}`,
-    content: text,
-    likes: 1,
-    comments: [
-      { author: 'Ciko Mascot', text: `Terima kasih telah berbagi opini di Narasi ${grp}! Pendapatmu sangat bijak 🌟` }
-    ]
-  };
-
-  if (!AppState.padletPosts) AppState.padletPosts = [];
-  AppState.padletPosts.unshift(newPost);
-  AppState.save();
-  renderPadletPosts();
-  input.value = '';
-
-  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
-    window.RBC_SUPABASE.sendPadletPost(newPost);
-  }
-
-  window.soundManager.playFanfare();
-  AppState.addReward(15, 3, `Opinimu berhasil dikirim ke Narasi ${grp}!`);
-  AppState.showToast(`✅ Opinimu berhasil dikirim ke Narasi ${grp}!`);
-}
-window.submitQuickNarasiOpinion = submitQuickNarasiOpinion;
-
-window.tempPadletFile = null;
-
-// Kompresi gambar client-side agar upload ringan, cepat, dan tidak memenuhi kuota
-function compressImageFile(file, maxWidth = 1000, quality = 0.75) {
-  return new Promise((resolve) => {
-    if (!file || !file.type || !file.type.startsWith('image/')) {
-      const reader = new FileReader();
-      reader.onload = (e) => resolve({ dataUrl: e.target.result, size: file.size });
-      reader.onerror = () => resolve({ dataUrl: '', size: 0 });
-      reader.readAsDataURL(file);
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        let w = img.width;
-        let h = img.height;
-        if (w > maxWidth || h > maxWidth) {
-          if (w > h) {
-            h = Math.round((h * maxWidth) / w);
-            w = maxWidth;
-          } else {
-            w = Math.round((w * maxWidth) / h);
-            h = maxWidth;
-          }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = canvas.toDataURL('image/jpeg', quality);
-        const approxSize = Math.round((dataUrl.length * 3) / 4);
-        resolve({ dataUrl, size: approxSize });
-      };
-      img.onerror = () => resolve({ dataUrl: event.target.result, size: file.size });
-      img.src = event.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-async function handlePadletFileSelect(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-
-  const { dataUrl, size } = await compressImageFile(file, 900, 0.75);
-  window.tempPadletFile = {
-    name: file.name,
-    dataUrl: dataUrl,
-    size: size
-  };
-  const prev = document.getElementById('padlet-file-preview');
-  const thumb = document.getElementById('padlet-preview-thumb');
-  const nameEl = document.getElementById('padlet-file-name');
-  if (prev && thumb && nameEl) {
-    thumb.src = dataUrl;
-    nameEl.innerText = file.name;
-    prev.classList.remove('hidden');
-  }
-  window.soundManager.playPop();
-}
-
-function openNewPostModal(defaultGroup) {
-  const modal = document.getElementById('padlet-modal');
-  if (modal) modal.classList.remove('hidden');
-
-  if (defaultGroup) {
-    const sel = document.getElementById('post-group');
-    if (sel) sel.value = defaultGroup;
-  }
-
-  // Isi otomatis konten jika siswa sudah mengisi alasan di kegiatan LKPD
-  const contentEl = document.getElementById('post-content');
-  if (contentEl && !contentEl.value.trim()) {
-    const rKeb = window.lkpdState?.reasonKeb || 'Nasi dan buku tulis adalah kebutuhan karena penting untuk tubuh dan belajar.';
-    const rKei = window.lkpdState?.reasonKei || 'Mainan dan jajanan adalah keinginan karena sifatnya hiburan pelengkap.';
-    contentEl.value = `Menurut pengamatan saya:\n1. Nasi & Buku Tulis = KEBUTUHAN. Alasan: ${rKeb}\n2. Mainan & Jajanan = KEINGINAN. Alasan: ${rKei}\nPrioritas belanja adalah mendahulukan kebutuhan hidup dan belajar!`;
-  }
-}
-
-function quickPostForGroup(grp) {
-  openNewPostModal(grp);
-}
-
-function closeNewPostModal() {
-  document.getElementById('padlet-modal')?.classList.add('hidden');
-}
-
-function savePadletPost() {
-  const author = document.getElementById('post-author')?.value.trim() || AppState.studentName;
-  const group = document.getElementById('post-group')?.value || '1';
-  const title = document.getElementById('post-title')?.value.trim();
-  const content = document.getElementById('post-content')?.value.trim();
-
-  if (!title || !content) {
-    alert('Mohon isi judul dan temuan/alasan diskusimu ya!');
-    return;
-  }
-
-  const newPost = {
-    id: 'post-' + Date.now(),
-    author: author,
-    group: group,
-    title: title,
-    content: content,
-    likes: 1,
-    comments: [
-      { author: 'Ciko Mascot', text: 'Hebat sekali gagasanmu! Terus belajar dengan ceria dan santun ya! 🌟' }
-    ]
-  };
-
-  if (window.tempPadletFile) {
-    newPost.fileNama = window.tempPadletFile.name;
-    newPost.fileData = window.tempPadletFile.dataUrl;
-    window.tempPadletFile = null;
-  }
-
-  AppState.padletPosts.unshift(newPost);
-  AppState.save();
-  renderPadletPosts();
-  closeNewPostModal();
-
-  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
-    window.RBC_SUPABASE.sendPadletPost(newPost);
-  }
-
-  window.soundManager.playFanfare();
-  AppState.addReward(20, 4, 'Hasil opinimu berhasil diunggah ke Ruang Kolaborasi Narasi!');
-
-  const alertArea = document.getElementById('padlet-alert-area');
-  if (alertArea) {
-    alertArea.classList.remove('hidden');
-    alertArea.innerHTML = `
+  const fbBox = document.getElementById('lkpd-feedback-area');
+  if (fbBox) {
+    fbBox.classList.remove('hidden');
+    fbBox.innerHTML = `
       <div class="p-4 bg-emerald-50 border-2 border-emerald-400 rounded-2xl text-xs space-y-1.5 shadow-sm animate-fade-in">
         <div class="flex items-center justify-between font-black text-emerald-900 text-sm">
-          <span class="flex items-center gap-1.5"><span>🎉</span> NOTIFIKASI: Opini Narasi Berhasil Tersubmit!</span>
-          <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-950 font-bold">Tersimpan di Supabase ✅</span>
+          <span class="flex items-center gap-1.5"><span>🎉</span> NOTIFIKASI: LKPD Berhasil Tersimpan!</span>
+          <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-950 font-bold">Tersimpan di Cloud ✅</span>
         </div>
         <p class="text-emerald-800 leading-relaxed font-medium">
-          Hore, <strong>${author}</strong>! Postingan opini dan analisismu telah sukses tersimpan dan langsung tampil di Narasi ${group}.
+          Hebat sekali, <strong>${escapeHtmlText(AppState.studentName)}</strong>! Seluruh hasil pengelompokan barang, alasan analisis, dan keputusan prioritas Doni telah berhasil disimpan!
         </p>
       </div>
     `;
-    alertArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
-  AppState.showToast('✅ Opini berhasil dikirim ke Narasi ' + group + '!');
-}
 
-function likePadletItem(postId) {
-  window.soundManager.playPop();
-  const post = AppState.padletPosts.find(p => String(p.id) === String(postId));
-  if (post) {
-    post.likes = (post.likes || 0) + 1;
-    AppState.save();
-    renderPadletPosts();
-  }
-}
-
-function quickComment(postId, text) {
-  const input = document.getElementById(`comment-input-${postId}`);
-  if (input) {
-    input.value = text;
-    submitPadletComment(postId);
-  }
-}
-
-function submitPadletComment(postId) {
-  const input = document.getElementById(`comment-input-${postId}`);
-  const text = input?.value.trim();
-
-  if (!text) return;
-
-  const post = AppState.padletPosts.find(p => String(p.id) === String(postId));
-  if (post) {
-    if (!post.comments) post.comments = [];
-    post.comments.push({
-      author: AppState.studentName || 'Teman Belajar',
-      text: text
-    });
-    AppState.save();
-    window.soundManager.playCorrect();
-    AppState.addReward(5, 1, 'Tanggapan santunmu berhasil dikirimkan!');
-    renderPadletPosts();
-
-    if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
-      window.RBC_SUPABASE.sendPadletComment(postId, {
-        author: AppState.studentName || 'Teman Belajar',
-        text: text
-      });
-    }
-    AppState.showToast('✅ Komentar santun berhasil tersubmit ke database!');
-  }
+  AppState.addReward(25, 5, 'LKPD digital berhasil diselesaikan!');
+  AppState.showToast('✅ LKPD berhasil tersimpan!');
 }
 
 function completeStageTAndNext() {
@@ -3928,18 +2780,9 @@ function completeStageTAndNext() {
 }
 
 
-/* ============================================================
-   VIEW 6: TAHAP I - IKAT KONSEP (IKAT ILMUKU)
-   Urutan Penting:
-   1. Peta konsep
-   2. Pertanyaan penguatan
-   3. Kolom jawaban penguatan
-   4. Penguatan materi (ppt: https://canva.link/e0arf658n2yoz1b)
-   5. Kolom diskusi/refleksi
-   ============================================================ */
 function renderTahapIView() {
   return `
-    <div class="space-y-6 sm:space-y-10 animate-fade-in">
+    <div class="space-y-6 sm:space-y-10 animate-fade-in pb-12">
       <!-- Banner Area sesuai Storyboard -->
       <div class="rounded-3xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 p-4 sm:p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
         <div class="space-y-2 text-center md:text-left">
@@ -3957,11 +2800,11 @@ function renderTahapIView() {
       </div>
 
       <!-- Mascot Greeting -->
-      ${RBC_MASCOT.bubble("Hebat sekali teman-teman! Sekarang saatnya kita mengikat ilmu yang sudah didapat agar tidak mudah lupa. Mari kita simpulkan bersama dan luruskan hal-hal yang sering membuat orang salah paham tentang uang!")}
+      ${RBC_MASCOT.bubble("Hebat sekali teman-teman! Sekarang saatnya kita mengikat ilmu yang sudah didapat agar tidak mudah lupa melalui peta konsep, slide presentasi guru, dan menjawab pertanyaan penguatan pemahaman!")}
 
-      <!-- 1. PETA KONSEP (Urutan #1 sesuai Storyboard Page 5) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-rose-200">
-        <div class="flex items-center gap-3 mb-4">
+      <!-- 1. PETA KONSEP (Urutan #1) -->
+      <div class="card-pastel p-6 md:p-8 border-2 border-rose-200 space-y-6">
+        <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-xl">🗺️</span>
           <div>
             <span class="text-xs font-bold uppercase text-rose-600 tracking-wider">Langkah 1</span>
@@ -3969,12 +2812,12 @@ function renderTahapIView() {
           </div>
         </div>
 
-        <p class="text-slate-600 text-sm mb-6 font-medium">
+        <p class="text-slate-600 text-sm font-medium">
           Amati keterkaitan antar konsep pada diagram peta konsep di bawah ini:
         </p>
 
         <!-- TAMPILAN POSTER PETA KONSEP RESMI (FOTO 2) -->
-        <div class="mb-8 rounded-3xl overflow-hidden bg-gradient-to-b from-rose-50 via-amber-50 to-white border-2 border-rose-300 p-3.5 sm:p-6 shadow-xl group">
+        <div class="rounded-3xl overflow-hidden bg-gradient-to-b from-rose-50 via-amber-50 to-white border-2 border-rose-300 p-3.5 sm:p-6 shadow-xl group">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5 px-1">
             <div class="flex items-center gap-2">
               <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-black text-xs uppercase tracking-wider shadow-xs">
@@ -4006,16 +2849,13 @@ function renderTahapIView() {
 
         <!-- Diagram Peta Konsep Interaktif -->
         <div class="p-6 rounded-3xl bg-gradient-to-br from-rose-50 via-amber-50 to-sky-50 border-2 border-rose-200 space-y-6">
-          <!-- Pusat -->
           <div class="flex justify-center">
             <div class="px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-black text-lg md:text-xl shadow-lg border-2 border-white text-center animate-bounce-gentle">
               💰 UANG RUPIAH
             </div>
           </div>
 
-          <!-- Cabang 3 Utama -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Cabang 1: Jenis -->
             <div class="p-5 rounded-2xl bg-white border-2 border-sky-200 shadow-sm space-y-2">
               <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">Jenis Uang</span>
               <h4 class="font-bold text-slate-800 text-base">Kertas & Logam</h4>
@@ -4024,7 +2864,6 @@ function renderTahapIView() {
               </p>
             </div>
 
-            <!-- Cabang 2: Fungsi -->
             <div class="p-5 rounded-2xl bg-white border-2 border-emerald-200 shadow-sm space-y-2">
               <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Fungsi Uang</span>
               <h4 class="font-bold text-slate-800 text-base">Alat Tukar & Bayar</h4>
@@ -4033,7 +2872,6 @@ function renderTahapIView() {
               </p>
             </div>
 
-            <!-- Cabang 3: Pengelolaan -->
             <div class="p-5 rounded-2xl bg-white border-2 border-amber-200 shadow-sm space-y-2">
               <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Pengelolaan</span>
               <h4 class="font-bold text-slate-800 text-base">Kebutuhan vs Keinginan</h4>
@@ -4045,57 +2883,18 @@ function renderTahapIView() {
         </div>
       </div>
 
-      <!-- 2 & 3. PERTANYAAN PENGUATAN & KOLOM JAWABAN (Urutan #2 & #3) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-amber-200">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">❓</span>
-          <div>
-            <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Langkah 2 & 3</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Pertanyaan Penguatan Pemahaman</h2>
-          </div>
-        </div>
-
-        <div class="space-y-4">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <label class="block font-bold text-slate-800 text-sm mb-1">
-              1. Apa saja dua jenis uang rupiah yang beredar di Indonesia?
-            </label>
-            <input type="text" id="penguatan-1" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Ketik jawabanmu..."/>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <label class="block font-bold text-slate-800 text-sm mb-1">
-              2. Untuk apa uang digunakan dalam kegiatan sehari-hari?
-            </label>
-            <input type="text" id="penguatan-2" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Ketik jawabanmu..."/>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <label class="block font-bold text-slate-800 text-sm mb-1">
-              3. Bagaimana cara kamu membedakan antara kebutuhan dan keinginan?
-            </label>
-            <input type="text" id="penguatan-3" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Ketik jawabanmu..."/>
-          </div>
-
-          <button onclick="savePenguatanAnswers()" class="btn-playful px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl shadow-md">
-            <span>Simpan Jawaban Penguatan 🌟</span>
-          </button>
-          
-          <div id="penguatan-feedback-box" class="hidden mt-3"></div>
-        </div>
-      </div>
-
-      <!-- 4. PENGUATAN MATERI & MISKONSEPSI + CANVA SLIDE (Urutan #4) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-sky-200">
-        <div class="flex items-center gap-3 mb-4">
+      <!-- 2. PPT: PRESENTASI CANVA & KLARIFIKASI MISKONSEPSI (Urutan #2) -->
+      <div class="card-pastel p-6 md:p-8 border-2 border-sky-200 space-y-6">
+        <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl">💡</span>
           <div>
-            <span class="text-xs font-bold uppercase text-sky-600 tracking-wider">Langkah 4</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Klarifikasi Miskonsepsi (Mitos vs Fakta)</h2>
+            <span class="text-xs font-bold uppercase text-sky-600 tracking-wider">Langkah 2</span>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Presentasi Materi PPT &amp; Klarifikasi Miskonsepsi</h2>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <!-- Miskonsepsi Mitos vs Fakta -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
             <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-200 text-rose-900">❌ Miskonsepsi yang Sering Terjadi</span>
             <p class="font-bold text-slate-800 text-sm mt-2">"Semua barang yang kita sukai adalah kebutuhan."</p>
@@ -4113,7 +2912,7 @@ function renderTahapIView() {
           </div>
         </div>
 
-        <!-- Canva Slide Presentation Embed & Link Sesuai Permintaan Revisi -->
+        <!-- Canva Slide Presentation Embed & Link -->
         <div class="p-6 rounded-2xl bg-gradient-to-r from-sky-50 to-blue-50 border-2 border-sky-200 space-y-3">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
@@ -4133,143 +2932,56 @@ function renderTahapIView() {
             </iframe>
           </div>
           <p class="text-xs text-slate-600 font-medium">
-            <a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAHb2IGHjsE&#x2F;IgiEOmruFezjIqMk79QEOA&#x2F;view?utm_content=DAHb2IGHjsE&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener" class="text-sky-700 hover:underline font-bold">Presentasi Pendidikan Mengenal Uang dalam Gaya Ilustratif Hijau.pptx</a> oleh Nur Khasanah,s.pd
+            <a href="https://www.canva.com/design/DAHb2IGHjsE/IgiEOmruFezjIqMk79QEOA/view?utm_content=DAHb2IGHjsE&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener" class="text-sky-700 hover:underline font-bold">Presentasi Pendidikan Mengenal Uang dalam Gaya Ilustratif Hijau.pptx</a> oleh Nur Khasanah,s.pd
           </p>
         </div>
       </div>
 
-      <!-- 5. KESIMPULAN BERSAMA (Urutan #5) -->
-      <div class="card-pastel p-6 border-2 border-indigo-200">
-        <h3 class="font-bold text-slate-800 text-base mb-2 flex items-center gap-2">
-          <span>💬</span> Kesimpulan Bersama
-        </h3>
-        <p class="text-slate-600 text-sm leading-relaxed mb-4">
-          Sekarang kita semua paham bahwa uang adalah alat tukar yang berharga. Kita harus pintar mendahulukan kebutuhan dan menyisihkan uang saku untuk menabung di celengan!
+      <!-- 3. PERTANYAAN PENGUATAN (Urutan #3 - Sesuai Permintaan Disimpan Paling Bawah Sesudah PPT) -->
+      <div class="card-pastel p-6 md:p-8 border-2 border-amber-200 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">❓</span>
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Langkah 3</span>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Pertanyaan Penguatan Pemahaman</h2>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 font-medium">
+          Jawablah ketiga pertanyaan penguatan berikut untuk menguji dan memperkuat pemahaman konsepmu:
         </p>
 
-        ${AppState.quizCompleted ? `
-          <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
-              <span class="text-xl">🎉</span>
-              <span>Kuis Interaktif Telah Dikerjakan! Skor: <strong>${Math.round((AppState.quizScore / RBC_DATA.quizQuestions.length) * 100)}</strong> / 100</span>
-            </div>
-            <button onclick="switchTab('kuis')" class="btn-playful px-3.5 py-1.5 rounded-xl bg-emerald-200 hover:bg-emerald-300 text-emerald-900 text-xs font-black transition-colors shadow-2xs">
-              Ulangi Kuis ↗
-            </button>
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <label class="block font-bold text-slate-800 text-sm mb-1">
+              1. Apa saja dua jenis uang rupiah yang beredar di Indonesia?
+            </label>
+            <input type="text" id="penguatan-1" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Ketik jawabanmu... (Contoh: Uang kertas dan uang logam/koin)"/>
           </div>
-        ` : `
-          <button onclick="switchTab('kuis')" class="btn-playful w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-md">
-            <span>Uji Pemahamanmu di Kuis Interaktif 🎯</span>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <label class="block font-bold text-slate-800 text-sm mb-1">
+              2. Untuk apa uang digunakan dalam kegiatan sehari-hari?
+            </label>
+            <input type="text" id="penguatan-2" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Ketik jawabanmu... (Contoh: Sebagai alat tukar dan alat bayar yang sah untuk membeli kebutuhan dan membayar jasa)"/>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <label class="block font-bold text-slate-800 text-sm mb-1">
+              3. Bagaimana cara kamu membedakan antara kebutuhan dan keinginan?
+            </label>
+            <input type="text" id="penguatan-3" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Ketik jawabanmu... (Contoh: Kebutuhan adalah hal pokok yang harus dipenuhi untuk bertahan hidup, sedangkan keinginan adalah hal pelengkap yang bisa ditunda)"/>
+          </div>
+
+          <button onclick="savePenguatanAnswers()" class="btn-playful px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl shadow-md">
+            <span>Simpan Jawaban Penguatan 🌟</span>
           </button>
-        `}
-      </div>
-
-      <!-- 6. RUANG DISKUSI BERSAMA (Di Bawah Kesimpulan Bersama Sesuai Permintaan Revisi) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-purple-200 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-purple-100">
-          <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-800 flex items-center justify-center text-xl shadow-xs">💬</span>
-            <div>
-              <span class="text-xs font-bold uppercase text-purple-600 tracking-wider">Aktivitas Kolaborasi Belajar</span>
-              <h3 class="text-xl md:text-2xl font-bold text-slate-800">Diskusi Bersama: Berbagi Pendapat &amp; Pengalaman</h3>
-            </div>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-black border border-purple-200">
-            👥 Ruang Diskusi Siswa Ceria
-          </span>
-        </div>
-
-        <p class="text-slate-600 text-sm leading-relaxed font-medium">
-          Setelah menyimak kesimpulan bersama mengenai uang dan pengelolaannya, mari kita saling berbagi pendapat dan pengalaman belajar! Tuliskan caramu menabung di celengan atau bagaimana caramu mendahulukan kebutuhan daripada keinginan:
-        </p>
-
-        <!-- Form Input Diskusi Bersama -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-purple-50 via-pink-50 to-amber-50 border-2 border-purple-200 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-purple-950 flex items-center gap-1.5">
-              <span>✍️</span> <strong>Tulis Pendapat Baru:</strong>
-            </span>
-            <span class="text-[10px] text-purple-800 font-bold bg-white px-2.5 py-0.5 rounded-full border border-purple-200 shadow-2xs">
-              ⭐ +10 Poin &amp; +2 Bintang
-            </span>
-          </div>
-
-          <!-- Kolom Identitas Pengirim (Bisa diisi siswa mana pun) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label for="diskusi-author-name" class="block text-[11px] font-bold text-slate-700 mb-1">
-                👤 Nama Siswa / Teman Belajar:
-              </label>
-              <input
-                type="text"
-                id="diskusi-author-name"
-                value="${escapeHtmlText(AppState.studentName && AppState.studentName !== 'Teman Belajar' ? AppState.studentName : '')}"
-                placeholder="Ketik namamu di sini..."
-                class="w-full p-2.5 rounded-xl border border-purple-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 text-xs font-bold text-slate-800 bg-white placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label for="diskusi-author-role" class="block text-[11px] font-bold text-slate-700 mb-1">
-                🏷️ Kelas / Peran:
-              </label>
-              <select
-                id="diskusi-author-role"
-                class="w-full p-2.5 rounded-xl border border-purple-200 focus:border-purple-500 text-xs font-bold text-slate-800 bg-white focus:outline-none"
-              >
-                <option value="Siswa Kelas 3 SD">Siswa Kelas 3 SD</option>
-                <option value="Teman Ceria">Teman Ceria</option>
-                <option value="Ketua Kelompok">Ketua Kelompok</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Pilihan Topik Cepat -->
-          <div class="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
-            <span class="text-[11px] text-slate-600 font-bold">Topik Cepat:</span>
-            <button type="button" onclick="setDiskusiPrompt('Tips menabung di celengan ayam')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-purple-100 text-purple-800 text-[11px] font-bold border border-purple-200 shadow-2xs transition-colors">
-              🐷 Tips Menabung
-            </button>
-            <button type="button" onclick="setDiskusiPrompt('Cara membedakan kebutuhan dan keinginan')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 text-amber-900 text-[11px] font-bold border border-amber-200 shadow-2xs transition-colors">
-              ⚖️ Kebutuhan vs Keinginan
-            </button>
-            <button type="button" onclick="setDiskusiPrompt('Rencana belanja bijak uang saku')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-emerald-100 text-emerald-900 text-[11px] font-bold border border-emerald-200 shadow-2xs transition-colors">
-              💰 Belanja Bijak
-            </button>
-          </div>
-
-          <div class="space-y-2">
-            <textarea
-              id="diskusi-input-text"
-              rows="3"
-              placeholder="Tuliskan pendapat, pengalaman, atau tips belanjamu di sini... (contoh: Menurut saya, kita harus selalu menyisihkan uang saku untuk ditabung di celengan ayam...)"
-              class="w-full p-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800 bg-white placeholder:text-slate-400 placeholder:font-normal leading-relaxed"
-            ></textarea>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="diskusi-alert-msg" class="text-xs font-bold text-rose-600 hidden"></span>
-              <button type="button" onclick="submitDiskusiBersama()" class="btn-playful ml-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-700 hover:to-indigo-800 text-white font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-purple-200">
-                <span>🚀 Kirim Pendapat ke Forum Diskusi</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Daftar Pendapat Teman Belajar (Langsung Ditampilkan) -->
-        <div class="space-y-3 pt-2">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
-            <span class="flex items-center gap-1.5">
-              <span>💬</span> <strong>Daftar Pendapat &amp; Pengalaman Teman Belajar:</strong>
-            </span>
-            <span class="text-purple-700 font-bold bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
-              Saling Menghargai &amp; Santun
-            </span>
-          </div>
-          <div id="diskusi-posts-container" class="space-y-3.5">
-            ${getDiskusiPostsHtml()}
-          </div>
+          
+          <div id="penguatan-feedback-box" class="hidden mt-3"></div>
         </div>
       </div>
 
-      <!-- Navigation Buttons -->
+      <!-- NAVIGATION BUTTONS -->
       <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
         <button onclick="switchTab('t')" class="btn-playful w-full sm:w-auto px-5 py-3 rounded-2xl border-2 border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center gap-2 hover:bg-slate-50">
           <span>⬅️ Kembali ke Tahap T</span>
@@ -4281,6 +2993,7 @@ function renderTahapIView() {
     </div>
   `;
 }
+
 
 function getDefaultDiskusiPosts() {
   return [
@@ -4449,44 +3162,14 @@ function getDiskusiPostsHtml() {
 }
 
 function initTahapIView() {
-  if (!AppState.diskusiBersama || !Array.isArray(AppState.diskusiBersama) || AppState.diskusiBersama.length === 0) {
-    AppState.diskusiBersama = getDefaultDiskusiPosts();
-    localStorage.setItem('rbc_diskusi_bersama', JSON.stringify(AppState.diskusiBersama));
-  }
-  renderDiskusiPosts();
-
-  // Muat postingan cloud tambahan jika Supabase terhubung
-  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected() && typeof window.RBC_SUPABASE.getDiskusiBersama === 'function') {
-    window.RBC_SUPABASE.getDiskusiBersama().then(cloudPosts => {
-      if (cloudPosts && Array.isArray(cloudPosts) && cloudPosts.length > 0) {
-        const existingMap = new Map();
-        (AppState.diskusiBersama || []).forEach(p => existingMap.set(String(p.id), p));
-        let changed = false;
-
-        cloudPosts.forEach(cp => {
-          const cpId = String(cp.id);
-          if (!existingMap.has(cpId)) {
-            AppState.diskusiBersama.push({
-              id: cp.id,
-              nama: cp.nama_siswa,
-              role: cp.role || 'Siswa Kelas 3 SD',
-              waktu: 'Tersimpan di Cloud',
-              opini: cp.opini,
-              kategori: cp.kategori || '💬 Opini',
-              likes: cp.likes || 1,
-              comments: Array.isArray(cp.komentar) ? cp.komentar : []
-            });
-            changed = true;
-          }
-        });
-
-        if (changed) {
-          localStorage.setItem('rbc_diskusi_bersama', JSON.stringify(AppState.diskusiBersama));
-          renderDiskusiPosts();
-        }
-      }
-    }).catch(e => console.warn('Supabase getDiskusiBersama note:', e));
-  }
+  // Restore saved penguatan answers
+  ['1', '2', '3'].forEach(num => {
+    const el = document.getElementById('penguatan-' + num);
+    if (el) {
+      const saved = localStorage.getItem('rbc_penguatan_' + num);
+      if (saved) el.value = saved;
+    }
+  });
 }
 
 function renderDiskusiPosts() {
@@ -4677,16 +3360,16 @@ function completeStageIAndNext() {
    ============================================================ */
 function renderTahapKView() {
   return `
-    <div class="space-y-6 sm:space-y-10 animate-fade-in">
+    <div class="space-y-6 sm:space-y-10 animate-fade-in pb-12">
       <!-- Banner Area sesuai Storyboard -->
       <div class="rounded-3xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-4 sm:p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
         <div class="space-y-2 text-center md:text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
             <span>Tahap 6 dari 6</span> • <span>K - KARYA & REFLEKSI</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">KARYAKU: Celengan Kreatif & Refleksi</h1>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">Karya Celengan Kreatif ku</h1>
           <p class="text-indigo-100 text-sm md:text-base font-medium max-w-xl">
-            Membuat karya nyata menghias celengan, menyusun rencana belanja bijak, dan merefleksikan proses belajar.
+            membuat karya nyata melalui celengan kreatif
           </p>
         </div>
         <div class="flex-shrink-0">
@@ -4695,76 +3378,61 @@ function renderTahapKView() {
       </div>
 
       <!-- Mascot Greeting -->
-      ${RBC_MASCOT.bubble("Selamat telah sampai di tahap akhir pembelajaran DHETIK! Sekarang mari kita berkreasi membuat celengan impianmu sendiri dan menyusun rencana belanja bijak!")}
+      ${RBC_MASCOT.bubble("Selamat telah sampai di tahap akhir pembelajaran DHETIK! Sekarang mari kita berkreasi membuat celengan impianmu sendiri, mengunggah karya ke Padlet, dan mengisi refleksi mandiri belajarmu!")}
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- 1. TUGAS KARYA & UNGGAH (Left Column sesuai Storyboard Page 6) -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="card-pastel p-6 md:p-8 border-2 border-indigo-200">
-            <h3 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
-              <span>🎨 Tugas Karya: Celengan Kreatif & Rencana Belanja</span>
-            </h3>
-            <p class="text-xs md:text-sm text-slate-600 mb-4 leading-relaxed">
-              Buatlah celengan kreasi sendiri seperti celengan ayam atau dari bahan daur ulang, lalu hias dengan indah! Susun juga tabel sederhana "Rencana Belanja Bijakku" berisi daftar barang kebutuhan yang ingin kamu beli.
+        <!-- 1. TUGAS KARYA: CELENGAN KREATIF & ALUR PEMBUATAN (Left Column) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="card-pastel p-6 md:p-8 border-2 border-indigo-200 space-y-5">
+            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-indigo-100">
+              <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <span>🎨 Tugas Karya: Celengan Kreatif</span>
+              </h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Karya Nyata Siswa
+              </span>
+            </div>
+
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed font-medium">
+              Buatlah celengan kreasi sendiri (seperti celengan ayam atau memanfaatkan barang daur ulang di sekitarmu), hias dengan menarik dan indah, lalu unggah foto hasil karyamu ke papan interaktif Padlet di bawah ini!
             </p>
 
-            <div class="p-5 rounded-2xl bg-indigo-50 border-2 border-dashed border-indigo-300 space-y-4">
+            <!-- ALUR PEMBUATAN CELENGAN KREATIF (Placeholder Alur Pembuatan) -->
+            <div class="p-5 rounded-2xl bg-amber-50/90 border-2 border-amber-300 space-y-3.5 shadow-xs">
               <div class="flex items-center justify-between">
-                <span class="block text-xs font-bold text-indigo-950 flex items-center gap-1.5">
-                  <span>📸</span> Unggah Foto Karyamu di Sini:
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">📋</span>
+                  <h4 class="font-black text-amber-950 text-sm sm:text-base">Alur Pembuatan Celengan Kreatif</h4>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900">
+                  Panduan Langkah
                 </span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">Format: JPG, PNG, WEBP</span>
               </div>
-
-              <input type="file" id="karya-file-input" accept="image/*" onchange="handleKaryaFileSelect(event)" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer transition-all"/>
-              
-              <!-- PREVIEW & TOMBOL SUBMIT FILE (Sesuai Permintaan Revisi #1) -->
-              <div id="karya-preview-container" class="hidden space-y-3 pt-1">
-                <div class="relative bg-white p-2.5 rounded-2xl border-2 border-indigo-200 shadow-sm">
-                  <img id="karya-preview-img" src="" alt="Preview Karyaku" class="w-full max-h-56 object-contain rounded-xl"/>
-                  <div id="karya-file-info" class="mt-2 text-[11px] text-slate-600 font-medium px-1 flex items-center justify-between border-t border-slate-100 pt-1.5">
-                    <span id="karya-file-name" class="font-bold truncate max-w-[200px]">foto_celengan.jpg</span>
-                    <span id="karya-file-size" class="text-slate-500 font-semibold">0 KB</span>
-                  </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Ikuti langkah-langkah pembuatan celengan kreatif berikut ini:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 bg-white rounded-xl border border-amber-200 shadow-2xs space-y-1">
+                  <span class="font-black text-amber-800 text-[11px] block">Langkah 1: Siapkan Bahan</span>
+                  <p class="text-slate-600">Siapkan botol plastik, kaleng bekas, atau tanah liat, serta gunting dan lem perekat.</p>
                 </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-indigo-950 mb-1">Judul / Catatan Karyamu:</label>
-                  <input type="text" id="karya-title-input" value="Celengan Ayam Kreasi & Rencana Belanjaku" class="w-full p-2.5 text-xs rounded-xl border border-indigo-200 font-semibold focus:ring-2 focus:ring-indigo-400 focus:outline-none" placeholder="Tulis judul kreasimu..."/>
+                <div class="p-3 bg-white rounded-xl border border-amber-200 shadow-2xs space-y-1">
+                  <span class="font-black text-amber-800 text-[11px] block">Langkah 2: Buat Lubang Celengan</span>
+                  <p class="text-slate-600">Buat lubang celengan seukuran koin dan uang kertas di bagian atas (minta bantuan orang tua/guru).</p>
                 </div>
-
-                <!-- TOMBOL SUBMIT UNTUK FILE UPLOAD -->
-                <button id="btn-submit-karya" onclick="submitKaryaUpload()" class="btn-playful w-full py-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-700 hover:to-purple-800 text-white font-black text-sm rounded-xl shadow-lg shadow-indigo-200 flex items-center justify-center gap-2">
-                  <span class="text-base">🚀</span>
-                  <span id="btn-submit-karya-text">Submit / Kirim Foto Karya ke Database</span>
-                </button>
-              </div>
-
-              <!-- NOTIFIKASI SUDAH TERSUBMIT (Sesuai Permintaan Revisi #1 & #2) -->
-              <div id="karya-submitted-notification" class="hidden p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 shadow-md space-y-2 animate-bounce-gentle">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2 font-black text-sm text-emerald-900">
-                    <span class="text-2xl">🎉</span>
-                    <span>NOTIFIKASI: Foto Karya Berhasil Tersubmit!</span>
-                  </div>
-                  <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-950 font-bold">Tersimpan di Cloud ✅</span>
+                <div class="p-3 bg-white rounded-xl border border-amber-200 shadow-2xs space-y-1">
+                  <span class="font-black text-amber-800 text-[11px] block">Langkah 3: Hias Celengan</span>
+                  <p class="text-slate-600">Hias dan warnai celenganmu dengan cat, stiker warna-warni, atau kain flanel sekreatif mungkin!</p>
                 </div>
-                <p id="karya-submitted-desc" class="text-xs text-emerald-800 leading-relaxed font-medium">
-                  Keren sekali! Foto karyamu telah sukses tersimpan ke database cloud Ruang Belajar Ceria.
-                </p>
-                <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-bold">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-200/80 text-emerald-950">
-                    🟢 Status: Terverifikasi di Database Supabase
-                  </span>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
-                    ⭐ +25 Poin & +5 Bintang Didapat!
-                  </span>
+                <div class="p-3 bg-white rounded-xl border border-amber-200 shadow-2xs space-y-1">
+                  <span class="font-black text-amber-800 text-[11px] block">Langkah 4: Unggah ke Padlet</span>
+                  <p class="text-slate-600">Foto celengan kreatifmu dan unggah hasilnya langsung ke papan Padlet di bawah!</p>
                 </div>
               </div>
             </div>
 
-            <!-- EMBED PADLET PAMERAN KARYA (Sesuai Permintaan Revisi) -->
-            <div class="mt-6 space-y-3">
+            <!-- EMBED PADLET PAMERAN KARYA (Fokus utama unggah siswa) -->
+            <div class="space-y-3 pt-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm text-slate-800">
                   <span class="text-lg">📌</span> Papan Interaktif Padlet Pameran Celengan Kreatif
@@ -4773,39 +3441,16 @@ function renderTahapKView() {
                   Buka Penuh di Tab Baru ↗️
                 </a>
               </div>
-              <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1);border-radius:2px;box-sizing:border-box;overflow:hidden;position:relative;width:100%;background:#F4F4F4"><p style="padding:0;margin:0"><iframe src="https://padlet.com/embed/s025crorn0mkl1knlm7f" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" style="width:100%;height:608px;display:block;padding:0;margin:0"></iframe></p></div>
-            </div>
-
-            <!-- Link Upload Padlet Produk Celengan Kreatif (Highlight Besar) -->
-            <div class="mt-5 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-600 text-white border-4 border-rose-300 ring-4 ring-rose-200/70 shadow-2xl space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-rose-900 text-xs sm:text-sm font-black uppercase tracking-wider shadow-sm">
-                  <span>❤️</span> <span>LINK KOLABORASI PAMERAN KARYA</span>
-                </span>
-                <span class="text-xs font-black text-slate-900 bg-amber-300 px-3 py-1 rounded-full shadow-sm animate-pulse">
-                  🎨 Wajib Upload!
-                </span>
+              <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1);border-radius:12px;box-sizing:border-box;overflow:hidden;position:relative;width:100%;background:#F4F4F4">
+                <p style="padding:0;margin:0">
+                  <iframe src="https://padlet.com/embed/s025crorn0mkl1knlm7f" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" style="width:100%;height:608px;display:block;padding:0;margin:0"></iframe>
+                </p>
               </div>
-
-              <p class="text-lg sm:text-2xl font-black text-white leading-snug">
-                jangan lupa upload karyamu disini juga ya❤️
-              </p>
-
-              <a href="https://padlet.com/nurafifahn16/produkcelengankreatif" target="_blank" rel="noopener noreferrer" class="block w-full p-3.5 sm:p-4 rounded-2xl bg-white text-rose-950 border-2 border-amber-300 hover:bg-rose-50 transition-all shadow-md group">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 block mb-1">🔗 KLIK LINK PADLET PRODUK CELENGAN KREATIF:</span>
-                <span class="text-xs sm:text-base font-black underline break-all group-hover:text-indigo-700">
-                  https://padlet.com/nurafifahn16/produkcelengankreatif
-                </span>
-              </a>
-
-              <a href="https://padlet.com/nurafifahn16/produkcelengankreatif" target="_blank" rel="noopener noreferrer" class="btn-playful w-full px-6 py-4 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-black text-sm sm:text-lg flex items-center justify-center gap-2.5 shadow-xl">
-                <span>🎨 UPLOAD KARYAMU KE PADLET SEKARANG ↗️</span>
-              </a>
             </div>
 
-            <!-- Galeri Karya Siswa -->
-            <div class="mt-6 pt-4 border-t border-slate-100">
-              <h4 class="font-bold text-slate-800 text-sm mb-3">Pameran Celengan Teman:</h4>
+            <!-- Galeri Celengan Teman -->
+            <div class="pt-4 border-t border-slate-100">
+              <h4 class="font-bold text-slate-800 text-sm mb-3">Contoh Karya Celengan Teman:</h4>
               <div id="galeri-karya-container" class="grid grid-cols-2 gap-3 text-center">
                 <div class="p-3 bg-slate-50 rounded-2xl border text-xs space-y-1">
                   <div class="flex justify-center mb-1">
@@ -4824,70 +3469,27 @@ function renderTahapKView() {
           </div>
         </div>
 
-        <!-- 2. RUBRIK & REFLEKSI MANDIRI (Right Column sesuai Storyboard Page 6) -->
-        <div class="lg:col-span-6 space-y-6">
-          <!-- Rubrik Penilaian -->
-          <div class="card-pastel p-6 border-2 border-indigo-200">
-            <h4 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
-              <span>📋 Rubrik Penilaian Karya</span>
-            </h4>
-            <div class="overflow-x-auto -mx-2 px-2 pb-2">
-              <table class="w-full text-left text-xs border-collapse min-w-[380px]">
-                <thead>
-                  <tr class="bg-indigo-50 text-indigo-900 border-b border-indigo-200">
-                    <th class="p-2 font-bold">Kriteria</th>
-                    <th class="p-2 font-bold text-center">Sangat Baik (4)</th>
-                    <th class="p-2 font-bold text-center">Baik (3)</th>
-                    <th class="p-2 font-bold text-center">Cukup (2)</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-600">
-                  <tr>
-                    <td class="p-2 font-semibold">1. Memilih Kebutuhan</td>
-                    <td class="p-2 text-center text-emerald-600 font-bold">✓ Tepat semua</td>
-                    <td class="p-2 text-center">Sebagian besar</td>
-                    <td class="p-2 text-center">Masih campur</td>
-                  </tr>
-                  <tr>
-                    <td class="p-2 font-semibold">2. Kesesuaian Harga</td>
-                    <td class="p-2 text-center text-emerald-600 font-bold">✓ Sesuai anggaran</td>
-                    <td class="p-2 text-center">Mendekati</td>
-                    <td class="p-2 text-center">Melebihi</td>
-                  </tr>
-                  <tr>
-                    <td class="p-2 font-semibold">3. Alasan Pilihan</td>
-                    <td class="p-2 text-center text-emerald-600 font-bold">✓ Logis & runtut</td>
-                    <td class="p-2 text-center">Cukup jelas</td>
-                    <td class="p-2 text-center">Kurang lengkap</td>
-                  </tr>
-                  <tr>
-                    <td class="p-2 font-semibold">4. Celengan Kreatif</td>
-                    <td class="p-2 text-center text-emerald-600 font-bold">✓ Rapi & indah</td>
-                    <td class="p-2 text-center">Rapi</td>
-                    <td class="p-2 text-center">Sederhana</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Refleksi Mandiri: 3 Kalimat Emas -->
-          <div class="card-pastel p-6 border-2 border-pink-200 space-y-4">
-            <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+        <!-- 2. REFLEKSI MANDIRI (Right Column) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="card-pastel p-6 md:p-8 border-2 border-pink-200 space-y-4">
+            <h4 class="font-bold text-slate-800 text-base flex items-center gap-2">
               <span>💭 Refleksi Mandiri Belajarku</span>
             </h4>
-            <div class="space-y-3 text-xs md:text-sm">
+            <p class="text-xs text-slate-600 leading-relaxed font-medium">
+              Tuliskan refleksi belajarmu selama mengikuti materi Uang dan Pengelolaannya di bawah ini:
+            </p>
+            <div class="space-y-3.5 text-xs md:text-sm">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">Aku tahu...</label>
-                <input type="text" id="ref-tahu" placeholder="Hal baru yang aku pahami hari ini..." class="w-full p-2.5 rounded-xl border border-slate-300"/>
+                <label class="block font-bold text-slate-700 mb-1">1. Aku tahu...</label>
+                <input type="text" id="ref-tahu" placeholder="Hal baru yang aku pahami hari ini..." class="w-full p-2.5 rounded-xl border border-slate-300 font-medium"/>
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">Aku merasa...</label>
-                <input type="text" id="ref-merasa" placeholder="Perasaanku saat belajar materi ini..." class="w-full p-2.5 rounded-xl border border-slate-300"/>
+                <label class="block font-bold text-slate-700 mb-1">2. Aku merasa...</label>
+                <input type="text" id="ref-merasa" placeholder="Perasaanku saat belajar materi ini..." class="w-full p-2.5 rounded-xl border border-slate-300 font-medium"/>
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">Aku ingin mencoba...</label>
-                <input type="text" id="ref-mencoba" placeholder="Kebiasaan baik mengelola uang yang ingin aku lakukan..." class="w-full p-2.5 rounded-xl border border-slate-300"/>
+                <label class="block font-bold text-slate-700 mb-1">3. Aku ingin mencoba...</label>
+                <input type="text" id="ref-mencoba" placeholder="Kebiasaan baik mengelola uang yang ingin aku lakukan..." class="w-full p-2.5 rounded-xl border border-slate-300 font-medium"/>
               </div>
             </div>
 
@@ -4899,7 +3501,7 @@ function renderTahapKView() {
         </div>
       </div>
 
-      <!-- SERTIFIKAT KELULUSAN (Hidden until claimed, printable, 2 Pilihan Desain Bertema Uang & Celengan) -->
+      <!-- SERTIFIKAT KELULUSAN -->
       <div id="certificate-section" class="hidden pt-6 space-y-5">
         <!-- Pilihan 3 Versi Desain Sertifikat -->
         <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 border-amber-200 shadow-sm space-y-3">
@@ -4960,6 +3562,7 @@ function renderTahapKView() {
     </div>
   `;
 }
+
 
 const CERT_MONEY_ICONS = {
   celenganBabiLucu: () => `

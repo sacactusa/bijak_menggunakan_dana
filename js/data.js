@@ -39,7 +39,7 @@ const RBC_DATA = {
       id: "d",
       code: "D",
       name: "Dekatkan",
-      label: "Ayo Mulai",
+      label: "Ayo Mengenal Uang Rupiah",
       icon: "sparkles",
       color: "sky",
       badgeColor: "bg-sky-100 text-sky-700 border-sky-300",
@@ -89,11 +89,11 @@ const RBC_DATA = {
       id: "k",
       code: "K",
       name: "Karya & Refleksi",
-      label: "Karyaku",
+      label: "Karya Celengan Kreatif ku",
       icon: "palette",
       color: "indigo",
       badgeColor: "bg-indigo-100 text-indigo-700 border-indigo-300",
-      desc: "Membuat celengan kreatif, rencana belanja, dan refleksi belajar."
+      desc: "membuat karya nyata melalui celengan kreatif"
     }
   ],
 
