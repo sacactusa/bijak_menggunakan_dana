@@ -49,7 +49,7 @@ const RBC_DATA = {
       id: "h",
       code: "H",
       name: "Hubungkan",
-      label: "Hubungkan dengan Hidupku",
+      label: "Hubungan Uang dengan Kehidupanku",
       icon: "link",
       color: "emerald",
       badgeColor: "bg-emerald-100 text-emerald-700 border-emerald-300",

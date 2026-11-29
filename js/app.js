@@ -83,55 +83,45 @@ function saveStudentProfiles(profiles) {
   } catch (e) {}
 }
 
-function computeInitialRewardsForName(displayName, existingProfiles = null) {
-  const key = normalizeStudentKey(displayName);
-  const profiles = existingProfiles || getStudentProfiles();
-
-  let hash1 = 2166136261;
-  let hash2 = 5381;
-  for (let i = 0; i < key.length; i++) {
-    const ch = key.charCodeAt(i);
-    hash1 ^= ch;
-    hash1 = Math.imul(hash1, 16777619) >>> 0;
-    hash2 = ((hash2 * 33) ^ (ch + i * 17)) >>> 0;
+/* ============================================================
+   SISTEM POIN & RIWAYAT (Revisi: Poin awal 5, berkurang jika salah)
+   ============================================================ */
+function getPointHistory() {
+  try {
+    const raw = localStorage.getItem('rbc_point_history');
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
   }
+}
 
-  // Poin awal unik dalam rentang 15..75 (61 kombinasi berbeda)
-  const minPts = 15;
-  const spanPts = 61;
-  let candidatePoints = minPts + (hash1 % spanPts);
+function savePointHistory(history) {
+  try {
+    localStorage.setItem('rbc_point_history', JSON.stringify(history || []));
+  } catch (e) {}
+}
 
-  // Hindari poin awal kembar dengan nama siswa lain yang pernah masuk
-  const usedPoints = new Set();
-  Object.keys(profiles).forEach(otherKey => {
-    if (otherKey !== key && profiles[otherKey] && typeof profiles[otherKey].initialPoints === 'number') {
-      usedPoints.add(profiles[otherKey].initialPoints);
-    }
+function addPointHistoryEntry(type, amount, reason, currentBalance) {
+  const history = getPointHistory();
+  const now = new Date();
+  const timeStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  history.unshift({
+    time: timeStr,
+    timestamp: now.getTime(),
+    type: type, // 'plus' | 'minus'
+    amount: amount,
+    reason: reason || (type === 'plus' ? 'Aktivitas belajar' : 'Jawaban belum tepat'),
+    balance: currentBalance
   });
+  savePointHistory(history.slice(0, 60));
+}
 
-  if (usedPoints.size < spanPts) {
-    let attempts = 0;
-    while (usedPoints.has(candidatePoints) && attempts < spanPts) {
-      candidatePoints = minPts + ((candidatePoints - minPts + 7) % spanPts);
-      attempts++;
-    }
-    if (usedPoints.has(candidatePoints)) {
-      for (let p = minPts; p < minPts + spanPts; p++) {
-        if (!usedPoints.has(p)) {
-          candidatePoints = p;
-          break;
-        }
-      }
-    }
-  }
-
-  // Bintang awal dalam rentang 4..12
-  const candidateStars = 4 + (hash2 % 9);
-
+function computeInitialRewardsForName(displayName, existingProfiles = null) {
+  // Sesuai revisi terbaru: seluruh siswa awal menerima tepat 5 poin
   return {
-    initialPoints: candidatePoints,
-    points: candidatePoints,
-    stars: candidateStars
+    initialPoints: 5,
+    points: 5,
+    stars: 5
   };
 }
 
@@ -209,7 +199,8 @@ const AppState = {
         unlockedBadges: Array.isArray(this.unlockedBadges) ? [...this.unlockedBadges] : ['bintang-pintar'],
         reflection: this.reflection ? { ...this.reflection } : {},
         nizaWallet: this.nizaWallet,
-        pemantikAnswer: localStorage.getItem('rbc_pemantik_answer') || ''
+        pemantikAnswer: localStorage.getItem('rbc_pemantik_answer') || '',
+        lastActive: Date.now()
       };
       saveStudentProfiles(profiles);
     }
@@ -230,9 +221,23 @@ const AppState = {
     if (!this.hasEnteredName) return;
     this.points += p;
     this.stars += s;
+    addPointHistoryEntry('plus', p, msg || `Menyelesaikan aktivitas (+${p} Poin)`, this.points);
     this.save();
     window.soundManager.playCorrect();
     this.showToast(`🎉 Hebat! Kamu dapat +${p} Poin & +${s} Bintang! ${msg || ''}`);
+  },
+
+  deductPoints(amount = 1, reason) {
+    if (!this.hasEnteredName) return;
+    const dec = Math.max(1, amount);
+    this.points = Math.max(0, this.points - dec);
+    addPointHistoryEntry('minus', dec, reason || `Jawaban belum tepat (-${dec} Poin)`, this.points);
+    this.save();
+    window.soundManager.playWrong();
+    this.showToast(`⚠️ Poin berkurang -${dec} Poin (${reason || 'Jawaban kurang tepat'})`);
+    if (this.points <= 0) {
+      handlePointsExhausted();
+    }
   },
 
   unlockBadge(badgeId) {
@@ -461,9 +466,12 @@ async function registerOrSwitchStudentName(rawName, source = 'modal') {
         unlockedBadges: ['bintang-pintar'],
         reflection: {},
         nizaWallet: 20000,
-        pemantikAnswer: ''
+        pemantikAnswer: '',
+        lastActive: Date.now()
       };
       isNewStudent = true;
+      savePointHistory([]);
+      addPointHistoryEntry('plus', 5, 'Klaim Poin Awal Masuk Siswa', 5);
     }
 
     // Terapkan state siswa yang aktif
@@ -533,6 +541,91 @@ function submitSwitchNameFromBeranda() {
   registerOrSwitchStudentName(inputEl ? inputEl.value : '', 'beranda');
 }
 window.submitSwitchNameFromBeranda = submitSwitchNameFromBeranda;
+
+/* ============================================================
+   INTERAKSI MODAL RIWAYAT POIN & POIN HABIS (GAME OVER / RESTART)
+   ============================================================ */
+function openPointHistoryModal(e) {
+  if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+  const modal = document.getElementById('point-history-modal');
+  if (!modal) return;
+
+  const nameEl = document.getElementById('ph-student-name');
+  const pointsEl = document.getElementById('ph-current-points');
+  const listEl = document.getElementById('ph-history-list');
+
+  if (nameEl) nameEl.innerText = AppState.hasEnteredName ? AppState.studentName : 'Pengunjung Belum Masuk';
+  if (pointsEl) pointsEl.innerText = `${AppState.points} Poin`;
+
+  if (listEl) {
+    const history = getPointHistory();
+    if (!history || history.length === 0) {
+      listEl.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500 italic">
+          Belum ada catatan mutasi poin. Yuk selesaikan kuis, eksplorasi materi, dan simpan karyamu!
+        </div>
+      `;
+    } else {
+      listEl.innerHTML = history.map(item => `
+        <div class="p-3 rounded-2xl ${item.type === 'plus' ? 'bg-emerald-50/70 border border-emerald-200' : 'bg-rose-50/70 border border-rose-200'} flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl ${item.type === 'plus' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} font-black text-sm flex items-center justify-center flex-shrink-0">
+              ${item.type === 'plus' ? '+' : '-'}
+            </span>
+            <div class="min-w-0">
+              <span class="font-bold text-xs text-slate-800 block truncate">${item.reason}</span>
+              <span class="text-[10px] text-slate-400 font-medium">${item.time || ''}</span>
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span class="font-black text-xs ${item.type === 'plus' ? 'text-emerald-700' : 'text-rose-600'} block">
+              ${item.type === 'plus' ? `+${item.amount}` : `-${item.amount}`} Poin
+            </span>
+            <span class="text-[10px] text-slate-500 font-medium">Sisa: ${item.balance ?? '-'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  modal.classList.remove('hidden');
+}
+window.openPointHistoryModal = openPointHistoryModal;
+
+function closePointHistoryModal(e) {
+  if (e && e.target && e.target.id !== 'point-history-modal' && e.target.tagName !== 'BUTTON') {
+    // abaikan jika klik di dalam card
+  }
+  document.getElementById('point-history-modal')?.classList.add('hidden');
+}
+window.closePointHistoryModal = closePointHistoryModal;
+
+function handlePointsExhausted() {
+  const modal = document.getElementById('points-exhausted-modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+  } else {
+    alert('⚠️ Poin belajarmu telah habis! Petualangan belajarmu dimulai kembali dari awal dengan 5 poin baru.');
+    resetStudentPointsToStart();
+  }
+}
+window.handlePointsExhausted = handlePointsExhausted;
+
+function resetStudentPointsToStart() {
+  document.getElementById('points-exhausted-modal')?.classList.add('hidden');
+  AppState.points = 5;
+  AppState.initialPoints = 5;
+  AppState.completedStages = [];
+  AppState.quizCompleted = false;
+  AppState.quizScore = 0;
+  AppState.quizIndex = 0;
+  AppState.quizAnswers = [];
+  addPointHistoryEntry('plus', 5, 'Mulai kembali dari awal setelah poin habis (Reset ke 5 Poin)', 5);
+  AppState.save();
+  AppState.showToast('🚀 Poinmu telah direset ke 5 Poin. Mari mulai belajar kembali!');
+  switchTab('beranda');
+}
+window.resetStudentPointsToStart = resetStudentPointsToStart;
 
 // Navigation Controller
 function switchTab(tabId) {
@@ -672,69 +765,149 @@ function promptChangeName() {
 }
 window.promptChangeName = promptChangeName;
 
+function switchBerandaPortal(tab) {
+  const tabSiswaBtn = document.getElementById('btn-portal-tab-siswa');
+  const tabGuruBtn = document.getElementById('btn-portal-tab-guru');
+  const panelSiswa = document.getElementById('beranda-portal-siswa');
+  const panelGuru = document.getElementById('beranda-portal-guru');
+  if (!tabSiswaBtn || !tabGuruBtn || !panelSiswa || !panelGuru) return;
+
+  if (tab === 'guru') {
+    tabSiswaBtn.className = "flex-1 py-2 sm:py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-800 transition-all flex items-center justify-center gap-2";
+    tabGuruBtn.className = "flex-1 py-2 sm:py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-sm";
+    panelSiswa.classList.add('hidden');
+    panelGuru.classList.remove('hidden');
+    setTimeout(() => document.getElementById('beranda-teacher-pin')?.focus(), 50);
+  } else {
+    tabSiswaBtn.className = "flex-1 py-2 sm:py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-white text-slate-800 shadow-sm border border-slate-200";
+    tabGuruBtn.className = "flex-1 py-2 sm:py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-800 transition-all flex items-center justify-center gap-2";
+    panelSiswa.classList.remove('hidden');
+    panelGuru.classList.add('hidden');
+  }
+}
+window.switchBerandaPortal = switchBerandaPortal;
+
+function submitTeacherPinFromBeranda() {
+  const pinInput = document.getElementById('beranda-teacher-pin');
+  const errEl = document.getElementById('beranda-teacher-error');
+  const pinVal = (pinInput ? pinInput.value : '').trim();
+
+  if (pinVal === '0000') {
+    if (errEl) errEl.classList.add('hidden');
+    if (pinInput) pinInput.value = '';
+    window.soundManager.playCorrect();
+    AppState.showToast('✅ Verifikasi PIN berhasil! Selamat datang di Dashboard Guru.');
+    openTeacherDashboard('laporan');
+  } else {
+    window.soundManager.playWrong();
+    if (errEl) {
+      errEl.innerText = '⚠️ PIN salah! Masukkan PIN verifikasi guru yang benar: 0000.';
+      errEl.classList.remove('hidden');
+    }
+  }
+}
+window.submitTeacherPinFromBeranda = submitTeacherPinFromBeranda;
+
 /* ============================================================
    VIEW 1: BERANDA (HOME)
    ============================================================ */
 function renderBerandaView() {
   const safeName = escapeHtmlText(AppState.studentName);
-  const nameEntryCard = AppState.hasEnteredName
-    ? `
-      <div id="beranda-name-card" class="rounded-2xl bg-white/95 border-2 border-emerald-300 p-4 sm:p-5 shadow-md space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shadow-2xs">✅</span>
-            <div>
-              <span class="block text-[10px] font-black uppercase tracking-wider text-emerald-700">Siswa Aktif Terdaftar</span>
-              <span class="font-black text-sm sm:text-base text-slate-800">${safeName}</span>
+  const nameEntryCard = `
+    <div id="beranda-portal-card" class="rounded-3xl bg-white/95 border-3 border-amber-300 p-4 sm:p-6 shadow-xl space-y-4">
+      <!-- Tab Selector: Masuk sebagai Siswa vs Masuk sebagai Guru -->
+      <div class="flex items-center gap-2 p-1 bg-slate-100 rounded-2xl">
+        <button id="btn-portal-tab-siswa" onclick="switchBerandaPortal('siswa')" class="flex-1 py-2 sm:py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-white text-slate-800 shadow-sm border border-slate-200">
+          <span>🎒 Masuk sebagai Siswa</span>
+        </button>
+        <button id="btn-portal-tab-guru" onclick="switchBerandaPortal('guru')" class="flex-1 py-2 sm:py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-800 transition-all flex items-center justify-center gap-2">
+          <span>👩‍🏫 Masuk sebagai Guru</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: Siswa -->
+      <div id="beranda-portal-siswa" class="space-y-3">
+        ${AppState.hasEnteredName ? `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-2xl bg-emerald-200 text-emerald-800 flex items-center justify-center text-xl shadow-xs">🧒</span>
+              <div>
+                <span class="block text-[10px] font-black uppercase tracking-wider text-emerald-700">Siswa Aktif Masuk</span>
+                <span class="font-black text-sm sm:text-base text-slate-800">${safeName}</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-[11px] sm:text-xs font-black text-amber-900">🎁 Poin Awal: 5</span>
+              <button onclick="openPointHistoryModal()" class="px-2.5 py-1 rounded-xl bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-[11px] sm:text-xs font-black text-emerald-900 flex items-center gap-1 cursor-pointer transition-all shadow-xs" title="Klik untuk lihat riwayat mutasi poin">🪙 Poinmu: ${AppState.points} 📜</button>
+              <span class="px-2.5 py-1 rounded-xl bg-sky-50 border border-sky-200 text-[11px] sm:text-xs font-black text-sky-900">⭐ ${AppState.stars}</span>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-[11px] sm:text-xs font-black text-amber-900">🎁 Poin Awal: ${AppState.initialPoints}</span>
-            <span class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] sm:text-xs font-black text-emerald-900">🪙 Poinmu: ${AppState.points}</span>
-            <span class="px-2.5 py-1 rounded-xl bg-sky-50 border border-sky-200 text-[11px] sm:text-xs font-black text-sky-900">⭐ ${AppState.stars}</span>
+          <form onsubmit="event.preventDefault(); submitSwitchNameFromBeranda();" class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+            <input
+              type="text"
+              id="beranda-switch-name-input"
+              maxlength="40"
+              placeholder="Ganti siswa? Ketik nama lain di sini..."
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-100 focus:outline-none text-xs sm:text-sm font-bold text-slate-800 bg-slate-50"
+            />
+            <button type="submit" class="btn-playful px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 font-black text-xs whitespace-nowrap">
+              🔄 Cek / Ganti Siswa
+            </button>
+          </form>
+          <p id="beranda-name-error" class="hidden text-xs font-bold text-rose-600"></p>
+        ` : `
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl flex-shrink-0">🎁</span>
+            <div>
+              <h3 class="font-black text-sm sm:text-base text-slate-800">Masukkan Namamu Dulu untuk Mendapatkan 5 Poin Awal!</h3>
+              <p class="text-xs text-slate-600 font-medium leading-relaxed">
+                Setiap anak yang belajar wajib mengisi nama terlebih dahulu. Kamu akan langsung mendapatkan <strong>5 poin awal</strong> untuk memulai petualangan!
+              </p>
+            </div>
           </div>
-        </div>
-        <form onsubmit="event.preventDefault(); submitSwitchNameFromBeranda();" class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
-          <input
-            type="text"
-            id="beranda-switch-name-input"
-            maxlength="40"
-            placeholder="Ganti siswa? Ketik nama lain di sini..."
-            class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-100 focus:outline-none text-xs sm:text-sm font-bold text-slate-800 bg-slate-50"
-          />
-          <button type="submit" class="btn-playful px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 font-black text-xs whitespace-nowrap">
-            🔄 Cek / Ganti Nama
-          </button>
-        </form>
-        <p id="beranda-name-error" class="hidden text-xs font-bold text-rose-600"></p>
+          <form onsubmit="event.preventDefault(); submitNameFromBeranda();" class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              id="beranda-name-input"
+              maxlength="40"
+              placeholder="Ketik namamu di sini (contoh: Aisyah)"
+              class="flex-1 px-4 py-2.5 rounded-xl border-2 border-sky-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-200 focus:outline-none font-bold text-slate-800"
+            />
+            <button type="submit" class="btn-playful px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black text-sm shadow-md whitespace-nowrap">
+              ✨ Klaim 5 Poin Awal
+            </button>
+          </form>
+          <p id="beranda-name-error" class="hidden text-xs font-bold text-rose-600"></p>
+        `}
       </div>
-    `
-    : `
-      <div id="beranda-name-card" class="rounded-2xl bg-white/95 border-3 border-amber-400 p-4 sm:p-5 shadow-lg space-y-3 ring-4 ring-amber-200/50">
+
+      <!-- Panel 2: Guru (Verifikasi PIN 0000) -->
+      <div id="beranda-portal-guru" class="hidden space-y-3">
         <div class="flex items-start gap-3">
-          <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl flex-shrink-0">🎁</span>
+          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl flex-shrink-0">👩‍🏫</span>
           <div>
-            <h2 class="font-black text-sm sm:text-base text-slate-800">Masukkan Namamu Dulu untuk Mendapatkan Poin Awal!</h2>
+            <h3 class="font-black text-sm sm:text-base text-slate-800">Portal Masuk Guru &amp; Verifikasi PIN</h3>
             <p class="text-xs text-slate-600 font-medium leading-relaxed">
-              Setiap pengunjung wajib mengisi nama terlebih dahulu sebelum belajar. <strong>Setiap nama memiliki poin awal yang berbeda-beda!</strong>
+              Khusus Bapak/Ibu Guru: Masukkan PIN verifikasi untuk melihat laporan pengerjaan, skor kuis, dan mutasi poin siswa yang masuk pada <strong>rentang waktu 2 minggu</strong> terakhir.
             </p>
           </div>
         </div>
-        <form onsubmit="event.preventDefault(); submitNameFromBeranda();" class="flex flex-col sm:flex-row gap-2.5">
+        <form onsubmit="event.preventDefault(); submitTeacherPinFromBeranda();" class="flex flex-col sm:flex-row gap-2.5">
           <input
-            type="text"
-            id="beranda-name-input"
-            maxlength="40"
-            placeholder="Ketik namamu di sini (contoh: Aisyah)"
-            class="flex-1 px-4 py-2.5 rounded-xl border-2 border-sky-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-200 focus:outline-none font-bold text-slate-800"
+            type="password"
+            id="beranda-teacher-pin"
+            maxlength="10"
+            placeholder="Masukkan PIN Guru (Contoh: 0000)"
+            class="flex-1 px-4 py-2.5 rounded-xl border-2 border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none font-black text-slate-800 tracking-widest text-center sm:text-left"
           />
-          <button type="submit" class="btn-playful px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black text-sm shadow-md whitespace-nowrap">
-            ✨ Klaim Poin Awal
+          <button type="submit" class="btn-playful px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-sm shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span>🔓 Masuk Laporan Siswa (2 Minggu) ➔</span>
           </button>
         </form>
-        <p id="beranda-name-error" class="hidden text-xs font-bold text-rose-600"></p>
+        <p id="beranda-teacher-error" class="hidden text-xs font-bold text-rose-600"></p>
       </div>
-    `;
+    </div>
+  `;
 
   const dhetikCards = RBC_DATA.dhetikStages.map(s => {
     const isDone = AppState.completedStages.includes(s.id);
@@ -971,7 +1144,6 @@ function renderTahapDView() {
         <div class="flex items-center gap-3 mb-4">
           <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl">🎬</span>
           <div>
-            <span class="text-xs font-bold uppercase text-sky-600 tracking-wider">Langkah 4</span>
             <h2 class="text-xl md:text-2xl font-bold text-slate-800">Video Pembelajaran: Mengenal Uang Rupiah</h2>
           </div>
         </div>
@@ -983,13 +1155,13 @@ function renderTahapDView() {
         <!-- Video 1: Uang Koin dan Kertas -->
         <div class="space-y-3 mb-8">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-800 text-sm">Bagian 1: Mengenal Jenis Uang Rupiah (Kertas & Logam)</span>
+            <span class="font-bold text-slate-800 text-sm">Bagian 1: Mengenal Uang Koin</span>
             <span class="text-xs text-sky-600 font-semibold bg-sky-50 px-2 py-1 rounded-md">YouTube IPAS Kelas 3</span>
           </div>
           <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border-2 border-slate-100 bg-slate-900">
             <iframe 
-              src="https://www.youtube.com/embed/5F2o3eZgQ2I?enablejsapi=1" 
-              title="Mengenal Uang Rupiah Kelas 3 SD" 
+              src="https://www.youtube.com/embed/AmBTrtYAyTE?enablejsapi=1" 
+              title="Mengenal Uang Koin Kelas 3 SD" 
               class="absolute inset-0 w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
               allowfullscreen>
@@ -1000,13 +1172,13 @@ function renderTahapDView() {
         <!-- Video 2: Cara Menggunakan Uang -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-800 text-sm">Bagian 2: Nilai dan Kesetaraan Pecahan Uang</span>
+            <span class="font-bold text-slate-800 text-sm">Bagian 2: Mengenal Uang Kertas</span>
             <span class="text-xs text-sky-600 font-semibold bg-sky-50 px-2 py-1 rounded-md">YouTube IPAS Kelas 3</span>
           </div>
           <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border-2 border-slate-100 bg-slate-900">
             <iframe 
-              src="https://www.youtube.com/embed/P6Q4fXh5Z_k?enablejsapi=1" 
-              title="Nilai dan Kesetaraan Pecahan Uang" 
+              src="https://www.youtube.com/embed/KhmQWn390gw?enablejsapi=1" 
+              title="Mengenal Uang Kertas Kelas 3 SD" 
               class="absolute inset-0 w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
               allowfullscreen>
@@ -1110,7 +1282,7 @@ function renderTahapHView() {
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
             <span>Tahap 2 dari 6</span> • <span>H - HUBUNGKAN</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">HUBUNGKAN: Uang dengan Kebutuhanku</h1>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black">Hubungan Uang dengan Kehidupanku</h1>
           <p class="text-emerald-100 text-sm md:text-base font-medium max-w-xl">
             Mengaitkan uang dengan fungsinya dalam kehidupan sehari-hari serta belajar membedakan kebutuhan dan keinginan.
           </p>
@@ -1123,48 +1295,37 @@ function renderTahapHView() {
       <!-- Mascot Greeting -->
       ${RBC_MASCOT.bubble("Kira-kira apa saja ya fungsi uang dalam hidup kita? Apakah semua barang yang kita inginkan harus langsung kita beli? Yuk, kita pelajari bersama bedanya kebutuhan dan keinginan!")}
 
-      <!-- 2. INFOGRAFIS FUNGSI UANG (Urutan #2) -->
-      <div class="card-pastel p-6 md:p-8 border-2 border-emerald-200">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl">📊</span>
-          <div>
-            <span class="text-xs font-bold uppercase text-emerald-600 tracking-wider">Infografis</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Infografis: 4 Fungsi Utama Uang</h2>
+      <!-- 2. INFOGRAFIS FUNGSI UANG (Urutan #2 - Foto 1) -->
+      <div class="card-pastel p-6 md:p-8 border-2 border-emerald-200 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl">📊</span>
+            <div>
+              <span class="text-xs font-bold uppercase text-emerald-600 tracking-wider">Infografis</span>
+              <h2 class="text-xl md:text-2xl font-bold text-slate-800">Infografis: 4 Fungsi Utama Uang</h2>
+            </div>
+          </div>
+          <button type="button" onclick="openImageLightbox('assets/images/foto1.jpeg', 'Infografis: 4 Fungsi Utama Uang', 'Materi IPAS Kelas 3 SD')" class="btn-playful inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all shadow-md">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            <span>Perbesar Infografis HD 🔍</span>
+          </button>
+        </div>
+
+        <p class="text-slate-600 text-sm font-medium">
+          Amati gambar infografis di bawah ini untuk memahami 4 fungsi utama uang dalam kehidupan kita sehari-hari:
+        </p>
+
+        <!-- Container Foto 1 -->
+        <div class="cursor-pointer overflow-hidden rounded-2xl bg-white border-2 border-emerald-300 shadow-md flex items-center justify-center relative hover:ring-4 hover:ring-emerald-200 transition-all group" onclick="openImageLightbox('assets/images/foto1.jpeg', 'Infografis: 4 Fungsi Utama Uang', 'Materi IPAS Kelas 3 SD')">
+          <img src="assets/images/foto1.jpeg" alt="Infografis 4 Fungsi Utama Uang" class="w-full max-h-[700px] object-contain rounded-2xl transition-transform duration-300 group-hover:scale-[1.01]" onerror="this.src='foto1.jpeg'"/>
+          <div class="absolute bottom-3 right-3 bg-slate-900/75 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1 rounded-full pointer-events-none opacity-85 group-hover:opacity-100 transition-opacity">
+            🔍 Klik untuk Memperbesar
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex gap-4">
-            <span class="text-3xl">🔄</span>
-            <div>
-              <h4 class="font-bold text-slate-800 text-base">Alat Tukar</h4>
-              <p class="text-xs text-slate-600 mt-1">Uang menggantikan sistem barter (tukar barang). Kita memberikan uang untuk mendapatkan barang yang kita perlukan.</p>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200 flex gap-4">
-            <span class="text-3xl">🏷️</span>
-            <div>
-              <h4 class="font-bold text-slate-800 text-base">Satuan Hitung (Penentu Nilai)</h4>
-              <p class="text-xs text-slate-600 mt-1">Uang menunjukkan harga atau nilai suatu barang. Contoh: Pensil seharga Rp2.000, Buku seharga Rp5.000.</p>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200 flex gap-4">
-            <span class="text-3xl">💳</span>
-            <div>
-              <h4 class="font-bold text-slate-800 text-base">Alat Pembayaran Sah</h4>
-              <p class="text-xs text-slate-600 mt-1">Uang digunakan untuk membayar barang belanjaan, ongkos angkutan, atau jasa lainnya secara sah.</p>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 flex gap-4">
-            <span class="text-3xl">🐷</span>
-            <div>
-              <h4 class="font-bold text-slate-800 text-base">Alat Penyimpan Nilai (Menabung)</h4>
-              <p class="text-xs text-slate-600 mt-1">Uang bisa disimpan di celengan atau bank untuk digunakan di masa depan atau untuk hal darurat.</p>
-            </div>
-          </div>
+        <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 gap-2 pt-1">
+          <span class="font-medium text-slate-600">💡 <strong>Tip Belajar:</strong> Klik pada gambar di atas untuk melihat detail infografis dalam ukuran penuh!</span>
+          <span class="font-bold text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-md">Foto 1 • Resolusi Tinggi</span>
         </div>
       </div>
 
@@ -1173,9 +1334,9 @@ function renderTahapHView() {
         <div class="flex items-center gap-3 mb-4">
           <span class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-xl">⚖️</span>
           <div>
-            <span class="text-xs font-bold uppercase text-teal-600 tracking-wider">Langkah 3</span>
             <h2 class="text-xl md:text-2xl font-bold text-slate-800">Kebutuhan vs Keinginan: Apa Bedanya?</h2>
           </div>
+        </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1624,56 +1785,6 @@ function renderTahapEView() {
         <div class="pt-2 flex justify-end gap-2">
           <button onclick="closeNizaReceiptModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md">
             Simpan Struk & Selesai 👍
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAL DETAIL PECAHAN UANG RUPIAH -->
-    <div id="money-detail-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-      <div class="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 md:p-8 shadow-2xl border-4 border-amber-300 space-y-4 animate-bounce-gentle max-h-[90vh] overflow-y-auto">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">🔍</span>
-            <h3 id="money-modal-title" class="font-black text-slate-800 text-lg">Detail Pecahan Uang</h3>
-          </div>
-          <button onclick="closeMoneyDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
-        </div>
-
-        <div id="money-modal-illustration" class="py-2 flex justify-center">
-          <!-- SVG injected here -->
-        </div>
-
-        <div class="space-y-3 text-xs md:text-sm">
-          <div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
-            <div>
-              <span class="text-[10px] text-slate-500 font-bold uppercase block">Nilai Nominal</span>
-              <strong id="money-modal-nominal" class="text-sm text-slate-800">-</strong>
-            </div>
-            <div>
-              <span class="text-[10px] text-slate-500 font-bold uppercase block">Bahan & Bentuk</span>
-              <strong id="money-modal-material" class="text-sm text-slate-800">-</strong>
-            </div>
-          </div>
-
-          <div id="money-modal-hero-box" class="p-3 rounded-2xl bg-violet-50 border border-violet-200 space-y-1">
-            <span class="text-[10px] text-violet-700 font-bold uppercase block">Tokoh Pahlawan Nasional</span>
-            <strong id="money-modal-hero-name" class="text-sm text-violet-950 block">-</strong>
-            <p id="money-modal-hero-story" class="text-xs text-slate-600 leading-relaxed">-</p>
-          </div>
-
-          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
-            <span class="text-[10px] text-amber-800 font-bold uppercase block">Ciri Keaslian Uang (3D)</span>
-            <p id="money-modal-features" class="text-xs text-slate-700 leading-relaxed">-</p>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between pt-2">
-          <button onclick="playMoneySound()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5">
-            <span>🔊 Putar Suara Uang</span>
-          </button>
-          <button onclick="closeMoneyDetailModal()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-xs shadow-md">
-            Paham & Tutup ⭐
           </button>
         </div>
       </div>
@@ -2697,9 +2808,9 @@ function checkPriorityDecision() {
     }
     AppState.addReward(20, 4, 'Kasus prioritas belanja Doni berhasil dianalisis dengan tepat!');
   } else {
-    window.soundManager.playWrong();
+    AppState.deductPoints(1, 'Analisis skala prioritas belanja Doni belum tepat');
     if (fb) {
-      fb.innerHTML = '💡 <span class="text-amber-700 font-bold">Kurang tepat. Menghabiskan uang untuk mainan padahal belum makan dan tidak punya pensil bukan sikap bijak. Pilihan terbaik adalah B!</span>';
+      fb.innerHTML = '💡 <span class="text-rose-700 font-bold">Kurang tepat (Poin -1). Menghabiskan uang untuk mainan padahal belum makan dan tidak punya pensil bukan sikap bijak. Pilihan terbaik adalah B!</span>';
     }
   }
 }
@@ -2807,7 +2918,6 @@ function renderTahapIView() {
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-xl">🗺️</span>
           <div>
-            <span class="text-xs font-bold uppercase text-rose-600 tracking-wider">Langkah 1</span>
             <h2 class="text-xl md:text-2xl font-bold text-slate-800">Peta Konsep: Uang dan Pengelolaannya</h2>
           </div>
         </div>
@@ -2824,7 +2934,7 @@ function renderTahapIView() {
                 🗺️ Bagan Peta Konsep Utama
               </span>
               <span class="text-xs text-rose-800 font-bold hidden sm:inline">
-                IPAS Kelas 3 SD • Uang & Pengelolaannya
+                IPAS Kelas 3 SD • Uang &amp; Pengelolaannya
               </span>
             </div>
             <button type="button" onclick="openImageLightbox('assets/images/foto2.jpeg', 'Peta Konsep: Uang dan Pengelolaannya', 'IPAS Kelas 3 SD')" class="btn-playful inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-black transition-all shadow-md">
@@ -2858,7 +2968,7 @@ function renderTahapIView() {
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="p-5 rounded-2xl bg-white border-2 border-sky-200 shadow-sm space-y-2">
               <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">Jenis Uang</span>
-              <h4 class="font-bold text-slate-800 text-base">Kertas & Logam</h4>
+              <h4 class="font-bold text-slate-800 text-base">Kertas &amp; Logam</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Logam dari aluminium/baja, kertas dari serat khusus dengan gambar pahlawan nasional. Keduanya sah digunakan di seluruh Indonesia.
               </p>
@@ -2866,7 +2976,7 @@ function renderTahapIView() {
 
             <div class="p-5 rounded-2xl bg-white border-2 border-emerald-200 shadow-sm space-y-2">
               <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Fungsi Uang</span>
-              <h4 class="font-bold text-slate-800 text-base">Alat Tukar & Bayar</h4>
+              <h4 class="font-bold text-slate-800 text-base">Alat Tukar &amp; Bayar</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Digunakan untuk membeli barang kebutuhan di kantin, toko, serta membayar jasa transportasi.
               </p>
@@ -2888,8 +2998,7 @@ function renderTahapIView() {
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl">💡</span>
           <div>
-            <span class="text-xs font-bold uppercase text-sky-600 tracking-wider">Langkah 2</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Presentasi Materi PPT &amp; Klarifikasi Miskonsepsi</h2>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-800">Materi &amp; Klarifikasi Miskonsepsi</h2>
           </div>
         </div>
 
@@ -2914,14 +3023,9 @@ function renderTahapIView() {
 
         <!-- Canva Slide Presentation Embed & Link -->
         <div class="p-6 rounded-2xl bg-gradient-to-r from-sky-50 to-blue-50 border-2 border-sky-200 space-y-3">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div>
-              <span class="text-xs font-bold text-sky-700 uppercase">Slide Materi Guru</span>
-              <h4 class="font-bold text-slate-800 text-base">Presentasi Canva: Mengenal Uang dalam Gaya Ilustratif</h4>
-            </div>
-            <a href="https://www.canva.com/design/DAHb2IGHjsE/IgiEOmruFezjIqMk79QEOA/view?utm_content=DAHb2IGHjsE&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener noreferrer" class="btn-playful w-full sm:w-auto px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
-              <span>Buka Slide Canva di Tab Baru ➔</span>
-            </a>
+          <div>
+            <span class="text-xs font-bold text-sky-700 uppercase">Slide Materi Guru</span>
+            <h4 class="font-bold text-slate-800 text-base">Mari Bijak Berbelanja Kebutuhan</h4>
           </div>
 
           <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
@@ -2931,9 +3035,6 @@ function renderTahapIView() {
               src="https://www.canva.com/design/DAHb2IGHjsE/IgiEOmruFezjIqMk79QEOA/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
             </iframe>
           </div>
-          <p class="text-xs text-slate-600 font-medium">
-            <a href="https://www.canva.com/design/DAHb2IGHjsE/IgiEOmruFezjIqMk79QEOA/view?utm_content=DAHb2IGHjsE&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener" class="text-sky-700 hover:underline font-bold">Presentasi Pendidikan Mengenal Uang dalam Gaya Ilustratif Hijau.pptx</a> oleh Nur Khasanah,s.pd
-          </p>
         </div>
       </div>
 
@@ -2942,7 +3043,6 @@ function renderTahapIView() {
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">❓</span>
           <div>
-            <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Langkah 3</span>
             <h2 class="text-xl md:text-2xl font-bold text-slate-800">Pertanyaan Penguatan Pemahaman</h2>
           </div>
         </div>
@@ -4605,11 +4705,11 @@ function answerQuizOption(choiceIdx) {
       <p class="text-xs text-slate-700">${q.explanation}</p>
     `;
   } else {
-    window.soundManager.playWrong();
+    AppState.deductPoints(1, `Jawaban kuis salah pada soal nomor ${AppState.quizIndex + 1}`);
     fbBox.className = "p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 text-sm font-medium space-y-1 block";
     fbBox.innerHTML = `
       <div class="font-bold flex items-center gap-2">
-        <span>💪 Jangan Menyerah! Yuk, Coba Lagi!</span>
+        <span>💪 Jawaban Kurang Tepat (-1 Poin)</span>
       </div>
       <p class="text-xs text-slate-700"><strong>Pembahasan:</strong> ${q.explanation}</p>
     `;
@@ -5424,11 +5524,11 @@ function handleChoiceAnswer(gameKey, selectedIdx, correctIdx, explanation) {
         </div>
       `;
     } else {
-      window.soundManager.playWrong();
+      AppState.deductPoints(1, `Tebakan/jawaban salah pada Game ${gameKey}`);
       fb.classList.add('bg-rose-100', 'text-rose-900', 'border', 'border-rose-300');
       fb.innerHTML = `
         <div class="space-y-2">
-          <p>💪 <strong>Kurang Tepat, Simak Penjelasannya:</strong></p>
+          <p>💪 <strong>Kurang Tepat (-1 Poin), Simak Penjelasannya:</strong></p>
           <p class="text-xs font-medium text-rose-800">${explanation}</p>
           <button type="button" onclick="nextGameQuestion('${gameKey}')" class="mt-2 px-5 py-2 bg-slate-700 hover:bg-slate-800 text-white font-bold rounded-xl text-xs shadow-md transition-all active:scale-95">
             Lanjut ke Soal Berikutnya ➡️
@@ -5464,11 +5564,11 @@ function handleTrueFalseAnswer(userChoice, correctChoice, explanation) {
         </div>
       `;
     } else {
-      window.soundManager.playWrong();
+      AppState.deductPoints(1, 'Pilihan salah pada Game Benar atau Salah');
       fb.classList.add('bg-rose-100', 'text-rose-900', 'border', 'border-rose-300');
       fb.innerHTML = `
         <div class="space-y-2">
-          <p>💪 <strong>Kurang Tepat! Simak penjelasannya:</strong></p>
+          <p>💪 <strong>Kurang Tepat (-1 Poin)! Simak penjelasannya:</strong></p>
           <p class="text-xs font-medium text-rose-800">${explanation}</p>
           <button type="button" onclick="nextGameQuestion('benarsalah')" class="mt-2 px-5 py-2 bg-slate-700 hover:bg-slate-800 text-white font-bold rounded-xl text-xs shadow-md transition-all active:scale-95">
             Lanjut ke Soal Berikutnya ➡️
@@ -5569,11 +5669,11 @@ function handleSusunCheck(targetWord, explanation) {
     const checkBtn = document.getElementById('btn-susun-check');
     if (checkBtn) checkBtn.disabled = true;
   } else {
-    window.soundManager.playWrong();
+    AppState.deductPoints(1, 'Susunan kata kurang tepat pada Game Susun Kata');
     fb.className = "w-full max-w-md p-3.5 rounded-xl text-xs sm:text-sm font-bold text-center bg-rose-100 text-rose-900 border border-rose-300";
     fb.innerHTML = `
       <div class="space-y-2">
-        <p>💪 <strong>Susunan kata belum tepat!</strong></p>
+        <p>💪 <strong>Susunan kata belum tepat (-1 Poin)!</strong></p>
         <p class="text-xs font-medium text-rose-800">Coba tekan tombol Reset lalu susun kembali huruf-hurufnya dengan urutan yang benar ya!</p>
       </div>
     `;
@@ -5901,7 +6001,7 @@ async function submitContactFeedback() {
 /* ============================================================
    TEACHER DASHBOARD & CIKO ASSISTANT HANDLERS
    ============================================================ */
-function openTeacherDashboard() {
+async function openTeacherDashboard(initialSubTab = 'laporan') {
   const modal = document.getElementById('teacher-dashboard-modal');
   if (!modal) return;
   modal.classList.remove('hidden');
@@ -5921,7 +6021,7 @@ function openTeacherDashboard() {
   const sPemantik = document.getElementById('td-pemantik-answer');
   const sRef = document.getElementById('td-reflection-content');
   
-  if (sName) sName.innerText = AppState.studentName;
+  if (sName) sName.innerText = AppState.hasEnteredName ? AppState.studentName : 'Belum Memilih Siswa';
   if (sQuiz) sQuiz.innerText = AppState.quizCompleted ? `${Math.round((AppState.quizScore / RBC_DATA.quizQuestions.length) * 100)} / 100` : `${AppState.quizScore * 10} Poin`;
   if (sStages) sStages.innerText = `${AppState.completedStages.length} / 6 Tahap Selesai`;
   
@@ -5939,7 +6039,124 @@ function openTeacherDashboard() {
       sRef.innerHTML = '<p class="italic text-slate-400">Siswa belum mengirim refleksi.</p>';
     }
   }
+
+  // Muat dan tampilkan tabel laporan siswa rentang 2 minggu terakhir
+  await renderTeacherTwoWeekReport();
+
+  if (initialSubTab) {
+    switchTeacherTab(initialSubTab);
+  }
 }
+window.openTeacherDashboard = openTeacherDashboard;
+
+async function renderTeacherTwoWeekReport() {
+  const periodEl = document.getElementById('td-report-period');
+  const badgeEl = document.getElementById('td-student-count-badge');
+  const tbody = document.getElementById('td-students-table-body');
+  if (!tbody) return;
+
+  const twoWeeksAgoMs = Date.now() - 14 * 24 * 60 * 60 * 1000;
+  const twoWeeksAgoDate = new Date(twoWeeksAgoMs);
+  const todayDate = new Date();
+  const periodStr = `${twoWeeksAgoDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })} s.d. ${todayDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  if (periodEl) periodEl.innerText = `Rentang waktu aktif: 2 minggu terakhir (${periodStr})`;
+
+  const studentMap = new Map();
+
+  // 1. Ambil dari profil siswa di localStorage
+  const localProfiles = getStudentProfiles();
+  Object.keys(localProfiles).forEach(key => {
+    const p = localProfiles[key];
+    if (p && p.name && !_reservedNames.includes(p.name.toLowerCase())) {
+      const lastActiveTime = p.lastActive || Date.now();
+      if (lastActiveTime >= twoWeeksAgoMs) {
+        studentMap.set(key, {
+          nama: p.name,
+          poin: typeof p.points === 'number' ? p.points : 5,
+          bintang: typeof p.stars === 'number' ? p.stars : 5,
+          tahap: Array.isArray(p.completedStages) ? p.completedStages : [],
+          quiz: p.quizScore ? `${Math.round((p.quizScore / 10) * 100)}` : 'Belum Kuis',
+          waktu: new Date(lastActiveTime).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
+          rawTime: lastActiveTime
+        });
+      }
+    }
+  });
+
+  // Jika siswa saat ini aktif dan belum ada di map
+  if (AppState.hasEnteredName && !_reservedNames.includes(AppState.studentName.toLowerCase())) {
+    const curKey = normalizeStudentKey(AppState.studentName);
+    if (!studentMap.has(curKey)) {
+      studentMap.set(curKey, {
+        nama: AppState.studentName,
+        poin: AppState.points,
+        bintang: AppState.stars,
+        tahap: AppState.completedStages || [],
+        quiz: AppState.quizCompleted ? `${Math.round((AppState.quizScore / 10) * 100)}` : 'Belum Kuis',
+        waktu: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
+        rawTime: Date.now()
+      });
+    }
+  }
+
+  // 2. Ambil dari Supabase Cloud (2 minggu terakhir)
+  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected() && typeof window.RBC_SUPABASE.getRecentStudents === 'function') {
+    try {
+      const cloudStudents = await window.RBC_SUPABASE.getRecentStudents(14);
+      if (Array.isArray(cloudStudents)) {
+        cloudStudents.forEach(cs => {
+          const cName = cs.nama_panggilan;
+          if (cName && !_reservedNames.includes(cName.toLowerCase())) {
+            const cKey = normalizeStudentKey(cName);
+            const cTime = cs.created_at ? new Date(cs.created_at).getTime() : Date.now();
+            const existing = studentMap.get(cKey);
+            studentMap.set(cKey, {
+              nama: cName,
+              poin: typeof cs.poin === 'number' ? cs.poin : (existing ? existing.poin : 5),
+              bintang: typeof cs.bintang === 'number' ? cs.bintang : (existing ? existing.bintang : 5),
+              tahap: Array.isArray(cs.progres_tahap) ? cs.progres_tahap : (existing ? existing.tahap : []),
+              quiz: existing ? existing.quiz : 'Tersimpan di Cloud',
+              waktu: new Date(cTime).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
+              rawTime: cTime
+            });
+          }
+        });
+      }
+    } catch (e) {
+      console.warn('Teacher 2-week report cloud fetch error:', e);
+    }
+  }
+
+  const list = Array.from(studentMap.values()).sort((a, b) => b.rawTime - a.rawTime);
+  if (badgeEl) badgeEl.innerText = `${list.length} Siswa Terdata`;
+
+  if (list.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7" class="p-6 text-center text-slate-500 italic">
+          Belum ada siswa yang masuk dalam 2 minggu terakhir. Siswa yang mengisi nama dan belajar akan otomatis muncul di sini!
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = list.map((st, idx) => `
+    <tr class="hover:bg-emerald-50/40 transition-colors">
+      <td class="p-2.5 font-bold text-slate-500">${idx + 1}</td>
+      <td class="p-2.5 font-black text-slate-800">${escapeHtmlText(st.nama)}</td>
+      <td class="p-2.5 text-slate-600 text-[11px] whitespace-nowrap">${st.waktu}</td>
+      <td class="p-2.5 font-black text-emerald-800"><span class="px-2 py-0.5 rounded-full bg-emerald-100">${st.poin} Poin</span></td>
+      <td class="p-2.5 font-bold text-amber-700">⭐ ${st.bintang}</td>
+      <td class="p-2.5 font-bold text-slate-700">
+        <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900">${st.tahap.length} / 6 Tahap</span>
+      </td>
+      <td class="p-2.5 font-bold text-sky-800">${st.quiz}</td>
+    </tr>
+  `).join('');
+}
+window.renderTeacherTwoWeekReport = renderTeacherTwoWeekReport;
+window.refreshTeacherReport = renderTeacherTwoWeekReport;
 
 function closeTeacherDashboard() {
   document.getElementById('teacher-dashboard-modal')?.classList.add('hidden');

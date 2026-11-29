@@ -120,13 +120,14 @@
             <span id="stat-stars" class="font-black text-[11px] sm:text-xs text-amber-900">0</span>
           </div>
 
-          <!-- Poin Counter Badge (Desktop & Tablet) -->
-          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200" title="Poin belajarmu">
+          <!-- Poin Counter Badge (Desktop & Tablet) - Klik untuk Riwayat Poin -->
+          <div onclick="openPointHistoryModal()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 cursor-pointer transition-all shadow-xs" title="Klik untuk lihat riwayat mutasi poin">
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="10" fill="#FACC15" stroke="#CA8A04" stroke-width="1.8"/>
               <text x="12" y="15.5" font-size="8" font-weight="black" fill="#713F12" text-anchor="middle" font-family="'Fredoka', sans-serif">Rp</text>
             </svg>
             <span id="stat-points" class="font-black text-xs text-emerald-900">0</span>
+            <span class="text-[9px] text-emerald-600 font-bold ml-0.5">📜</span>
           </div>
 
           <!-- Sound Toggle Button with Speaker SVG -->
@@ -314,7 +315,7 @@
               <span id="drawer-student-name" class="font-black text-sm text-slate-800">Isi Nama</span>
               <button onclick="promptChangeName()" class="text-[11px] text-sky-600 font-bold underline">Ubah</button>
             </div>
-            <p class="text-[11px] text-slate-500 font-medium">⭐ <span id="drawer-stars">0</span> Bintang • 🪙 <span id="drawer-points">0</span> Poin</p>
+            <p class="text-[11px] text-slate-500 font-medium">⭐ <span id="drawer-stars">0</span> Bintang • <button onclick="openPointHistoryModal()" class="inline-flex items-center gap-0.5 font-bold text-emerald-700 underline" title="Lihat riwayat poin">🪙 <span id="drawer-points">0</span> Poin 📜</button></p>
           </div>
         </div>
         <button onclick="toggleMobileMenuDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center text-sm">✕</button>
@@ -464,41 +465,94 @@
         </div>
       </div>
 
-      <!-- Sub-view 2: Laporan Hasil Siswa -->
+      <!-- Sub-view 2: Laporan Hasil Siswa (Rentang 2 Minggu) -->
       <div id="teacher-view-laporan" class="hidden space-y-4 text-xs md:text-sm">
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
-          <div class="p-3 bg-amber-50 rounded-2xl border border-amber-200">
-            <span class="text-xs text-amber-700 font-bold block">Nama Siswa Aktif</span>
-            <span id="td-student-name" class="font-black text-slate-800 text-base">Siswa Ceria</span>
+        <!-- Banner Periode 2 Minggu -->
+        <div class="p-3 sm:p-4 bg-emerald-50 rounded-2xl border-2 border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl flex-shrink-0">📅</span>
+            <div>
+              <span class="font-black text-emerald-950 text-xs sm:text-sm block">Laporan Pengerjaan &amp; Poin Siswa</span>
+              <span id="td-report-period" class="text-[11px] text-emerald-800 font-semibold block">Rentang waktu: 2 minggu terakhir setelah guru masuk</span>
+            </div>
           </div>
-          <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-200">
-            <span class="text-xs text-emerald-700 font-bold block">Skor Kuis</span>
-            <span id="td-student-quiz" class="font-black text-emerald-800 text-base">Belum Mengerjakan</span>
-          </div>
-          <div class="p-3 bg-purple-50 rounded-2xl border border-purple-200">
-            <span class="text-xs text-purple-700 font-bold block">Tahap Selesai</span>
-            <span id="td-student-stages" class="font-black text-purple-800 text-base">0 / 6 Tahap</span>
-          </div>
-        </div>
-
-        <div class="p-4 bg-slate-50 rounded-2xl border space-y-2">
-          <h5 class="font-bold text-slate-800 text-xs">Jawaban Pemantik Siswa (Tahap D):</h5>
-          <p id="td-pemantik-answer" class="text-xs text-slate-600 italic">Belum ada catatan.</p>
-        </div>
-
-        <div class="p-4 bg-slate-50 rounded-2xl border space-y-2">
-          <h5 class="font-bold text-slate-800 text-xs">Refleksi Mandiri Siswa (Tahap K):</h5>
-          <div id="td-reflection-content" class="text-xs text-slate-600 space-y-1">
-            <p>Belum ada catatan refleksi.</p>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900 font-black text-[10px] tracking-wider uppercase">PIN Terverifikasi: 0000 ✅</span>
+            <button onclick="refreshTeacherReport()" class="btn-playful px-2.5 py-1 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-xl font-bold text-[11px]">🔄 Segarkan</button>
           </div>
         </div>
 
-        <div class="flex justify-between items-center pt-2">
+        <!-- Tabel Daftar Siswa 2 Minggu Terakhir -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h5 class="font-black text-slate-800 text-xs sm:text-sm flex items-center gap-1.5">
+              <span>👥</span> <span>Daftar Siswa &amp; Poin (2 Minggu Terakhir):</span>
+            </h5>
+            <span id="td-student-count-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">0 Siswa Terdata</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs max-h-64 overflow-y-auto">
+            <table class="w-full text-left text-xs min-w-[500px]">
+              <thead class="bg-slate-100 text-slate-700 font-black border-b border-slate-200 text-[11px] sticky top-0">
+                <tr>
+                  <th class="p-2.5">No</th>
+                  <th class="p-2.5">Nama Siswa</th>
+                  <th class="p-2.5">Waktu Masuk</th>
+                  <th class="p-2.5">Poin Akhir</th>
+                  <th class="p-2.5">Bintang</th>
+                  <th class="p-2.5">Tahap DHETIK</th>
+                  <th class="p-2.5">Skor Kuis</th>
+                </tr>
+              </thead>
+              <tbody id="td-students-table-body" class="divide-y divide-slate-100 font-medium">
+                <tr>
+                  <td colspan="7" class="p-4 text-center text-slate-400 italic">Memuat data pengerjaan siswa...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Detail Siswa Aktif -->
+        <div class="border-t border-slate-200 pt-3 space-y-3">
+          <h5 class="font-black text-slate-800 text-xs flex items-center gap-1.5">
+            <span>🔍</span> <span>Ringkasan Detail Siswa Aktif:</span>
+          </h5>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+            <div class="p-3 bg-amber-50 rounded-2xl border border-amber-200">
+              <span class="text-xs text-amber-700 font-bold block">Nama Siswa</span>
+              <span id="td-student-name" class="font-black text-slate-800 text-base">Siswa Ceria</span>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-200">
+              <span class="text-xs text-emerald-700 font-bold block">Skor Kuis</span>
+              <span id="td-student-quiz" class="font-black text-emerald-800 text-base">Belum Mengerjakan</span>
+            </div>
+            <div class="p-3 bg-purple-50 rounded-2xl border border-purple-200">
+              <span class="text-xs text-purple-700 font-bold block">Tahap Selesai</span>
+              <span id="td-student-stages" class="font-black text-purple-800 text-base">0 / 6 Tahap</span>
+            </div>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-2xl border space-y-1.5">
+            <h6 class="font-bold text-slate-800 text-xs">Jawaban Pemantik Siswa (Tahap D):</h6>
+            <p id="td-pemantik-answer" class="text-xs text-slate-600 italic">Belum ada catatan.</p>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-2xl border space-y-1.5">
+            <h6 class="font-bold text-slate-800 text-xs">Refleksi Mandiri Siswa (Tahap K):</h6>
+            <div id="td-reflection-content" class="text-xs text-slate-600 space-y-1">
+              <p>Belum ada catatan refleksi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-2 pt-2 border-t border-slate-200">
           <button onclick="resetAllStudentData()" class="px-4 py-2 rounded-xl text-rose-600 font-bold text-xs hover:bg-rose-50">
             🗑️ Bersihkan / Reset Data Siswa
           </button>
-          <button onclick="window.print()" class="btn-playful px-5 py-2.5 bg-sky-600 text-white font-bold rounded-xl text-xs">
-            🖨️ Cetak Laporan Hasil
+          <button onclick="window.print()" class="btn-playful w-full sm:w-auto px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md">
+            <span>🖨️ Cetak Laporan Hasil 2 Minggu</span>
           </button>
         </div>
       </div>
@@ -590,6 +644,130 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PECAHAN UANG RUPIAH (GLOBAL UNTUK TAHAP D, E & SEMUA HALAMAN) -->
+  <div id="money-detail-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 md:p-8 shadow-2xl border-4 border-amber-300 space-y-4 animate-bounce-gentle max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🔍</span>
+          <h3 id="money-modal-title" class="font-black text-slate-800 text-lg">Detail Pecahan Uang</h3>
+        </div>
+        <button onclick="closeMoneyDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="money-modal-illustration" class="py-2 flex justify-center">
+        <!-- SVG injected here -->
+      </div>
+
+      <div class="space-y-3 text-xs md:text-sm">
+        <div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div>
+            <span class="text-[10px] text-slate-500 font-bold uppercase block">Nilai Nominal</span>
+            <strong id="money-modal-nominal" class="text-sm text-slate-800">-</strong>
+          </div>
+          <div>
+            <span class="text-[10px] text-slate-500 font-bold uppercase block">Bahan &amp; Bentuk</span>
+            <strong id="money-modal-material" class="text-sm text-slate-800">-</strong>
+          </div>
+        </div>
+
+        <div id="money-modal-hero-box" class="p-3 rounded-2xl bg-violet-50 border border-violet-200 space-y-1">
+          <span class="text-[10px] text-violet-700 font-bold uppercase block">Tokoh Pahlawan Nasional</span>
+          <strong id="money-modal-hero-name" class="text-sm text-violet-950 block">-</strong>
+          <p id="money-modal-hero-story" class="text-xs text-slate-600 leading-relaxed">-</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+          <span class="text-[10px] text-amber-800 font-bold uppercase block">Ciri Keaslian Uang (3D)</span>
+          <p id="money-modal-features" class="text-xs text-slate-700 leading-relaxed">-</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button onclick="playMoneySound()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5">
+          <span>🔊 Putar Suara Uang</span>
+        </button>
+        <button onclick="closeMoneyDetailModal()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-xs shadow-md">
+          Paham &amp; Tutup ⭐
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RIWAYAT PEROLEHAN & PENGURANGAN POIN SISWA -->
+  <div id="point-history-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden" onclick="closePointHistoryModal(event)">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 md:p-8 shadow-2xl border-4 border-emerald-300 space-y-4 animate-scale-up max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl shadow-xs">
+            🪙
+          </div>
+          <div>
+            <h3 class="font-black text-slate-800 text-base md:text-lg">Riwayat Poin Belajarku</h3>
+            <span class="text-xs text-slate-500 font-medium">Siswa: <strong id="ph-student-name" class="text-emerald-700">-</strong></span>
+          </div>
+        </div>
+        <button onclick="closePointHistoryModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Kartu Ringkasan Poin -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+          <span class="text-[11px] font-bold text-amber-700 block uppercase">Poin Awal Masuk</span>
+          <span class="text-2xl font-black text-amber-900 font-title">5 Poin</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+          <span class="text-[11px] font-bold text-emerald-700 block uppercase">Poin Saat Ini</span>
+          <span id="ph-current-points" class="text-2xl font-black text-emerald-900 font-title">5 Poin</span>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 text-xs font-medium space-y-1">
+        <span class="font-bold block">💡 Aturan Poin:</span>
+        <span>Poin bertambah saat belajar &amp; eksplorasi materi. Jika jawaban salah pada kuis atau game, poin berkurang <strong>1 poin</strong>. Jika poinmu habis (0), kamu akan mengulang dari awal!</span>
+      </div>
+
+      <!-- Daftar Log Transaksi / Riwayat Poin -->
+      <div class="space-y-2">
+        <h4 class="font-black text-slate-800 text-xs uppercase tracking-wider">Log Mutasi &amp; Aktivitas Poin:</h4>
+        <div id="ph-history-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closePointHistoryModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+          Tutup Riwayat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POIN HABIS: MULAI DARI AWAL KEMBALI -->
+  <div id="points-exhausted-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-rose-400 text-center space-y-5 animate-bounce-gentle">
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-rose-100 border-2 border-rose-300 flex items-center justify-center text-4xl shadow-inner">
+        😢
+      </div>
+      <div class="space-y-2">
+        <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-black uppercase tracking-wider">Poin Belajar Habis (0)</span>
+        <h3 class="text-xl sm:text-2xl font-black text-slate-800">Ups! Poinmu Telah Habis!</h3>
+        <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+          Jangan berkecil hati ya! Belajar dari kesalahan adalah bagian dari proses. Sesuai aturan, petualangan belajarmu akan <strong>dimulai kembali dari awal</strong> dengan <strong>5 poin baru</strong>.
+        </p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold text-left flex items-center gap-3">
+        <span class="text-2xl">🌱</span>
+        <span>Kamu mendapatkan kembali <strong>5 Poin Awal</strong>. Tetap semangat, baca materi dengan teliti ya!</span>
+      </div>
+
+      <button onclick="resetStudentPointsToStart()" class="btn-playful w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-sm shadow-lg shadow-emerald-200 flex items-center justify-center gap-2">
+        <span>🚀 Mulai Belajar Lagi dari Awal (Reset ke 5 Poin)</span>
+      </button>
     </div>
   </div>
 
