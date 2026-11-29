@@ -27,10 +27,66 @@ const RBC_DATA = {
   learningObjective: {
     cp: "Peserta didik mampu menjelaskan nilai mata uang dan fungsinya, serta cara mengelola keuangan secara bijak.",
     indicators: [
-      "Mengenal berbagai pecahan uang rupiah kertas dan uang logam beserta nilai nominalnya.",
-      "Mengidentifikasi fungsi uang sebagai alat tukar dan alat pembayaran dalam kehidupan sehari-hari.",
-      "Membedakan antara kebutuhan dan keinginan dalam kegiatan berbelanja.",
-      "Menerapkan cara mengelola uang saku secara bijak melalui perencanaan belanja dan kebiasaan menabung."
+      {
+        no: 1,
+        icon: "🪙",
+        title: "Mengenal Uang Rupiah",
+        tag: "Mengenal Pecahan",
+        desc: "Mengenal berbagai jenis uang kertas dan uang logam rupiah beserta nilai nominal pecahannya dengan benar.",
+        theme: "amber",
+        bg: "bg-gradient-to-br from-amber-50 to-yellow-50/70",
+        border: "border-amber-200 hover:border-amber-400",
+        badge: "bg-amber-400 text-amber-950",
+        pill: "bg-amber-100 text-amber-900 border border-amber-200"
+      },
+      {
+        no: 2,
+        icon: "🏷️",
+        title: "Memahami Fungsi Uang",
+        tag: "Alat Tukar & Bayar",
+        desc: "Menjelaskan fungsi uang sebagai alat tukar dan alat pembayaran yang sah dalam kegiatan sehari-hari.",
+        theme: "sky",
+        bg: "bg-gradient-to-br from-sky-50 to-blue-50/70",
+        border: "border-sky-200 hover:border-sky-400",
+        badge: "bg-sky-400 text-sky-950",
+        pill: "bg-sky-100 text-sky-900 border border-sky-200"
+      },
+      {
+        no: 3,
+        icon: "🛒",
+        title: "Praktik Berbelanja Cermat",
+        tag: "Simulasi Jual Beli",
+        desc: "Menerapkan nilai uang rupiah untuk membayar barang belanjaan sesuai harga dan menghitung kembalian.",
+        theme: "emerald",
+        bg: "bg-gradient-to-br from-emerald-50 to-teal-50/70",
+        border: "border-emerald-200 hover:border-emerald-400",
+        badge: "bg-emerald-400 text-emerald-950",
+        pill: "bg-emerald-100 text-emerald-900 border border-emerald-200"
+      },
+      {
+        no: 4,
+        icon: "⚖️",
+        title: "Kebutuhan vs Keinginan",
+        tag: "Skala Prioritas",
+        desc: "Membedakan mana kebutuhan utama yang wajib dipenuhi dan mana keinginan yang bisa ditunda.",
+        theme: "purple",
+        bg: "bg-gradient-to-br from-purple-50 to-violet-50/70",
+        border: "border-purple-200 hover:border-purple-400",
+        badge: "bg-purple-400 text-purple-950",
+        pill: "bg-purple-100 text-purple-900 border border-purple-200"
+      },
+      {
+        no: 5,
+        icon: "🐷",
+        title: "Hemat & Rajin Menabung",
+        tag: "Karya & Refleksi",
+        desc: "Membuat celengan kreatif serta membiasakan diri menyisihkan uang saku untuk ditabung secara bijak.",
+        theme: "rose",
+        bg: "bg-gradient-to-br from-rose-50 to-pink-50/70",
+        border: "border-rose-200 hover:border-rose-400",
+        badge: "bg-rose-400 text-rose-950",
+        pill: "bg-rose-100 text-rose-900 border border-rose-200"
+      }
     ]
   },
 

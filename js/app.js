@@ -1019,38 +1019,92 @@ function renderBerandaView() {
         </div>
       </section>
 
-      <!-- Learning Objectives Accordion & Info -->
-      <section class="card-pastel p-4 sm:p-6 md:p-8 border-2 border-sky-100">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+      <!-- Learning Objectives Section (5 Tujuan Pembelajaran Ceria & Ramah Anak) -->
+      <section class="card-pastel p-4 sm:p-6 md:p-8 border-3 border-sky-200 bg-gradient-to-b from-white via-sky-50/25 to-amber-50/25 shadow-lg space-y-4 sm:space-y-6">
+        <!-- Header Tujuan Pembelajaran -->
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl sm:text-2xl font-bold flex-shrink-0">
+            <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-gradient-to-tr from-amber-300 to-yellow-400 text-slate-900 flex items-center justify-center text-2xl shadow-md flex-shrink-0 animate-bounce-gentle">
               🎯
             </div>
             <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Tujuan Pembelajaran Kita</h2>
-              <p class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">Capaian Pembelajaran Fase B (Kelas 3 SD)</p>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] sm:text-[11px] font-black uppercase tracking-wider mb-0.5">
+                Capaian Pembelajaran (Fase B • IPAS Kelas 3 SD)
+              </span>
+              <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-800 leading-tight">
+                5 Tujuan Pembelajaran Kita
+              </h2>
             </div>
           </div>
-          <span class="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] sm:text-xs font-bold">
-            Bab 5: Bijak Berbelanja Kebutuhan
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl bg-emerald-100 text-emerald-900 text-xs font-black shadow-2xs">
+            <span>📚</span> <span>Bab 5: Bijak Berbelanja Kebutuhan</span>
           </span>
         </div>
 
-        <div class="p-3.5 sm:p-5 rounded-2xl bg-sky-50/70 border border-sky-200 mb-4 sm:mb-6">
-          <p class="text-slate-800 text-sm sm:text-base md:text-lg font-bold leading-relaxed">
-            "${RBC_DATA.learningObjective.cp}"
-          </p>
+        <!-- Capaian Pembelajaran (CP) Ringkas -->
+        <div class="p-3.5 sm:p-5 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50 to-emerald-50 border-2 border-sky-200 flex items-start gap-3 shadow-xs">
+          <span class="text-2xl flex-shrink-0 mt-0.5">💡</span>
+          <div class="space-y-0.5">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-sky-800 block">Capaian Pembelajaran (CP):</span>
+            <p class="text-slate-800 text-xs sm:text-sm md:text-base font-bold leading-relaxed">
+              "${RBC_DATA.learningObjective.cp}"
+            </p>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          ${RBC_DATA.learningObjective.indicators.map((ind, idx) => `
-            <div class="flex items-start gap-2.5 sm:gap-3 p-3 sm:p-4 bg-white rounded-2xl border border-slate-100 shadow-xs">
-              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
-                ${idx + 1}
-              </span>
-              <span class="text-slate-700 text-xs sm:text-sm font-medium leading-relaxed">${ind}</span>
-            </div>
-          `).join('')}
+        <!-- Teks Pengantar Ceria -->
+        <div class="flex items-center justify-between flex-wrap gap-2 pt-1">
+          <p class="text-xs sm:text-sm text-slate-600 font-bold flex items-center gap-1.5">
+            <span>✨</span> <span>Yuk, kita capai <strong>5 tujuan belajar seru</strong> berikut dalam petualangan ini:</span>
+          </p>
+          <span class="text-[11px] font-black text-amber-800 bg-amber-100/90 px-3 py-1 rounded-full border border-amber-200 shadow-2xs">
+            ⭐ 5 Langkah Menjadi Anak Bijak Finansial
+          </span>
+        </div>
+
+        <!-- Grid 5 Card Tujuan Pembelajaran (Responsif Desktop & Mobile) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4.5">
+          ${RBC_DATA.learningObjective.indicators.map((ind, idx) => {
+            const colSpan = idx < 3 ? 'lg:col-span-2 sm:col-span-1' : 'lg:col-span-3 sm:col-span-1 sm:last:col-span-2 lg:last:col-span-3';
+            return `
+              <div class="${colSpan} rounded-3xl ${ind.bg} border-2 ${ind.border} p-4 sm:p-5 shadow-xs hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1 flex flex-col justify-between space-y-3 group">
+                <div class="space-y-2.5">
+                  <!-- Header Card: Nomor & Ikon -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-8 h-8 rounded-2xl ${ind.badge} font-black text-xs sm:text-sm flex items-center justify-center shadow-xs">
+                        #${ind.no}
+                      </span>
+                      <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${ind.pill}">
+                        ${ind.tag}
+                      </span>
+                    </div>
+                    <span class="text-2xl sm:text-3xl group-hover:scale-115 transition-transform duration-200">
+                      ${ind.icon}
+                    </span>
+                  </div>
+
+                  <!-- Judul Tujuan -->
+                  <h3 class="font-black text-slate-800 text-sm sm:text-base leading-snug group-hover:text-slate-900">
+                    ${ind.title}
+                  </h3>
+
+                  <!-- Penjelasan Ramah Anak -->
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                    ${ind.desc}
+                  </p>
+                </div>
+
+                <!-- Footer Card / Target Indikator -->
+                <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-slate-500">Tujuan Belajar #${ind.no}</span>
+                  <span class="font-black text-emerald-700 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Ayo Capai!</span> <span>➔</span>
+                  </span>
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
       </section>
 
