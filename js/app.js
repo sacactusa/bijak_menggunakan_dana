@@ -792,7 +792,7 @@ function submitTeacherPinFromBeranda() {
   const errEl = document.getElementById('beranda-teacher-error');
   const pinVal = (pinInput ? pinInput.value : '').trim();
 
-  if (pinVal === '0000') {
+  if (pinVal === '7890') {
     if (errEl) errEl.classList.add('hidden');
     if (pinInput) pinInput.value = '';
     window.soundManager.playCorrect();
@@ -801,7 +801,7 @@ function submitTeacherPinFromBeranda() {
   } else {
     window.soundManager.playWrong();
     if (errEl) {
-      errEl.innerText = '⚠️ PIN salah! Masukkan PIN verifikasi guru yang benar: 0000.';
+      errEl.innerText = '⚠️ PIN salah! Masukkan PIN verifikasi guru yang benar.';
       errEl.classList.remove('hidden');
     }
   }
@@ -881,7 +881,7 @@ function renderBerandaView() {
         `}
       </div>
 
-      <!-- Panel 2: Guru (Verifikasi PIN 0000) -->
+      <!-- Panel 2: Guru (Verifikasi PIN 7890) -->
       <div id="beranda-portal-guru" class="hidden space-y-3">
         <div class="flex items-start gap-3">
           <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl flex-shrink-0">👩‍🏫</span>
@@ -897,7 +897,7 @@ function renderBerandaView() {
             type="password"
             id="beranda-teacher-pin"
             maxlength="10"
-            placeholder="Masukkan PIN Guru (Contoh: 0000)"
+            placeholder="Masukkan 4 digit PIN Guru"
             class="flex-1 px-4 py-2.5 rounded-xl border-2 border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none font-black text-slate-800 tracking-widest text-center sm:text-left"
           />
           <button type="submit" class="btn-playful px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-sm shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap">
