@@ -80,7 +80,7 @@ function getStudentProfiles() {
 function saveStudentProfiles(profiles) {
   try {
     localStorage.setItem('rbc_student_profiles', JSON.stringify(profiles || {}));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 /* ============================================================
@@ -98,7 +98,7 @@ function getPointHistory() {
 function savePointHistory(history) {
   try {
     localStorage.setItem('rbc_point_history', JSON.stringify(history || []));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function addPointHistoryEntry(type, amount, reason, currentBalance) {
@@ -140,12 +140,12 @@ const AppState = {
   stars: _hasValidSessionStudent ? parseInt(localStorage.getItem('rbc_stars') || '0', 10) : 0,
   completedStages: _hasValidSessionStudent ? JSON.parse(localStorage.getItem('rbc_completed_stages') || '[]') : [],
   unlockedBadges: _hasValidSessionStudent ? JSON.parse(localStorage.getItem('rbc_badges') || '["bintang-pintar"]') : [],
-  
+
   // Market Niza State
   nizaCart: [],
   nizaMission: 1,
   nizaWallet: _hasValidSessionStudent ? parseInt(localStorage.getItem('rbc_niza_wallet') || '20000', 10) : 20000,
-  
+
   // Quiz State
   quizIndex: 0,
   quizAnswers: [],
@@ -452,7 +452,7 @@ async function registerOrSwitchStudentName(rawName, source = 'modal') {
             pemantikAnswer: ''
           };
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     if (!profile) {
@@ -888,7 +888,7 @@ function renderBerandaView() {
           <div>
             <h3 class="font-black text-sm sm:text-base text-slate-800">Portal Masuk Guru &amp; Verifikasi PIN</h3>
             <p class="text-xs text-slate-600 font-medium leading-relaxed">
-              Khusus Bapak/Ibu Guru: Masukkan PIN verifikasi untuk melihat laporan pengerjaan, skor kuis, dan mutasi poin siswa yang masuk pada <strong>rentang waktu 2 minggu</strong> terakhir.
+              Khusus Bapak/Ibu Guru: Masukkan PIN verifikasi untuk melihat laporan pengerjaan, skor kuis, dan mutasi poin siswa yang masuk.
             </p>
           </div>
         </div>
@@ -901,7 +901,7 @@ function renderBerandaView() {
             class="flex-1 px-4 py-2.5 rounded-xl border-2 border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none font-black text-slate-800 tracking-widest text-center sm:text-left"
           />
           <button type="submit" class="btn-playful px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-sm shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap">
-            <span>🔓 Masuk Laporan Siswa (2 Minggu) ➔</span>
+            <span>🔓 Masuk Laporan Siswa ➔</span>
           </button>
         </form>
         <p id="beranda-teacher-error" class="hidden text-xs font-bold text-rose-600"></p>
@@ -1065,8 +1065,8 @@ function renderBerandaView() {
         <!-- Grid 5 Card Tujuan Pembelajaran (Responsif Desktop & Mobile) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4.5">
           ${RBC_DATA.learningObjective.indicators.map((ind, idx) => {
-            const colSpan = idx < 3 ? 'lg:col-span-2 sm:col-span-1' : 'lg:col-span-3 sm:col-span-1 sm:last:col-span-2 lg:last:col-span-3';
-            return `
+    const colSpan = idx < 3 ? 'lg:col-span-2 sm:col-span-1' : 'lg:col-span-3 sm:col-span-1 sm:last:col-span-2 lg:last:col-span-3';
+    return `
               <div class="${colSpan} rounded-3xl ${ind.bg} border-2 ${ind.border} p-4 sm:p-5 shadow-xs hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1 flex flex-col justify-between space-y-3 group">
                 <div class="space-y-2.5">
                   <!-- Header Card: Nomor & Ikon -->
@@ -1104,7 +1104,7 @@ function renderBerandaView() {
                 </div>
               </div>
             `;
-          }).join('')}
+  }).join('')}
         </div>
       </section>
 
@@ -1468,7 +1468,7 @@ function renderTahapHView() {
               ${[1, 2, 3, 4, 5].map(i => `
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-emerald-200 text-emerald-900 font-bold text-xs flex items-center justify-center flex-shrink-0">${i}</span>
-                  <input type="text" id="kebutuhan-input-${i}" class="w-full p-2.5 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-400 focus:outline-none text-xs font-medium bg-white" placeholder="Kebutuhan ${i} (Contoh: ${['Nasi dan lauk', 'Buku tulis', 'Air minum bersih', 'Pakaian seragam', 'Pensil dan penghapus'][i-1]})..."/>
+                  <input type="text" id="kebutuhan-input-${i}" class="w-full p-2.5 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-400 focus:outline-none text-xs font-medium bg-white" placeholder="Kebutuhan ${i} (Contoh: ${['Nasi dan lauk', 'Buku tulis', 'Air minum bersih', 'Pakaian seragam', 'Pensil dan penghapus'][i - 1]})..."/>
                 </div>
               `).join('')}
             </div>
@@ -1485,7 +1485,7 @@ function renderTahapHView() {
               ${[1, 2, 3, 4, 5].map(i => `
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-amber-200 text-amber-900 font-bold text-xs flex items-center justify-center flex-shrink-0">${i}</span>
-                  <input type="text" id="keinginan-input-${i}" class="w-full p-2.5 rounded-xl border border-amber-200 focus:ring-2 focus:ring-amber-400 focus:outline-none text-xs font-medium bg-white" placeholder="Keinginan ${i} (Contoh: ${['Mobil mainan remot', 'Minuman boba', 'Kartu stiker', 'Boneka baru', 'Topi karakter'][i-1]})..."/>
+                  <input type="text" id="keinginan-input-${i}" class="w-full p-2.5 rounded-xl border border-amber-200 focus:ring-2 focus:ring-amber-400 focus:outline-none text-xs font-medium bg-white" placeholder="Keinginan ${i} (Contoh: ${['Mobil mainan remot', 'Minuman boba', 'Kartu stiker', 'Boneka baru', 'Topi karakter'][i - 1]})..."/>
                 </div>
               `).join('')}
             </div>
@@ -1524,7 +1524,7 @@ function initTahapHView() {
       if (elKeb && savedKeb) elKeb.value = savedKeb;
       if (elKei && savedKei) elKei.value = savedKei;
     }
-  } catch (e) {}
+  } catch (e) { }
 }
 
 async function submitKebutuhanKeinginanList() {
@@ -1538,7 +1538,7 @@ async function submitKebutuhanKeinginanList() {
     try {
       localStorage.setItem('rbc_kebutuhan_' + i, vKeb);
       localStorage.setItem('rbc_keinginan_' + i, vKei);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   if (kebList.length === 0 && keiList.length === 0) {
@@ -1628,13 +1628,13 @@ function renderTahapEView() {
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5" id="niza-budget-options">
             ${[50000, 40000, 30000, 20000, 10000].map(amt => {
-              const isActive = (AppState.nizaWallet || 20000) === amt;
-              return `
+    const isActive = (AppState.nizaWallet || 20000) === amt;
+    return `
                 <button onclick="setNizaWallet(${amt})" id="niza-budget-btn-${amt}" class="niza-budget-btn btn-playful py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5 transition-all ${isActive ? 'bg-amber-400 border-amber-600 text-slate-950 shadow-md scale-[1.03]' : 'bg-white border-slate-200 text-slate-700 hover:bg-amber-50 hover:border-amber-300'}">
                   <span>💵</span>
                   <span>Rp${amt.toLocaleString('id-ID')}</span>
                 </button>`;
-            }).join('')}
+  }).join('')}
           </div>
           <p class="text-slate-600 text-xs sm:text-sm font-medium">
             Pilihlah barang-barang di bawah ini untuk dimasukkan ke dalam keranjang. Pastikan total belanja tidak melebihi anggaran pilihanmu: <strong id="niza-budget-limit-text" class="text-emerald-800">Rp${(AppState.nizaWallet || 20000).toLocaleString('id-ID')}</strong>!
@@ -1663,8 +1663,8 @@ function renderTahapEView() {
           <!-- Grid Rak Barang -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" id="niza-items-grid">
             ${RBC_DATA.marketNizaItems.map(item => {
-              const iconHtml = (typeof RBC_ICONS[item.icon] === 'function') ? RBC_ICONS[item.icon]('w-10 h-10 inline-block') : `<span class="text-3xl">${item.icon}</span>`;
-              return `
+    const iconHtml = (typeof RBC_ICONS[item.icon] === 'function') ? RBC_ICONS[item.icon]('w-10 h-10 inline-block') : `<span class="text-3xl">${item.icon}</span>`;
+    return `
               <div class="niza-item-card p-3.5 sm:p-4 bg-white rounded-2xl border-2 border-slate-200 hover:border-emerald-300 shadow-sm flex flex-col justify-between space-y-3 group hover:shadow-md transition-all" data-category="${item.category}">
                 <div class="flex items-start justify-between gap-2">
                   <div class="w-12 h-12 flex items-center justify-center">${iconHtml}</div>
@@ -1681,7 +1681,7 @@ function renderTahapEView() {
                   <span>+ Beli Barang</span>
                 </button>
               </div>`;
-            }).join('')}
+  }).join('')}
           </div>
         </div>
 
@@ -2354,8 +2354,8 @@ function renderTahapTView() {
 
       <!-- Mascot Interactive Bubble -->
       ${RBC_MASCOT.bubble(
-        "Halo Teman Belajar! Di Ruang Diskusi ini, mari selesaikan kegiatan LKPD, membaca aturan diskusi santun, dan saling bertukar pendapat pada ruang diskusi bersama!"
-      )}
+    "Halo Teman Belajar! Di Ruang Diskusi ini, mari selesaikan kegiatan LKPD, membaca aturan diskusi santun, dan saling bertukar pendapat pada ruang diskusi bersama!"
+  )}
 
       <!-- SUSUNAN 1: LKPD DIGITAL -->
       <section class="card-pastel p-6 md:p-8 border-3 border-violet-300 bg-white shadow-lg space-y-6">
@@ -2901,7 +2901,7 @@ async function saveCombinedLkpd() {
 
   try {
     localStorage.setItem('rbc_lkpd_submission', JSON.stringify(submission));
-  } catch (e) {}
+  } catch (e) { }
 
   if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
     try {
@@ -4578,7 +4578,7 @@ function renderVideoView() {
   `;
 }
 
-function initVideoView() {}
+function initVideoView() { }
 
 /* ============================================================
    VIEW 9: KUIS INTERAKTIF
@@ -6067,21 +6067,21 @@ async function openTeacherDashboard(initialSubTab = 'laporan') {
   if (cp) cp.value = RBC_DATA.learningObjective.cp;
   if (topic) topic.value = RBC_DATA.appInfo.topic;
   if (budgetInput) budgetInput.value = AppState.nizaWallet || 20000;
-  
+
   // populate student report
   const sName = document.getElementById('td-student-name');
   const sQuiz = document.getElementById('td-student-quiz');
   const sStages = document.getElementById('td-student-stages');
   const sPemantik = document.getElementById('td-pemantik-answer');
   const sRef = document.getElementById('td-reflection-content');
-  
+
   if (sName) sName.innerText = AppState.hasEnteredName ? AppState.studentName : 'Belum Memilih Siswa';
   if (sQuiz) sQuiz.innerText = AppState.quizCompleted ? `${Math.round((AppState.quizScore / RBC_DATA.quizQuestions.length) * 100)} / 100` : `${AppState.quizScore * 10} Poin`;
   if (sStages) sStages.innerText = `${AppState.completedStages.length} / 6 Tahap Selesai`;
-  
+
   const pemantik = localStorage.getItem('rbc_pemantik_answer');
   if (sPemantik) sPemantik.innerText = pemantik ? `"${pemantik}"` : 'Belum ada catatan.';
-  
+
   if (sRef) {
     if (AppState.reflection && AppState.reflection.tahu) {
       sRef.innerHTML = `
@@ -6094,8 +6094,8 @@ async function openTeacherDashboard(initialSubTab = 'laporan') {
     }
   }
 
-  // Muat dan tampilkan tabel laporan siswa rentang 2 minggu terakhir
-  await renderTeacherTwoWeekReport();
+  // Muat dan tampilkan tabel laporan seluruh siswa aktif tanpa batasan waktu
+  await renderTeacherStudentReport();
 
   if (initialSubTab) {
     switchTeacherTab(initialSubTab);
@@ -6103,37 +6103,31 @@ async function openTeacherDashboard(initialSubTab = 'laporan') {
 }
 window.openTeacherDashboard = openTeacherDashboard;
 
-async function renderTeacherTwoWeekReport() {
+async function renderTeacherStudentReport() {
   const periodEl = document.getElementById('td-report-period');
   const badgeEl = document.getElementById('td-student-count-badge');
   const tbody = document.getElementById('td-students-table-body');
   if (!tbody) return;
 
-  const twoWeeksAgoMs = Date.now() - 14 * 24 * 60 * 60 * 1000;
-  const twoWeeksAgoDate = new Date(twoWeeksAgoMs);
-  const todayDate = new Date();
-  const periodStr = `${twoWeeksAgoDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })} s.d. ${todayDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}`;
-  if (periodEl) periodEl.innerText = `Rentang waktu aktif: 2 minggu terakhir (${periodStr})`;
+  if (periodEl) periodEl.innerText = 'Menampilkan seluruh data siswa aktif (tanpa batasan waktu)';
 
   const studentMap = new Map();
 
-  // 1. Ambil dari profil siswa di localStorage
+  // 1. Ambil seluruh profil siswa dari localStorage
   const localProfiles = getStudentProfiles();
   Object.keys(localProfiles).forEach(key => {
     const p = localProfiles[key];
     if (p && p.name && !_reservedNames.includes(p.name.toLowerCase())) {
       const lastActiveTime = p.lastActive || Date.now();
-      if (lastActiveTime >= twoWeeksAgoMs) {
-        studentMap.set(key, {
-          nama: p.name,
-          poin: typeof p.points === 'number' ? p.points : 5,
-          bintang: typeof p.stars === 'number' ? p.stars : 5,
-          tahap: Array.isArray(p.completedStages) ? p.completedStages : [],
-          quiz: p.quizScore ? `${Math.round((p.quizScore / 10) * 100)}` : 'Belum Kuis',
-          waktu: new Date(lastActiveTime).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
-          rawTime: lastActiveTime
-        });
-      }
+      studentMap.set(key, {
+        nama: p.name,
+        poin: typeof p.points === 'number' ? p.points : 5,
+        bintang: typeof p.stars === 'number' ? p.stars : 5,
+        tahap: Array.isArray(p.completedStages) ? p.completedStages : [],
+        quiz: p.quizScore ? `${Math.round((p.quizScore / 10) * 100)}` : 'Belum Kuis',
+        waktu: new Date(lastActiveTime).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
+        rawTime: lastActiveTime
+      });
     }
   });
 
@@ -6153,10 +6147,13 @@ async function renderTeacherTwoWeekReport() {
     }
   }
 
-  // 2. Ambil dari Supabase Cloud (2 minggu terakhir)
-  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected() && typeof window.RBC_SUPABASE.getRecentStudents === 'function') {
+  // 2. Ambil seluruh siswa dari Supabase Cloud tanpa batas waktu
+  if (window.RBC_SUPABASE && window.RBC_SUPABASE.isConnected()) {
     try {
-      const cloudStudents = await window.RBC_SUPABASE.getRecentStudents(14);
+      const fetchFn = typeof window.RBC_SUPABASE.getAllStudents === 'function'
+        ? window.RBC_SUPABASE.getAllStudents.bind(window.RBC_SUPABASE)
+        : window.RBC_SUPABASE.getRecentStudents?.bind(window.RBC_SUPABASE);
+      const cloudStudents = fetchFn ? await fetchFn() : [];
       if (Array.isArray(cloudStudents)) {
         cloudStudents.forEach(cs => {
           const cName = cs.nama_panggilan;
@@ -6177,7 +6174,7 @@ async function renderTeacherTwoWeekReport() {
         });
       }
     } catch (e) {
-      console.warn('Teacher 2-week report cloud fetch error:', e);
+      console.warn('Teacher student report cloud fetch error:', e);
     }
   }
 
@@ -6188,7 +6185,7 @@ async function renderTeacherTwoWeekReport() {
     tbody.innerHTML = `
       <tr>
         <td colspan="7" class="p-6 text-center text-slate-500 italic">
-          Belum ada siswa yang masuk dalam 2 minggu terakhir. Siswa yang mengisi nama dan belajar akan otomatis muncul di sini!
+          Belum ada siswa yang terdata. Siswa yang mengisi nama dan belajar akan otomatis muncul di sini!
         </td>
       </tr>
     `;
@@ -6209,8 +6206,9 @@ async function renderTeacherTwoWeekReport() {
     </tr>
   `).join('');
 }
-window.renderTeacherTwoWeekReport = renderTeacherTwoWeekReport;
-window.refreshTeacherReport = renderTeacherTwoWeekReport;
+window.renderTeacherStudentReport = renderTeacherStudentReport;
+window.renderTeacherTwoWeekReport = renderTeacherStudentReport;
+window.refreshTeacherReport = renderTeacherStudentReport;
 
 function closeTeacherDashboard() {
   document.getElementById('teacher-dashboard-modal')?.classList.add('hidden');
@@ -6290,7 +6288,7 @@ function toggleCikoBubble() {
   const bubble = document.getElementById('ciko-assistant-bubble');
   const textEl = document.getElementById('ciko-bubble-text');
   if (!bubble) return;
-  
+
   const hints = {
     beranda: 'Selamat datang! Ayo mulai petualangan belajarmu dari Tahap D - Dekatkan ya!',
     d: 'Amati video uang koin dan kertas baik-baik, lalu ceritakan pengalamanmu!',

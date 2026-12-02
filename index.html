@@ -451,15 +451,15 @@
         </div>
       </div>
 
-      <!-- Sub-view 2: Laporan Hasil Siswa (Rentang 2 Minggu) -->
+      <!-- Sub-view 2: Laporan Hasil Siswa (Seluruh Siswa Aktif) -->
       <div id="teacher-view-laporan" class="hidden space-y-4 text-xs md:text-sm">
-        <!-- Banner Periode 2 Minggu -->
+        <!-- Banner Laporan Siswa -->
         <div class="p-3 sm:p-4 bg-emerald-50 rounded-2xl border-2 border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5">
-            <span class="text-2xl flex-shrink-0">📅</span>
+            <span class="text-2xl flex-shrink-0">📊</span>
             <div>
               <span class="font-black text-emerald-950 text-xs sm:text-sm block">Laporan Pengerjaan &amp; Poin Siswa</span>
-              <span id="td-report-period" class="text-[11px] text-emerald-800 font-semibold block">Rentang waktu: 2 minggu terakhir setelah guru masuk</span>
+              <span id="td-report-period" class="text-[11px] text-emerald-800 font-semibold block">Menampilkan seluruh siswa aktif tanpa batasan waktu</span>
             </div>
           </div>
           <div class="flex items-center gap-2 self-start sm:self-auto">
@@ -468,11 +468,11 @@
           </div>
         </div>
 
-        <!-- Tabel Daftar Siswa 2 Minggu Terakhir -->
+        <!-- Tabel Daftar Seluruh Siswa -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <h5 class="font-black text-slate-800 text-xs sm:text-sm flex items-center gap-1.5">
-              <span>👥</span> <span>Daftar Siswa &amp; Poin (2 Minggu Terakhir):</span>
+              <span>👥</span> <span>Daftar Seluruh Siswa &amp; Poin:</span>
             </h5>
             <span id="td-student-count-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">0 Siswa Terdata</span>
           </div>
@@ -538,7 +538,7 @@
             🗑️ Bersihkan / Reset Data Siswa
           </button>
           <button onclick="window.print()" class="btn-playful w-full sm:w-auto px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md">
-            <span>🖨️ Cetak Laporan Hasil 2 Minggu</span>
+            <span>🖨️ Cetak Laporan Hasil Siswa</span>
           </button>
         </div>
       </div>

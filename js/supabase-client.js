@@ -143,33 +143,24 @@ const RBC_SUPABASE = {
     }
   },
 
-  // Ambil daftar siswa aktif dalam rentang hari tertentu (default 14 hari / 2 minggu)
-  async getRecentStudents(days = 14) {
+  // Ambil seluruh daftar siswa aktif tanpa batasan waktu
+  async getAllStudents() {
     if (!this.isConnected()) return [];
     try {
-      const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
-      const sinceDate = new Date(cutoff).toISOString();
       const { data, error } = await supabaseClient
         .from('siswa')
         .select('id, nama_panggilan, poin, bintang, progres_tahap, created_at')
-        .gte('created_at', sinceDate)
         .order('created_at', { ascending: false });
-      if (error) {
-        const fallback = await supabaseClient
-          .from('siswa')
-          .select('id, nama_panggilan, poin, bintang, progres_tahap, created_at')
-          .order('created_at', { ascending: false })
-          .limit(100);
-        if (fallback.data) {
-          return fallback.data.filter(row => !row.created_at || new Date(row.created_at).getTime() >= cutoff);
-        }
-        return [];
-      }
+      if (error) throw error;
       return data || [];
     } catch (e) {
-      console.warn('Supabase getRecentStudents error:', e);
+      console.warn('Supabase getAllStudents error:', e);
       return [];
     }
+  },
+
+  async getRecentStudents() {
+    return this.getAllStudents();
   },
 
   // 2. Simpan Jawaban Pemantik / Ceritaku (Tahap D)
